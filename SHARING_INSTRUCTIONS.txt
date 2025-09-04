@@ -1,0 +1,66 @@
+GIS Portal - Ready to Share!
+
+Current Status:
+- GIS Portal is running and fully functional
+- Local Access: http://localhost:3000
+- Local Network: http://192.168.100.217:3000
+- Login: admin / admin123
+
+Sharing Options:
+
+Option 1: Local Network Sharing (Same WiFi)
+If your friend is on the same WiFi/network:
+- URL: http://192.168.100.217:3000
+- Login: admin / admin123
+- Status: Ready to use
+
+Option 2: External Sharing (Manual ngrok)
+Since ngrok was just installed, you need to:
+
+1. Restart your terminal/PowerShell (to update PATH)
+2. Run ngrok manually:
+   ngrok http 3000
+3. Share the generated URL with your friend
+
+Option 3: Alternative External Sharing
+If ngrok doesn't work, try:
+1. localtunnel: npx localtunnel --port 3000
+2. serveo: ssh -R 80:localhost:3000 serveo.net
+3. Cloudflare Tunnel: Install cloudflared and run tunnel
+
+Features to Show Your Friend:
+
+Address-Based NLP Search
+Try these search queries:
+- "Oevergriend" (street name)
+- "1356EC" (postal code)  
+- "Almere" (city)
+- "Complex 1120+1272" (neighborhood)
+- "Bouwblok 1120" (building block)
+
+Map Features:
+- Smart zoom (markers when zoomed out, shapes when zoomed in)
+- Color-coded shapes (green gardens, gray buildings)
+- Clustering of points
+- Directional search ("north-east private buitenruimte")
+
+User Interface:
+- Apple-like clean design
+- Full-screen map
+- Responsive layout
+
+Quick Commands:
+
+# Check if everything is running
+docker compose ps
+
+# Test locally
+curl http://localhost:3000
+curl http://localhost:8000/health
+
+# Start ngrok (after restarting terminal)
+ngrok http 3000
+
+Ready to Share!
+
+Your GIS Portal with address-based NLP search is fully functional and ready for review!

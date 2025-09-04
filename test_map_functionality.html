@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map Test</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 400px; width: 100%; }
+        body { margin: 0; padding: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Map Functionality Test</h1>
+    <div id="map"></div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        console.log('Starting map test...');
+        
+        try {
+            const map = L.map('map').setView([52.3508, 5.2647], 10);
+            console.log('Map created successfully');
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+            console.log('Tile layer added successfully');
+            
+            // Add a test marker
+            L.marker([52.3508, 5.2647]).addTo(map)
+                .bindPopup('Test marker - Map is working!')
+                .openPopup();
+            console.log('Test marker added successfully');
+            
+        } catch (error) {
+            console.error('Map error:', error);
+            document.body.innerHTML += '<p style="color: red;">Map Error: ' + error.message + '</p>';
+        }
+    </script>
+</body>
+</html>

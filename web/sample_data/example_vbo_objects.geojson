@@ -1,0 +1,110 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "vbo_id": "VBO001",
+        "address": "Stadhuisplein 1",
+        "postal_code": "1315 HR",
+        "city": "Almere",
+        "building_type": "apartment_building",
+        "construction_year": 1988,
+        "floor_area_m2": 15000.0,
+        "num_floors": 8,
+        "energy_label": "A",
+        "occupancy_status": "occupied",
+        "property_type": "public",
+        "name": "VBO001 - Stadhuisplein 1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5.2647, 52.3508]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "vbo_id": "VBO002",
+        "address": "Bibliotheekweg 1",
+        "postal_code": "1315 HS",
+        "city": "Almere",
+        "building_type": "apartment_building",
+        "construction_year": 1992,
+        "floor_area_m2": 8000.0,
+        "num_floors": 6,
+        "energy_label": "B",
+        "occupancy_status": "occupied",
+        "property_type": "public",
+        "name": "VBO002 - Bibliotheekweg 1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5.2547, 52.3408]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "vbo_id": "VBO003",
+        "address": "Woonstraat 1",
+        "postal_code": "1315 HT",
+        "city": "Almere",
+        "building_type": "single_family_house",
+        "construction_year": 2010,
+        "floor_area_m2": 180.0,
+        "num_floors": 2,
+        "energy_label": "A+",
+        "occupancy_status": "occupied",
+        "property_type": "residential",
+        "name": "VBO003 - Woonstraat 1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5.2447, 52.3308]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "vbo_id": "VBO004",
+        "address": "Woonstraat 3",
+        "postal_code": "1315 HT",
+        "city": "Almere",
+        "building_type": "single_family_house",
+        "construction_year": 2012,
+        "floor_area_m2": 185.0,
+        "num_floors": 2,
+        "energy_label": "A+",
+        "occupancy_status": "occupied",
+        "property_type": "residential",
+        "name": "VBO004 - Woonstraat 3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5.2447, 52.3318]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "vbo_id": "VBO005",
+        "address": "Woonstraat 5",
+        "postal_code": "1315 HT",
+        "city": "Almere",
+        "building_type": "single_family_house",
+        "construction_year": 2015,
+        "floor_area_m2": 175.0,
+        "num_floors": 2,
+        "energy_label": "A+",
+        "occupancy_status": "occupied",
+        "property_type": "residential",
+        "name": "VBO005 - Woonstraat 5"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5.2447, 52.3328]
+      }
+    }
+  ]
+}

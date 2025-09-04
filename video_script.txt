@@ -1,0 +1,29 @@
+
+# GIS Portal Presentation Video Script (40 seconds)
+
+## Scene 1: Opening (0-5 seconds)
+**Visual:** Animated logo with "GIS Portal - Dutch Spatial Data Management"
+**Voiceover:** "Introducing GIS Portal - the next generation of spatial data management for Dutch municipalities."
+
+## Scene 2: Problem Statement (5-12 seconds)
+**Visual:** Show search interface with 244 results for "jaagmeent 173"
+**Voiceover:** "Traditional GIS systems often return hundreds of irrelevant results, making it difficult for users to find exactly what they're looking for."
+
+## Scene 3: Solution Demo (12-25 seconds)
+**Visual:** Same search returning 1 result, map with single marker
+**Voiceover:** "Our intelligent search system automatically detects search types and returns precise results. Whether you're searching for exact addresses, directions, or neighborhoods, you get exactly what you need."
+
+## Scene 4: Key Features (25-35 seconds)
+**Visual:** Split screen showing smart search, cache clearing, map clustering, authentication
+**Voiceover:** "Featuring smart search routing, automatic cache management, real-time data visualization, and secure user authentication - all in a modern, responsive interface."
+
+## Scene 5: Call to Action (35-40 seconds)
+**Visual:** Contact information and project title
+**Voiceover:** "Transform your spatial data management today. Contact us to learn more about GIS Portal."
+
+## Technical Requirements:
+- Resolution: 1920x1080 (Full HD)
+- Format: MP4
+- Duration: 40 seconds
+- Audio: Professional voiceover with background music
+- Visual Style: Dark theme with green accent (#00c853)

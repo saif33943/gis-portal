@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context Menu Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0b0c;
+            color: #f5f5f7;
+            padding: 20px;
+        }
+        
+        .test-area {
+            width: 300px;
+            height: 200px;
+            background: #111214;
+            border: 1px solid #333;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        
+        .context-menu {
+            position: absolute;
+            background: #111214;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            min-width: 160px;
+            display: none;
+        }
+        
+        .context-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #f5f5f7;
+            transition: all 0.2s ease;
+        }
+        
+        .context-menu-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .context-menu-item.bim {
+            color: #4f46e5;
+        }
+        
+        .context-menu-item.drawings {
+            color: #10b981;
+        }
+        
+        .context-menu-item.info {
+            color: #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Context Menu Test</h1>
+    <p>Click in the box below to test the context menu:</p>
+    
+    <div class="test-area" id="testArea">
+        Click here to show context menu
+    </div>
+    
+    <!-- Context Menu -->
+    <div id="contextMenu" class="context-menu">
+        <div class="context-menu-item bim" onclick="openBIM()">
+            <span>🏗️</span>
+            <span>3D BIM</span>
+        </div>
+        <div class="context-menu-item drawings" onclick="openDrawings()">
+            <span>📋</span>
+            <span>Drawings</span>
+        </div>
+        <div class="context-menu-item info" onclick="openInfo()">
+            <span>ℹ️</span>
+            <span>Information</span>
+        </div>
+    </div>
+    
+    <div id="status">Status: Ready</div>
+    
+    <script>
+        const testArea = document.getElementById('testArea');
+        const contextMenu = document.getElementById('contextMenu');
+        const status = document.getElementById('status');
+        
+        testArea.addEventListener('click', function(e) {
+            console.log('Test area clicked at:', e.clientX, e.clientY);
+            status.textContent = 'Status: Click detected, showing menu...';
+            
+            // Show context menu
+            contextMenu.style.display = 'block';
+            contextMenu.style.left = e.clientX + 'px';
+            contextMenu.style.top = e.clientY + 'px';
+            
+            e.preventDefault();
+        });
+        
+        // Hide context menu when clicking elsewhere
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('#contextMenu') && !event.target.closest('#testArea')) {
+                contextMenu.style.display = 'none';
+                status.textContent = 'Status: Menu hidden';
+            }
+        });
+        
+        function openBIM() {
+            alert('3D BIM clicked!');
+            contextMenu.style.display = 'none';
+            status.textContent = 'Status: 3D BIM selected';
+        }
+        
+        function openDrawings() {
+            alert('Drawings clicked!');
+            contextMenu.style.display = 'none';
+            status.textContent = 'Status: Drawings selected';
+        }
+        
+        function openInfo() {
+            alert('Information clicked!');
+            contextMenu.style.display = 'none';
+            status.textContent = 'Status: Information selected';
+        }
+        
+        // Test if context menu element exists
+        console.log('Context menu element:', contextMenu);
+        console.log('Test area element:', testArea);
+    </script>
+</body>
+</html>

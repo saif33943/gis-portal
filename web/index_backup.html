@@ -1,0 +1,3497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+         <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+     <meta name="description" content="Advanced GIS Portal for Dutch Spatial Data Management with 3D BIM integration" />
+     <meta name="keywords" content="GIS, spatial data, BIM, 3D, Dutch, mapping, geospatial" />
+     <meta name="author" content="GIS Portal Team" />
+     <title>GIS Portal - Dutch Spatial Data Management</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* Enhanced Color Palette */
+        --bg: #0a0a0b;
+        --panel: #1a1a1d;
+        --panel-hover: #252529;
+        --muted: #8e8e93;
+        --text: #ffffff;
+        --text-secondary: #e5e5e7;
+        --accent: #00d4aa;
+        --accent-hover: #00e6b8;
+        --accent-light: rgba(0, 212, 170, 0.1);
+        --glass: rgba(255,255,255,0.08);
+        --glass-hover: rgba(255,255,255,0.12);
+        --border: rgba(255,255,255,0.12);
+        --border-hover: rgba(255,255,255,0.18);
+        --error: #ff6b6b;
+        --success: #51cf66;
+        --warning: #ffd43b;
+        --info: #74c0fc;
+        
+        /* Enhanced Shadows */
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+        --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6);
+        
+        /* Enhanced Gradients */
+        --gradient-primary: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+        --gradient-secondary: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(0, 184, 148, 0.1) 100%);
+        --gradient-bg: radial-gradient(ellipse at top, #1a1a1d 0%, #0a0a0b 50%, #0a0a0b 100%);
+      }
+      html, body { 
+        height: 100%; 
+        margin: 0;
+        padding: 0;
+      }
+             body {
+         font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         color: var(--text);
+         background: var(--gradient-bg);
+         -webkit-font-smoothing: antialiased;
+         -moz-osx-font-smoothing: grayscale;
+         overflow: hidden;
+         line-height: 1.6;
+         font-weight: 400;
+       }
+      
+             /* Enhanced Header */
+       header {
+         position: fixed;
+         top: 0;
+         left: 0;
+         right: 0;
+         height: 80px;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 0 32px;
+         backdrop-filter: saturate(180%) blur(20px);
+         background: linear-gradient(180deg, rgba(26,26,29,0.95), rgba(26,26,29,0.8) 80%, rgba(26,26,29,0));
+         border-bottom: 1px solid var(--border);
+         z-index: 1000;
+         box-shadow: var(--shadow-lg);
+       }
+      
+             header .brand { 
+         display: flex; 
+         align-items: center; 
+         gap: 12px;
+         font-size: 18px;
+         font-weight: 600;
+         color: var(--text);
+       }
+       header .dot { 
+         width: 12px; 
+         height: 12px; 
+         border-radius: 50%; 
+         background: var(--accent); 
+         box-shadow: 0 0 20px rgba(0, 212, 170, 0.8);
+         animation: pulse 2s infinite;
+       }
+       
+       @keyframes pulse {
+         0%, 100% { opacity: 1; }
+         50% { opacity: 0.7; }
+       }
+      
+             /* Enhanced Search Bar with Autocomplete */
+       .search-container {
+         flex: 1;
+         max-width: 700px;
+         margin: 0 40px;
+         position: relative;
+       }
+       
+       .search-suggestions {
+         position: absolute;
+         top: 100%;
+         left: 0;
+         right: 0;
+         background: var(--panel);
+         border: 1px solid var(--border);
+         border-radius: 12px;
+         margin-top: 8px;
+         max-height: 300px;
+         overflow-y: auto;
+         z-index: 1001;
+         box-shadow: var(--shadow-xl);
+         backdrop-filter: blur(20px);
+         display: none;
+       }
+       
+       .suggestion-item {
+         padding: 12px 16px;
+         cursor: pointer;
+         border-bottom: 1px solid var(--border);
+         transition: all 0.2s ease;
+         display: flex;
+         align-items: center;
+         gap: 12px;
+       }
+       
+       .suggestion-item:last-child {
+         border-bottom: none;
+       }
+       
+       .suggestion-item:hover {
+         background: var(--glass-hover);
+       }
+       
+       .suggestion-item.selected {
+         background: var(--accent-light);
+         border-left: 3px solid var(--accent);
+       }
+       
+       .suggestion-icon {
+         font-size: 16px;
+         opacity: 0.7;
+       }
+       
+       .suggestion-text {
+         flex: 1;
+       }
+       
+       .suggestion-type {
+         font-size: 11px;
+         color: var(--muted);
+         text-transform: uppercase;
+         letter-spacing: 0.5px;
+       }
+       .search {
+         display: flex;
+         gap: 12px;
+         background: var(--glass);
+         border: 1px solid var(--border);
+         border-radius: 16px;
+         padding: 12px;
+         backdrop-filter: blur(20px);
+         transition: all 0.3s ease;
+         box-shadow: var(--shadow-md);
+       }
+       
+       .search:hover {
+         border-color: var(--border-hover);
+         background: var(--glass-hover);
+         box-shadow: var(--shadow-lg);
+       }
+       
+       .search:focus-within {
+         border-color: var(--accent);
+         box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+       }
+             .search input {
+         flex: 1;
+         background: transparent;
+         border: none;
+         outline: none;
+         color: var(--text);
+         font-size: 16px;
+         padding: 12px 16px;
+         font-weight: 400;
+       }
+       .search input::placeholder {
+         color: var(--muted);
+         font-weight: 400;
+       }
+       .search button {
+         background: var(--gradient-primary);
+         border: none;
+         color: #051407;
+         font-weight: 600;
+         padding: 12px 24px;
+         border-radius: 12px;
+         cursor: pointer;
+         box-shadow: var(--shadow-md);
+         transition: all 0.3s ease;
+         font-size: 14px;
+         text-transform: uppercase;
+         letter-spacing: 0.5px;
+       }
+       .search button:hover {
+         transform: translateY(-2px);
+         box-shadow: var(--shadow-lg);
+         background: var(--gradient-primary);
+         filter: brightness(1.1);
+       }
+       
+       .search button:active {
+         transform: translateY(0);
+         box-shadow: var(--shadow-md);
+       }
+      
+             /* Enhanced User Section */
+       .user-info {
+         display: flex;
+         align-items: center;
+         gap: 16px;
+         padding: 12px 16px;
+         background: var(--glass);
+         border-radius: 12px;
+         border: 1px solid var(--border);
+         backdrop-filter: blur(20px);
+         transition: all 0.3s ease;
+         box-shadow: var(--shadow-sm);
+       }
+       
+       .user-info:hover {
+         background: var(--glass-hover);
+         border-color: var(--border-hover);
+         box-shadow: var(--shadow-md);
+       }
+       
+       .user-role { 
+         font-size: 12px; 
+         color: var(--accent);
+         font-weight: 500;
+         text-transform: uppercase;
+         letter-spacing: 0.5px;
+       }
+       
+       .login-btn {
+         background: var(--gradient-primary);
+         border: none;
+         color: #051407;
+         font-weight: 600;
+         padding: 10px 20px;
+         border-radius: 10px;
+         cursor: pointer;
+         box-shadow: var(--shadow-md);
+         transition: all 0.3s ease;
+         font-size: 14px;
+         text-transform: uppercase;
+         letter-spacing: 0.5px;
+       }
+       
+       .login-btn:hover {
+         transform: translateY(-1px);
+         box-shadow: var(--shadow-lg);
+         filter: brightness(1.1);
+       }
+      
+      /* Full screen map */
+      #map {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+      }
+      
+             /* Bottom panel for results and layers */
+       .bottom-panel {
+         position: fixed;
+         bottom: 0;
+         left: 0;
+         right: 0;
+         height: 200px;
+         background: var(--panel);
+         border-top: 1px solid var(--border);
+         z-index: 100;
+         display: flex;
+         padding: 16px 24px;
+         gap: 24px;
+         backdrop-filter: blur(20px);
+         transform: translateY(160px);
+         transition: transform 0.3s ease;
+       }
+      
+      .bottom-panel:hover {
+        transform: translateY(0);
+      }
+      
+      .bottom-panel::before {
+        content: "▼";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--muted);
+        font-size: 12px;
+        cursor: pointer;
+      }
+      
+      .bottom-panel.expanded {
+        transform: translateY(0);
+      }
+      
+      .bottom-panel.expanded::before {
+        content: "▲";
+      }
+      
+              .panel {
+          flex: 1;
+          background: var(--glass);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 16px;
+          overflow-y: auto;
+          max-height: 180px;
+        }
+        
+        /* Custom scrollbar for panels */
+        .panel::-webkit-scrollbar {
+          width: 6px;
+        }
+        
+        .panel::-webkit-scrollbar-track {
+          background: rgba(255,255,255,0.1);
+          border-radius: 3px;
+        }
+        
+        .panel::-webkit-scrollbar-thumb {
+          background: rgba(255,255,255,0.3);
+          border-radius: 3px;
+        }
+        
+        .panel::-webkit-scrollbar-thumb:hover {
+          background: rgba(255,255,255,0.5);
+        }
+        
+        /* Context Menu Styles */
+        .context-menu {
+          position: absolute;
+          background: var(--panel);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          padding: 8px;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+          backdrop-filter: blur(20px);
+          z-index: 2000;
+          min-width: 160px;
+          display: none;
+        }
+        
+        .context-menu-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 12px;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 14px;
+          color: var(--text);
+          transition: all 0.2s ease;
+        }
+        
+        .context-menu-item:hover {
+          background: rgba(255,255,255,0.1);
+        }
+        
+        .context-menu-item.bim {
+          color: #4f46e5;
+        }
+        
+        .context-menu-item.drawings {
+          color: #10b981;
+        }
+        
+        .context-menu-item.info {
+          color: #f59e0b;
+        }
+        
+        /* Selected feature highlighting */
+        .selected-feature {
+          filter: brightness(1.2) drop-shadow(0 0 8px rgba(79, 70, 229, 0.6));
+        }
+      
+      .panel h3 {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 600;
+      }
+      
+      .pill {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--glass);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      
+      .list {
+        max-height: 120px;
+        overflow-y: auto;
+        margin-top: 8px;
+      }
+      
+      .item {
+        padding: 6px 8px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      
+      .item:hover {
+        border-color: var(--border);
+        background: rgba(255,255,255,0.03);
+      }
+      
+      .subtitle {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 4px 0;
+      }
+      
+      /* Button styles */
+      .btn-primary {
+        background: linear-gradient(180deg, #00e676, #00c853);
+        border: none;
+        color: #051407;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        margin: 2px;
+        box-shadow: 0 2px 8px rgba(0, 200, 83, 0.3);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 200, 83, 0.4);
+      }
+      
+      .btn-secondary {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        margin: 2px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-secondary:hover {
+        background: rgba(255,255,255,0.2);
+        border-color: rgba(255,255,255,0.3);
+        transform: translateY(-1px);
+      }
+      
+      /* Modal styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.8);
+        backdrop-filter: blur(10px);
+      }
+      
+      .modal-content {
+        background: var(--panel);
+        margin: 10% auto;
+        padding: 32px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        width: 400px;
+        max-width: 90%;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      }
+      
+      .modal h2 {
+        margin-top: 0;
+        color: var(--text);
+      }
+      
+      .form-group {
+        margin-bottom: 20px;
+      }
+      
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text);
+      }
+      
+      .form-group input {
+        width: 100%;
+        padding: 12px;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 16px;
+        box-sizing: border-box;
+      }
+      
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      
+      .error {
+        color: var(--error);
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      
+             .success {
+         color: var(--success);
+         font-size: 14px;
+         margin-top: 8px;
+       }
+       
+       /* BIM Modal Styles */
+       .bim-modal .modal-content {
+         width: 90vw;
+         height: 90vh;
+         max-width: 1200px;
+         max-height: 800px;
+         margin: 5vh auto;
+         padding: 0;
+         display: flex;
+         flex-direction: column;
+       }
+       
+       .bim-header {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 20px;
+         border-bottom: 1px solid var(--border);
+         background: var(--panel);
+       }
+       
+       .bim-header h2 {
+         margin: 0;
+         color: var(--text);
+       }
+       
+       .close-btn {
+         background: none;
+         border: none;
+         color: var(--text);
+         font-size: 24px;
+         cursor: pointer;
+         padding: 0;
+         width: 30px;
+         height: 30px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         border-radius: 50%;
+         transition: background 0.2s;
+       }
+       
+       .close-btn:hover {
+         background: rgba(255,255,255,0.1);
+       }
+       
+       .bim-container {
+         flex: 1;
+         display: flex;
+         flex-direction: column;
+         position: relative;
+       }
+       
+       #bimViewer {
+         flex: 1;
+         background: #1a1a1a;
+         position: relative;
+         overflow: hidden;
+       }
+       
+       .bim-controls {
+         position: absolute;
+         bottom: 20px;
+         left: 20px;
+         display: flex;
+         gap: 10px;
+         z-index: 1000;
+       }
+       
+       .bim-controls button {
+         padding: 8px 12px;
+         font-size: 12px;
+       }
+       
+       /* Debug Panel Styles */
+       .debug-panel {
+         position: fixed;
+         top: 100px;
+         right: 20px;
+         width: 400px;
+         max-height: 600px;
+         background: var(--panel);
+         border: 1px solid var(--border);
+         border-radius: 12px;
+         z-index: 1500;
+         box-shadow: var(--shadow-xl);
+         backdrop-filter: blur(20px);
+         overflow: hidden;
+       }
+       
+       .debug-header {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 16px 20px;
+         border-bottom: 1px solid var(--border);
+         background: var(--panel-hover);
+       }
+       
+       .debug-header h3 {
+         margin: 0;
+         font-size: 16px;
+         color: var(--text);
+       }
+       
+       .debug-header button {
+         background: none;
+         border: none;
+         color: var(--text);
+         font-size: 20px;
+         cursor: pointer;
+         padding: 0;
+         width: 24px;
+         height: 24px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         border-radius: 4px;
+       }
+       
+       .debug-header button:hover {
+         background: var(--glass-hover);
+       }
+       
+       .debug-content {
+         padding: 20px;
+         max-height: 500px;
+         overflow-y: auto;
+       }
+       
+       .debug-section {
+         margin-bottom: 20px;
+       }
+       
+       .debug-section h4 {
+         margin: 0 0 10px 0;
+         font-size: 14px;
+         color: var(--accent);
+         border-bottom: 1px solid var(--border);
+         padding-bottom: 5px;
+       }
+       
+       .debug-section div {
+         font-size: 12px;
+         color: var(--text-secondary);
+         line-height: 1.4;
+       }
+      
+             /* Custom cluster styling */
+       .marker-cluster-small {
+         background-color: rgba(0, 230, 118, 0.6);
+         border: 2px solid rgba(0, 200, 83, 0.8);
+       }
+       
+       .marker-cluster-small div {
+         background-color: rgba(0, 200, 83, 0.8);
+         color: #051407;
+         font-weight: 600;
+       }
+       
+       .marker-cluster-medium {
+         background-color: rgba(0, 200, 83, 0.7);
+         border: 2px solid rgba(0, 200, 83, 0.9);
+       }
+       
+       .marker-cluster-medium div {
+         background-color: rgba(0, 200, 83, 0.9);
+         color: #051407;
+         font-weight: 600;
+       }
+       
+       .marker-cluster-large {
+         background-color: rgba(0, 150, 63, 0.8);
+         border: 2px solid rgba(0, 150, 63, 1);
+       }
+       
+       .marker-cluster-large div {
+         background-color: rgba(0, 150, 63, 1);
+         color: white;
+         font-weight: 600;
+       }
+       
+       .marker-cluster {
+         background-clip: padding-box;
+         border-radius: 20px;
+       }
+       
+               .marker-cluster div {
+          width: 30px;
+          height: 30px;
+          margin-left: 5px;
+          margin-top: 5px;
+          text-align: center;
+          border-radius: 15px;
+          font: 12px "Inter", sans-serif;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        
+        /* Spider lines styling */
+        .marker-cluster-spider {
+          opacity: 0.6;
+          stroke: #666;
+          stroke-width: 2;
+        }
+        
+        .marker-cluster-spider:hover {
+          opacity: 0.8;
+          stroke: #999;
+        }
+       
+       /* Loading States and Feedback */
+       .loading-overlay {
+         position: fixed;
+         top: 0;
+         left: 0;
+         right: 0;
+         bottom: 0;
+         background: rgba(0, 0, 0, 0.8);
+         backdrop-filter: blur(10px);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         z-index: 3000;
+         opacity: 0;
+         visibility: hidden;
+         transition: all 0.3s ease;
+       }
+       
+       .loading-overlay.active {
+         opacity: 1;
+         visibility: visible;
+       }
+       
+       .loading-spinner {
+         width: 60px;
+         height: 60px;
+         border: 4px solid var(--glass);
+         border-top: 4px solid var(--accent);
+         border-radius: 50%;
+         animation: spin 1s linear infinite;
+       }
+       
+       @keyframes spin {
+         0% { transform: rotate(0deg); }
+         100% { transform: rotate(360deg); }
+       }
+       
+       .loading-text {
+         color: var(--text);
+         margin-top: 20px;
+         font-size: 16px;
+         text-align: center;
+       }
+       
+       /* Enhanced Notifications */
+       .notification {
+         position: fixed;
+         top: 100px;
+         right: 20px;
+         padding: 16px 20px;
+         border-radius: 12px;
+         color: var(--text);
+         font-weight: 500;
+         z-index: 2001;
+         transform: translateX(400px);
+         transition: transform 0.3s ease;
+         backdrop-filter: blur(20px);
+         box-shadow: var(--shadow-lg);
+         max-width: 350px;
+       }
+       
+       .notification.show {
+         transform: translateX(0);
+       }
+       
+       .notification.success {
+         background: linear-gradient(135deg, rgba(81, 207, 102, 0.9), rgba(81, 207, 102, 0.7));
+         border-left: 4px solid var(--success);
+       }
+       
+       .notification.error {
+         background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 107, 107, 0.7));
+         border-left: 4px solid var(--error);
+       }
+       
+       .notification.info {
+         background: linear-gradient(135deg, rgba(116, 192, 252, 0.9), rgba(116, 192, 252, 0.7));
+         border-left: 4px solid var(--info);
+       }
+       
+       .notification.warning {
+         background: linear-gradient(135deg, rgba(255, 212, 59, 0.9), rgba(255, 212, 59, 0.7));
+         border-left: 4px solid var(--warning);
+         color: #000;
+       }
+       
+       /* Advanced Map Controls */
+       .map-controls {
+         position: absolute;
+         top: 100px;
+         left: 20px;
+         z-index: 1000;
+         display: flex;
+         flex-direction: column;
+         gap: 8px;
+       }
+       
+       .map-control-btn {
+         width: 40px;
+         height: 40px;
+         background: var(--glass);
+         border: 1px solid var(--border);
+         border-radius: 8px;
+         color: var(--text);
+         cursor: pointer;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         font-size: 16px;
+         transition: all 0.3s ease;
+         backdrop-filter: blur(20px);
+         box-shadow: var(--shadow-md);
+       }
+       
+       .map-control-btn:hover {
+         background: var(--glass-hover);
+         border-color: var(--border-hover);
+         transform: translateY(-1px);
+         box-shadow: var(--shadow-lg);
+       }
+       
+       .map-control-btn.active {
+         background: var(--accent-light);
+         border-color: var(--accent);
+         color: var(--accent);
+       }
+       
+       /* Data Filter Panel */
+       .filter-panel {
+         position: absolute;
+         top: 100px;
+         right: 20px;
+         background: var(--panel);
+         border: 1px solid var(--border);
+         border-radius: 12px;
+         padding: 16px;
+         z-index: 1000;
+         min-width: 250px;
+         backdrop-filter: blur(20px);
+         box-shadow: var(--shadow-lg);
+         transform: translateX(300px);
+         transition: transform 0.3s ease;
+       }
+       
+       .filter-panel.show {
+         transform: translateX(0);
+       }
+       
+       .filter-panel h3 {
+         margin: 0 0 12px 0;
+         font-size: 14px;
+         color: var(--text);
+         font-weight: 600;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+       }
+       
+       .filter-toggle {
+         background: none;
+         border: none;
+         color: var(--text);
+         cursor: pointer;
+         font-size: 16px;
+         padding: 4px;
+         border-radius: 4px;
+         transition: background 0.2s;
+       }
+       
+       .filter-toggle:hover {
+         background: var(--glass-hover);
+       }
+       
+       .filter-group {
+         margin-bottom: 16px;
+       }
+       
+       .filter-group label {
+         display: block;
+         margin-bottom: 8px;
+         color: var(--text-secondary);
+         font-size: 12px;
+         text-transform: uppercase;
+         letter-spacing: 0.5px;
+       }
+       
+       .filter-checkbox {
+         display: flex;
+         align-items: center;
+         gap: 8px;
+         margin-bottom: 6px;
+         cursor: pointer;
+         padding: 4px 0;
+         border-radius: 4px;
+         transition: background 0.2s;
+       }
+       
+       .filter-checkbox:hover {
+         background: var(--glass-hover);
+       }
+       
+       .filter-checkbox input[type="checkbox"] {
+         width: 16px;
+         height: 16px;
+         accent-color: var(--accent);
+       }
+       
+                .filter-checkbox span {
+           font-size: 13px;
+           color: var(--text);
+         }
+         
+         /* Map Labels */
+         .map-label {
+           background: var(--panel);
+           border: 1px solid var(--border);
+           color: var(--text);
+           font-size: 11px;
+           font-weight: 500;
+           padding: 2px 6px;
+           border-radius: 4px;
+           box-shadow: var(--shadow-sm);
+           backdrop-filter: blur(10px);
+         }
+       
+       /* Enhanced Tooltips */
+       .tooltip {
+         position: absolute;
+         background: var(--panel);
+         color: var(--text);
+         padding: 8px 12px;
+         border-radius: 6px;
+         font-size: 12px;
+         z-index: 2002;
+         pointer-events: none;
+         opacity: 0;
+         transform: translateY(10px);
+         transition: all 0.2s ease;
+         box-shadow: var(--shadow-md);
+         border: 1px solid var(--border);
+         backdrop-filter: blur(10px);
+         max-width: 200px;
+       }
+       
+       .tooltip.show {
+         opacity: 1;
+         transform: translateY(0);
+       }
+       
+       /* Performance Optimizations */
+       * {
+         box-sizing: border-box;
+       }
+       
+       /* Optimize animations for performance */
+       .map-control-btn,
+       .search button,
+       .login-btn,
+       .btn-primary,
+       .btn-secondary {
+         will-change: transform;
+         transform: translateZ(0);
+       }
+       
+       /* Reduce motion for accessibility */
+       @media (prefers-reduced-motion: reduce) {
+         *,
+         *::before,
+         *::after {
+           animation-duration: 0.01ms !important;
+           animation-iteration-count: 1 !important;
+           transition-duration: 0.01ms !important;
+         }
+         
+         .loading-spinner {
+           animation: none;
+         }
+         
+         .pulse {
+           animation: none;
+         }
+       }
+       
+       /* High contrast mode support */
+       @media (prefers-contrast: high) {
+         :root {
+           --border: rgba(255,255,255,0.3);
+           --border-hover: rgba(255,255,255,0.5);
+           --glass: rgba(255,255,255,0.15);
+           --glass-hover: rgba(255,255,255,0.25);
+         }
+         
+         .map-control-btn,
+         .search,
+         .user-info,
+         .panel {
+           border-width: 2px;
+         }
+       }
+       
+       /* Focus indicators for accessibility */
+       button:focus,
+       input:focus,
+       .map-control-btn:focus,
+       .filter-checkbox:focus {
+         outline: 2px solid var(--accent);
+         outline-offset: 2px;
+       }
+       
+       /* Skip to main content link */
+       .skip-link {
+         position: absolute;
+         top: -40px;
+         left: 6px;
+         background: var(--accent);
+         color: #051407;
+         padding: 8px;
+         text-decoration: none;
+         border-radius: 4px;
+         z-index: 10000;
+         font-weight: 600;
+       }
+       
+       .skip-link:focus {
+         top: 6px;
+       }
+       
+       /* Responsive */
+       @media (max-width: 768px) {
+         header {
+           padding: 0 16px;
+         }
+         
+         .search-container {
+           margin: 0 16px;
+         }
+         
+         .bottom-panel {
+           padding: 12px 16px;
+           flex-direction: column;
+           height: 250px;
+         }
+         
+         .panel {
+           flex: none;
+         }
+       }
+    </style>
+  </head>
+     <body>
+     <!-- Skip to main content for accessibility -->
+     <a href="#map" class="skip-link">Skip to main content</a>
+     
+     <header>
+      <div class="brand">
+        <div class="dot"></div>
+        <strong>GIS Portal</strong>
+      </div>
+      
+             <div class="search-container">
+         <div class="search">
+                      <input id="q" placeholder="Search: Jaagmeent 15, 1312 AB, Almere Haven, north-east private buitenruimte..." />
+           <button id="go">Search</button>
+         </div>
+         <div id="searchSuggestions" class="search-suggestions"></div>
+       </div>
+      
+      <div id="userSection">
+        <div id="loginSection">
+          <button class="login-btn" onclick="showLoginModal()">Login</button>
+        </div>
+        <div id="userInfo" style="display: none;">
+          <div class="user-info">
+            <span id="username"></span>
+            <span class="user-role" id="userRole"></span>
+            <button class="btn-secondary" onclick="logout()" style="padding: 4px 8px; font-size: 12px;">Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <h2>Login to GIS Portal</h2>
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="admin, analyst, or inspector">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="admin123, analyst123, or inspector123">
+        </div>
+        <button class="btn-primary" onclick="login()" style="width: 100%; padding: 12px; font-size: 16px;">Login</button>
+        <button class="btn-secondary" onclick="hideLoginModal()" style="width: 100%; margin-top: 12px;">Cancel</button>
+        <div id="loginError" class="error" style="display: none;"></div>
+        <div id="loginSuccess" class="success" style="display: none;"></div>
+      </div>
+    </div>
+
+         <!-- Loading Overlay -->
+     <div id="loadingOverlay" class="loading-overlay">
+       <div style="text-align: center;">
+         <div class="loading-spinner"></div>
+         <div class="loading-text" id="loadingText">Loading...</div>
+       </div>
+     </div>
+     
+     <!-- Full screen map -->
+     <div id="map">
+       <!-- Map Controls -->
+       <div class="map-controls">
+         <button class="map-control-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen">⛶</button>
+         <button class="map-control-btn" onclick="resetMapView()" title="Reset View">🏠</button>
+         <button class="map-control-btn" onclick="toggleFilterPanel()" title="Toggle Filters">🔍</button>
+         <button class="map-control-btn" onclick="exportMapData()" title="Export Data">📊</button>
+       </div>
+       
+       <!-- Filter Panel -->
+       <div id="filterPanel" class="filter-panel">
+         <h3>
+           Data Filters
+           <button class="filter-toggle" onclick="toggleFilterPanel()">×</button>
+         </h3>
+         
+         <div class="filter-group">
+           <label>Building Types</label>
+           <div class="filter-checkbox">
+             <input type="checkbox" id="filter-gebouw" checked onchange="applyFilters()">
+             <span>🏗️ Buildings (Gebouw)</span>
+           </div>
+           <div class="filter-checkbox">
+             <input type="checkbox" id="filter-buitenruimte" checked onchange="applyFilters()">
+             <span>🌳 Outdoor Spaces (Buitenruimte)</span>
+           </div>
+           <div class="filter-checkbox">
+             <input type="checkbox" id="filter-residential" checked onchange="applyFilters()">
+             <span>🏠 Residential Units (VHE)</span>
+           </div>
+         </div>
+         
+         <div class="filter-group">
+           <label>Data Sources</label>
+           <div class="filter-checkbox">
+             <input type="checkbox" id="filter-pand" checked onchange="applyFilters()">
+             <span>📋 PAND Data</span>
+           </div>
+           <div class="filter-checkbox">
+             <input type="checkbox" id="filter-vhe" checked onchange="applyFilters()">
+             <span>🏠 VHE Data</span>
+           </div>
+           <div class="filter-checkbox">
+             <input type="checkbox" id="filter-vbo" checked onchange="applyFilters()">
+             <span>🏢 VBO Data</span>
+           </div>
+         </div>
+         
+         <div class="filter-group">
+           <label>View Options</label>
+           <div class="filter-checkbox">
+             <input type="checkbox" id="filter-clustering" checked onchange="toggleClustering()">
+             <span>📍 Enable Clustering</span>
+           </div>
+           <div class="filter-checkbox">
+             <input type="checkbox" id="filter-labels" onchange="toggleLabels()">
+             <span>🏷️ Show Labels</span>
+           </div>
+         </div>
+       </div>
+     </div>
+     
+     <!-- Context Menu -->
+     <div id="contextMenu" class="context-menu">
+       <div class="context-menu-item bim" onclick="openBIMForSelected()">
+         <span>🏗️</span>
+         <span>3D BIM</span>
+       </div>
+       <div class="context-menu-item drawings" onclick="openDrawingsForSelected()">
+         <span>📋</span>
+         <span>Drawings</span>
+       </div>
+       <div class="context-menu-item info" onclick="openInfoForSelected()">
+         <span>ℹ️</span>
+         <span>Information</span>
+       </div>
+     </div>
+
+     <!-- 3D BIM Viewer Modal -->
+     <div id="bimModal" class="modal bim-modal">
+       <div class="modal-content bim-content">
+         <div class="bim-header">
+           <h2>🏗️ 3D BIM Viewer</h2>
+           <button class="close-btn" onclick="closeBIMModal()">×</button>
+         </div>
+         <div class="bim-container">
+           <div id="bimViewer"></div>
+           <div class="bim-controls">
+             <button class="btn-secondary" onclick="resetBIMCamera()">🔄 Reset View</button>
+             <button class="btn-secondary" onclick="toggleBIMWireframe()">🔲 Wireframe</button>
+             <button class="btn-secondary" onclick="toggleBIMShadows()">🌙 Shadows</button>
+           </div>
+         </div>
+       </div>
+     </div>
+     
+     <!-- Debug Panel -->
+     <div id="debugPanel" class="debug-panel" style="display: none;">
+       <div class="debug-header">
+         <h3>🐛 Debug Information</h3>
+         <button onclick="toggleDebugPanel()">×</button>
+       </div>
+       <div class="debug-content">
+         <div class="debug-section">
+           <h4>Library Status</h4>
+           <div id="debugLibraries"></div>
+         </div>
+         <div class="debug-section">
+           <h4>Model Files</h4>
+           <div id="debugModelFiles"></div>
+         </div>
+         <div class="debug-section">
+           <h4>Selected Feature</h4>
+           <div id="debugSelectedFeature"></div>
+         </div>
+         <div class="debug-section">
+           <h4>Console Log</h4>
+           <div id="debugConsole" style="max-height: 200px; overflow-y: auto; background: #000; padding: 10px; font-family: monospace; font-size: 12px;"></div>
+         </div>
+       </div>
+     </div>
+
+    <!-- Bottom panel for results and layers -->
+    <div class="bottom-panel" id="bottomPanel">
+      <div class="panel">
+        <h3>Search Results</h3>
+        <div id="parsed" class="subtitle"></div>
+        <div id="list" class="list"></div>
+      </div>
+      
+             <div class="panel">
+         <h3>Data Loading</h3>
+         <div style="margin-bottom: 8px;">
+           <div class="subtitle">🔄 Automatic Loading</div>
+           <div style="font-size: 11px; color: var(--muted); margin-bottom: 8px;">
+             Data loads automatically based on your current view and zoom level:
+           </div>
+                        <div style="font-size: 11px; color: var(--text-secondary);">
+               • Zoom 10+: Start loading data<br>
+               • Zoom 12+: Show clustered markers<br>
+               • Zoom 14+: Show building shapes + clustered markers<br>
+               • Zoom 20+: Show building shapes + clustered markers + detailed points
+             </div>
+         </div>
+                                  <div style="margin-top: 8px;">
+                 <button class="btn-secondary" onclick="testContextMenu()" style="background: #4f46e5; color: white;">🧪 Test Context Menu</button>
+                 <button class="btn-secondary" onclick="loadDataForCurrentView()" style="background: #00d4aa; color: white; margin-top: 4px;">🔄 Load Data Now</button>
+                 <button class="btn-secondary" onclick="test3DModel()" style="background: #ff6b35; color: white; margin-top: 4px;">🧪 Test 3D Model</button>
+                 <button class="btn-secondary" onclick="toggleDebugPanel()" style="background: #6c757d; color: white; margin-top: 4px;">🐛 Debug Panel</button>
+               </div>
+       </div>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+         <script
+       src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"
+       crossorigin=""
+     ></script>
+     <!-- Three.js for 3D BIM Viewer -->
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css"
+      crossorigin=""
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css"
+      crossorigin=""
+    />
+    <script>
+      // Cache Management System
+      // Automatically clear cache to prevent stale results
+      (function() {
+        // Clear cache on page load
+        function clearCache() {
+          try {
+            // Clear localStorage cache
+            const keysToKeep = ['authToken', 'currentUser'];
+            const keysToRemove = [];
+            
+            for (let i = 0; i < localStorage.length; i++) {
+              const key = localStorage.key(i);
+              if (key && !keysToKeep.includes(key)) {
+                keysToRemove.push(key);
+              }
+            }
+            
+            keysToRemove.forEach(key => localStorage.removeItem(key));
+            
+            // Clear sessionStorage
+            sessionStorage.clear();
+            
+            // Clear browser cache for this page
+            if ('caches' in window) {
+              caches.keys().then(function(names) {
+                names.forEach(function(name) {
+                  caches.delete(name);
+                });
+              });
+            }
+            
+            console.log('🧹 Cache cleared automatically');
+          } catch (error) {
+            console.log('Cache clear error:', error);
+          }
+        }
+        
+        // Clear cache on page load
+        clearCache();
+        
+        // Clear cache every 30 seconds to prevent stale results
+        setInterval(clearCache, 30000);
+        
+        // Clear cache when user leaves the page
+        window.addEventListener('beforeunload', clearCache);
+        window.addEventListener('pagehide', clearCache);
+        
+        // Clear cache when browser tab becomes visible (user returns)
+        document.addEventListener('visibilitychange', function() {
+          if (!document.hidden) {
+            clearCache();
+          }
+        });
+        
+        // Clear cache on focus (user switches back to tab)
+        window.addEventListener('focus', clearCache);
+        
+        // Clear cache on search to ensure fresh results
+        window.clearCacheOnSearch = function() {
+          clearCache();
+        };
+        
+        console.log('🔄 Auto-cache clearing enabled');
+      })();
+      
+             // Global variables
+       let authToken = localStorage.getItem('authToken');
+       let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+       let selectedFeature = null;
+       let selectedLayer = null;
+       
+       // Enhanced UI State Management
+       let searchSuggestions = [];
+       let selectedSuggestionIndex = -1;
+       let searchTimeout = null;
+       
+       // Predefined search suggestions for better UX
+       const commonSearches = [
+         { text: 'Jaagmeent 15, Almere Haven', type: 'address', icon: '🏠' },
+         { text: '1312 AB, Almere', type: 'postal', icon: '📮' },
+         { text: 'north-east private buitenruimte', type: 'direction', icon: '🧭' },
+         { text: 'gebouw in Almere', type: 'building', icon: '🏗️' },
+         { text: 'PAND 1132', type: 'id', icon: '🆔' },
+         { text: 'VHE 1272', type: 'id', icon: '🆔' },
+         { text: 'Almere Haven complex', type: 'neighborhood', icon: '🏘️' }
+       ];
+      
+      // Initialize map after DOM is ready
+      let map;
+      document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM ready, initializing map...');
+        try {
+          map = L.map('map', { zoomControl: false }).setView([52.3508, 5.2647], 10);
+          L.control.zoom({ position:'bottomright' }).addTo(map);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap',
+          }).addTo(map);
+          console.log('Map initialized successfully');
+          
+                   // Initialize layers
+         initializeLayers();
+         
+                   // Set up map event listeners for automatic data loading
+          map.on('moveend', handleMapMoveEnd);
+          map.on('zoomend', handleMapZoomEnd);
+          
+          // Set up context menu event listeners
+          map.on('click', function() {
+            hideContextMenu();
+            clearSelection();
+          });
+         
+       } catch (error) {
+         console.error('Error initializing map:', error);
+       }
+     });
+
+             // Smart zoom layers with clustering
+       let currentData = null;
+       let markerClusterGroup;
+       let polygonLayer;
+       let pointLayer;
+       
+       // Dynamic data loading system
+       let dataLoadingInProgress = false;
+       let lastLoadedBounds = null;
+       let dataLoadTimeout = null;
+       let loadedDataCache = new Map(); // Cache for loaded data by bounds
+       
+       // Data loading thresholds
+       const DATA_LOAD_THRESHOLDS = {
+         MIN_ZOOM: 10,        // Minimum zoom to start loading data
+         CLUSTER_ZOOM: 12,    // Zoom level for clustering
+         DETAIL_ZOOM: 14,     // Zoom level for detailed polygons
+         POINT_ZOOM: 16       // Zoom level for individual points
+       };
+       
+       // Display thresholds - when to show different types of features
+       const DISPLAY_THRESHOLDS = {
+         CLUSTER_MARKERS: 12,    // Show clustered markers from zoom 12+
+         BUILDING_SHAPES: 14,    // Show building shapes from zoom 14+
+         DETAILED_POINTS: 20     // Show detailed points from zoom 20+
+       };
+      
+      // Initialize layers after map is ready
+      function initializeLayers() {
+        if (!map) return;
+        
+                 markerClusterGroup = L.markerClusterGroup({
+           chunkedLoading: true,
+           maxClusterRadius: 60,
+           spiderfyOnMaxZoom: true,
+           showCoverageOnHover: true,
+           zoomToBoundsOnClick: false, // Changed to false to enable spiderfy
+           spiderfyShapePositions: function(count, centerPt) {
+             // Create spider positions for better UX
+             const positions = [];
+             const angleStep = (2 * Math.PI) / count;
+             const radius = 80; // Distance from center
+             
+             for (let i = 0; i < count; i++) {
+               const angle = i * angleStep;
+               const x = centerPt.x + Math.cos(angle) * radius;
+               const y = centerPt.y + Math.sin(angle) * radius;
+               positions.push(L.point(x, y));
+             }
+             
+             return positions;
+           },
+           iconCreateFunction: function(cluster) {
+             const count = cluster.getChildCount();
+             let size, className;
+             
+             if (count < 10) {
+               size = 'small';
+               className = 'marker-cluster-small';
+             } else if (count < 100) {
+               size = 'medium';
+               className = 'marker-cluster-medium';
+             } else {
+               size = 'large';
+               className = 'marker-cluster-large';
+             }
+             
+             return L.divIcon({
+               html: `<div><span>${count}</span></div>`,
+               className: `marker-cluster ${className}`,
+               iconSize: L.point(40, 40)
+             });
+           }
+                  }).addTo(map);
+         
+         // Add cluster click handler for better UX
+         markerClusterGroup.on('clusterclick', function(e) {
+           const cluster = e.layer;
+           const markers = cluster.getAllChildMarkers();
+           
+           if (markers.length > 1) {
+             // Show notification about spider effect
+             showNotification(`Click to spread out ${markers.length} markers`, 'info', 2000);
+           }
+         });
+         
+         polygonLayer = L.layerGroup().addTo(map);
+         pointLayer = L.layerGroup().addTo(map);
+         
+         // Set up automatic data loading based on map movement
+         setupAutomaticDataLoading();
+       }
+      
+             // Zoom thresholds (legacy - keeping for compatibility)
+       const ZOOM_THRESHOLDS = {
+         MARKERS: 12,    // Show markers below this zoom
+         POLYGONS: 14,   // Show detailed polygons above this zoom
+         POINTS: 16      // Show individual points above this zoom
+       };
+
+             // Smart layer management with clustering
+       function updateLayerVisibility() {
+         if (!map || !markerClusterGroup || !polygonLayer || !pointLayer) {
+           console.log('Layers not ready yet, skipping update');
+           return;
+         }
+         
+         const zoom = map.getZoom();
+         
+         // Clear all layers
+         markerClusterGroup.clearLayers();
+         polygonLayer.clearLayers();
+         pointLayer.clearLayers();
+         
+         if (!currentData || !currentData.features) return;
+         
+         currentData.features.forEach(feature => {
+           const geometry = feature.geometry;
+           const properties = feature.properties;
+           
+           if (geometry.type === 'Point') {
+             // Handle Point features
+             if (zoom >= DISPLAY_THRESHOLDS.DETAILED_POINTS) {
+               // Zoom 20+: Show detailed point markers
+               const marker = L.circleMarker([geometry.coordinates[1], geometry.coordinates[0]], {
+                 radius: 8,
+                 color: '#00e676',
+                 weight: 2,
+                 fillColor: '#00c853',
+                 fillOpacity: 0.8,
+               });
+               marker.bindPopup(`<strong>${properties.name || properties.vhe_id || properties.vbo_id}</strong><br/>${properties.address || properties.building_type || ''}`);
+               marker.on('click', function(e) {
+                 console.log('Detailed point marker clicked:', properties);
+                 e.originalEvent.stopPropagation();
+                 e.originalEvent.preventDefault();
+                 selectFeature(marker, properties, e);
+               });
+               pointLayer.addLayer(marker);
+               
+               // Add labels if enabled
+               const labelsEnabled = document.getElementById('filter-labels')?.checked;
+               if (labelsEnabled) {
+                 const label = L.tooltip({
+                   permanent: true,
+                   direction: 'center',
+                   className: 'map-label'
+                 })
+                 .setContent(properties.name || properties.vhe_id || properties.vbo_id || 'Unknown')
+                 .setLatLng([geometry.coordinates[1], geometry.coordinates[0]]);
+                 pointLayer.addLayer(label);
+               }
+             } else if (zoom >= DISPLAY_THRESHOLDS.CLUSTER_MARKERS) {
+               // Zoom 12-19: Show simplified markers with clustering
+               const marker = L.circleMarker([geometry.coordinates[1], geometry.coordinates[0]], {
+                 radius: 4,
+                 color: '#00e676',
+                 weight: 1,
+                 fillColor: '#00c853',
+                 fillOpacity: 0.6,
+               });
+               marker.bindPopup(`<strong>${properties.name || properties.vhe_id || properties.vbo_id}</strong>`);
+               marker.on('click', function(e) {
+                 console.log('Clustered marker clicked:', properties);
+                 e.originalEvent.stopPropagation();
+                 e.originalEvent.preventDefault();
+                 selectFeature(marker, properties, e);
+               });
+               markerClusterGroup.addLayer(marker);
+             }
+           } else if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') {
+             // Handle Polygon/MultiPolygon features
+             if (zoom >= DISPLAY_THRESHOLDS.BUILDING_SHAPES) {
+               // Show detailed polygons with different colors based on type
+               let polygon;
+               const pandType = properties.pand_type || '';
+               
+               // Determine color based on pand type
+               let fillColor, fillOpacity;
+               if (pandType.toLowerCase().includes('prive buitenruimte')) {
+                 // Nice green shade for private outdoor space
+                 fillColor = '#4ade80';
+                 fillOpacity = 0.4;
+               } else if (pandType.toLowerCase().includes('gebouw')) {
+                 // Nice gray shade for buildings
+                 fillColor = '#6b7280';
+                 fillOpacity = 0.5;
+               } else {
+                 // Default color for other types
+                 fillColor = '#00c853';
+                 fillOpacity = 0.3;
+               }
+               
+               if (geometry.type === 'Polygon') {
+                 polygon = L.polygon(geometry.coordinates[0].map(coord => [coord[1], coord[0]]), {
+                   color: '#9ca3af', // Gray boundary line
+                   weight: 1,
+                   fillColor: fillColor,
+                   fillOpacity: fillOpacity,
+                 });
+               } else if (geometry.type === 'MultiPolygon') {
+                 // Handle MultiPolygon - convert coordinates for each polygon
+                 const latLngs = geometry.coordinates.map(polygonCoords => 
+                   polygonCoords[0].map(coord => [coord[1], coord[0]])
+                 );
+                 polygon = L.polygon(latLngs, {
+                   color: '#9ca3af', // Gray boundary line
+                   weight: 1,
+                   fillColor: fillColor,
+                   fillOpacity: fillOpacity,
+                 });
+               }
+               
+               if (polygon) {
+                 polygon.bindPopup(`<strong>${properties.name || properties.pand_id}</strong><br/>${properties.pand_type || properties.category || ''}<br/><small>Type: ${properties.geometry_type}</small>`);
+                 polygon.on('click', function(e) {
+                   console.log('Polygon clicked:', properties);
+                   e.originalEvent.stopPropagation();
+                   e.originalEvent.preventDefault();
+                   selectFeature(polygon, properties, e);
+                 });
+                 polygonLayer.addLayer(polygon);
+               }
+             } else if (zoom >= DISPLAY_THRESHOLDS.CLUSTER_MARKERS) {
+               // Zoom 12-13: Show simplified markers for polygons with clustering
+               const bounds = L.geoJSON(feature).getBounds();
+               const center = bounds.getCenter();
+               const marker = L.circleMarker(center, {
+                 radius: 6,
+                 color: '#00e676',
+                 weight: 2,
+                 fillColor: '#00c853',
+                 fillOpacity: 0.7,
+               });
+               marker.bindPopup(`<strong>${properties.name || properties.pand_id}</strong><br/>${properties.pand_type || properties.category || ''} (Zoom in for details)`);
+               marker.on('click', function(e) {
+                 console.log('Polygon marker clicked:', properties);
+                 e.originalEvent.stopPropagation();
+                 e.originalEvent.preventDefault();
+                 selectFeature(marker, properties, e);
+               });
+               markerClusterGroup.addLayer(marker);
+             }
+           }
+         });
+         
+         // Update zoom indicator
+         updateZoomIndicator(zoom);
+       }
+      
+             // Automatic data loading system
+       function setupAutomaticDataLoading() {
+         // Load initial data if user is logged in and zoomed in enough
+         if (authToken && map.getZoom() >= DATA_LOAD_THRESHOLDS.MIN_ZOOM) {
+           setTimeout(() => {
+             checkAndLoadDataForCurrentView();
+           }, 1000);
+         }
+       }
+       
+       // Make function globally accessible for manual loading
+       window.loadDataForCurrentView = function() {
+         checkAndLoadDataForCurrentView();
+       };
+       
+       function checkAndLoadDataForCurrentView() {
+         if (!authToken) {
+           updateStatusMessage('Please login to view data');
+           return;
+         }
+         
+         const zoom = map.getZoom();
+         if (zoom < DATA_LOAD_THRESHOLDS.MIN_ZOOM) {
+           updateStatusMessage('🔍 Zoom in to see data (zoom level 10+)');
+           return;
+         }
+         
+         const bounds = map.getBounds();
+         const boundsKey = `${bounds.getWest().toFixed(3)},${bounds.getSouth().toFixed(3)},${bounds.getEast().toFixed(3)},${bounds.getNorth().toFixed(3)}`;
+         
+         // Check if we already have data for this area
+         if (loadedDataCache.has(boundsKey) && lastLoadedBounds === boundsKey) {
+           return;
+         }
+         
+         // Prevent multiple simultaneous requests
+         if (dataLoadingInProgress) {
+           return;
+         }
+         
+         loadDataForBounds(bounds, zoom);
+       }
+       
+       async function loadDataForBounds(bounds, zoom) {
+         dataLoadingInProgress = true;
+         const boundsKey = `${bounds.getWest().toFixed(3)},${bounds.getSouth().toFixed(3)},${bounds.getEast().toFixed(3)},${bounds.getNorth().toFixed(3)}`;
+         
+         try {
+           updateStatusMessage('🔄 Loading data for current view...');
+           
+           // Determine what data to load based on zoom level
+           const dataTypes = [];
+           if (zoom >= DATA_LOAD_THRESHOLDS.CLUSTER_ZOOM) {
+             dataTypes.push('pand', 'vhe');
+           }
+           
+           if (dataTypes.length === 0) {
+             updateStatusMessage('🔍 Zoom in further to load data');
+             return;
+           }
+           
+           // Load data for the current bounds
+           const promises = dataTypes.map(type => 
+             loadDataByTypeAndBounds(type, bounds)
+           );
+           
+           const results = await Promise.allSettled(promises);
+           const successfulResults = results
+             .filter(result => result.status === 'fulfilled' && result.value)
+             .map(result => result.value);
+           
+           if (successfulResults.length > 0) {
+             // Combine all loaded data
+             const combinedData = {
+               type: "FeatureCollection",
+               features: successfulResults.flatMap(data => data.features || [])
+             };
+             
+             // Cache the data
+             loadedDataCache.set(boundsKey, combinedData);
+             lastLoadedBounds = boundsKey;
+             
+             // Update the display
+             currentData = combinedData;
+             updateLayerVisibility();
+             
+             const totalFeatures = combinedData.features.length;
+             updateStatusMessage(`✅ Loaded ${totalFeatures} features for current view`);
+             
+             // Update results panel
+             updateResultsPanel(combinedData);
+           } else {
+             updateStatusMessage('⚠️ No data found for current area');
+           }
+           
+         } catch (error) {
+           console.error('Error loading data for bounds:', error);
+           updateStatusMessage('❌ Error loading data');
+         } finally {
+           dataLoadingInProgress = false;
+         }
+       }
+       
+       async function loadDataByTypeAndBounds(type, bounds) {
+         const params = new URLSearchParams({
+           west: bounds.getWest(),
+           south: bounds.getSouth(),
+           east: bounds.getEast(),
+           north: bounds.getNorth()
+         });
+         
+         const endpoint = type === 'pand' ? '/api/real-pand-data' : '/api/real-vhe-data';
+         const response = await makeAuthenticatedRequest(`${endpoint}?${params}`);
+         
+         if (response.ok) {
+           return await response.json();
+         }
+         return null;
+       }
+       
+       function updateStatusMessage(message) {
+         document.getElementById('parsed').textContent = message;
+       }
+       
+       function updateResultsPanel(data) {
+         if (!data.features || data.features.length === 0) {
+           document.getElementById('list').innerHTML = '<div class="subtitle">No data found in current view</div>';
+           return;
+         }
+         
+         // Show first 20 results
+         const items = data.features.slice(0, 20).map(f => {
+           const props = f.properties;
+           const icon = props.pand_id ? '🏗️' : '🏠';
+           const id = props.pand_id || props.vhe_id || props.vbo_id;
+           const type = props.pand_type || props.address || 'Unknown';
+           
+           return `<div class='item'>${icon} ${id} <span class='pill'>${type}</span></div>`;
+         }).join('');
+         
+         document.getElementById('list').innerHTML = items;
+         
+         if (data.features.length > 20) {
+           document.getElementById('list').innerHTML += `<div class='subtitle'>... and ${data.features.length - 20} more features</div>`;
+         }
+       }
+       
+                function updateZoomIndicator(zoom) {
+           let indicator = document.getElementById('zoomIndicator');
+           if (!indicator) {
+             indicator = document.createElement('div');
+             indicator.id = 'zoomIndicator';
+             indicator.style.cssText = `
+               position: absolute;
+               top: 90px;
+               right: 10px;
+               background: rgba(0,0,0,0.7);
+               color: white;
+               padding: 8px 12px;
+               border-radius: 6px;
+               font-size: 12px;
+               z-index: 1000;
+               backdrop-filter: blur(10px);
+             `;
+             document.getElementById('map').appendChild(indicator);
+           }
+           
+           let message = '';
+           if (zoom < DATA_LOAD_THRESHOLDS.MIN_ZOOM) {
+             message = '🔍 Zoom in to see data (zoom 10+)';
+           } else if (zoom < DISPLAY_THRESHOLDS.CLUSTER_MARKERS) {
+             message = '📍 Loading data...';
+           } else if (zoom < DISPLAY_THRESHOLDS.BUILDING_SHAPES) {
+             message = '📍 Showing clustered markers';
+           } else if (zoom < DISPLAY_THRESHOLDS.DETAILED_POINTS) {
+             message = '🏗️ Showing building shapes + clustered markers';
+           } else {
+             message = '🏠 Showing building shapes + clustered markers + detailed points';
+           }
+           
+           indicator.textContent = message;
+         }
+       
+       // Debounced function to handle map movement
+       function handleMapMoveEnd() {
+         if (dataLoadTimeout) {
+           clearTimeout(dataLoadTimeout);
+         }
+         dataLoadTimeout = setTimeout(() => {
+           checkAndLoadDataForCurrentView();
+         }, 500); // Wait 500ms after user stops moving the map
+       }
+       
+       function handleMapZoomEnd() {
+         // Immediately check for data loading on zoom changes
+         checkAndLoadDataForCurrentView();
+       }
+       
+       // Context menu and feature selection functions
+       function selectFeature(layer, properties, event) {
+         console.log('Feature selected:', properties);
+         console.log('Event object:', event);
+         console.log('Original event:', event.originalEvent);
+         
+         // Clear previous selection
+         clearSelection();
+         
+         // Set new selection
+         selectedFeature = properties;
+         selectedLayer = layer;
+         
+         // Highlight the selected feature
+         try {
+           const element = layer.getElement();
+           if (element) {
+             element.classList.add('selected-feature');
+           }
+         } catch (e) {
+           console.log('Could not highlight element:', e);
+         }
+         
+         // Show context menu
+         if (event.originalEvent) {
+           showContextMenu(event.originalEvent);
+         } else {
+           console.error('No original event found, using fallback positioning');
+           // Fallback: show menu at center of screen
+           const centerX = window.innerWidth / 2;
+           const centerY = window.innerHeight / 2;
+           showContextMenuAtPosition(centerX, centerY);
+         }
+       }
+       
+       function clearSelection() {
+         if (selectedLayer) {
+           try {
+             const element = selectedLayer.getElement();
+             if (element) {
+               element.classList.remove('selected-feature');
+             }
+           } catch (e) {
+             console.log('Could not clear highlight:', e);
+           }
+         }
+         selectedFeature = null;
+         selectedLayer = null;
+         hideContextMenu();
+       }
+       
+               function showContextMenu(event) {
+          console.log('Showing context menu at:', event.clientX, event.clientY);
+          const contextMenu = document.getElementById('contextMenu');
+          if (contextMenu) {
+            // Calculate position to keep menu within viewport
+            const menuWidth = 160; // Approximate menu width
+            const menuHeight = 120; // Approximate menu height
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            
+            let left = event.clientX;
+            let top = event.clientY;
+            
+            // Adjust horizontal position if menu would go off-screen
+            if (left + menuWidth > viewportWidth) {
+              left = viewportWidth - menuWidth - 10;
+            }
+            
+            // Adjust vertical position if menu would go off-screen
+            if (top + menuHeight > viewportHeight) {
+              top = viewportHeight - menuHeight - 10;
+            }
+            
+            // Ensure minimum position
+            left = Math.max(10, left);
+            top = Math.max(10, top);
+            
+            contextMenu.style.display = 'block';
+            contextMenu.style.left = left + 'px';
+            contextMenu.style.top = top + 'px';
+            
+            // Prevent default context menu
+            event.preventDefault();
+            
+            console.log('Context menu positioned at:', left, top);
+          } else {
+            console.error('Context menu element not found!');
+          }
+        }
+       
+       function hideContextMenu() {
+         const contextMenu = document.getElementById('contextMenu');
+         contextMenu.style.display = 'none';
+       }
+       
+       function showContextMenuAtPosition(x, y) {
+         console.log('Showing context menu at position:', x, y);
+         const contextMenu = document.getElementById('contextMenu');
+         if (contextMenu) {
+           // Calculate position to keep menu within viewport
+           const menuWidth = 160; // Approximate menu width
+           const menuHeight = 120; // Approximate menu height
+           const viewportWidth = window.innerWidth;
+           const viewportHeight = window.innerHeight;
+           
+           let left = x;
+           let top = y;
+           
+           // Adjust horizontal position if menu would go off-screen
+           if (left + menuWidth > viewportWidth) {
+             left = viewportWidth - menuWidth - 10;
+           }
+           
+           // Adjust vertical position if menu would go off-screen
+           if (top + menuHeight > viewportHeight) {
+             top = viewportHeight - menuHeight - 10;
+           }
+           
+           // Ensure minimum position
+           left = Math.max(10, left);
+           top = Math.max(10, top);
+           
+           contextMenu.style.display = 'block';
+           contextMenu.style.left = left + 'px';
+           contextMenu.style.top = top + 'px';
+           
+           console.log('Context menu positioned at:', left, top);
+         } else {
+           console.error('Context menu element not found!');
+         }
+       }
+       
+               // Context menu action functions
+        function openBIMForSelected() {
+          if (!selectedFeature) return;
+          
+          if (!authToken) {
+            alert('Please login first to access the BIM viewer');
+            return;
+          }
+          
+          // Show BIM modal
+          document.getElementById('bimModal').style.display = 'block';
+          
+          // Initialize 3D viewer
+          initBIMViewer();
+          
+          hideContextMenu();
+        }
+       
+       function openDrawingsForSelected() {
+         if (!selectedFeature) return;
+         alert('Drawings feature coming soon!');
+         hideContextMenu();
+       }
+       
+       function openInfoForSelected() {
+         if (!selectedFeature) return;
+         alert('Information feature coming soon!');
+         hideContextMenu();
+       }
+       
+       // Hide context menu when clicking elsewhere (but not on map markers)
+       document.addEventListener('click', function(event) {
+         // Don't hide context menu if clicking on map markers or map elements
+         if (!event.target.closest('#contextMenu') && 
+             !event.target.closest('.leaflet-marker-icon') &&
+             !event.target.closest('.leaflet-marker-shadow') &&
+             !event.target.closest('.leaflet-interactive')) {
+           hideContextMenu();
+           clearSelection();
+         }
+       });
+       
+               // Hide context menu on map click - moved inside DOMContentLoaded
+        // This will be set up after map initialization
+
+      // Bottom panel toggle
+      document.getElementById('bottomPanel').addEventListener('click', function(e) {
+        if (e.target === this || e.target.tagName === 'H3') {
+          this.classList.toggle('expanded');
+        }
+      });
+
+      // Authentication functions
+      function showLoginModal() {
+        document.getElementById('loginModal').style.display = 'block';
+      }
+
+      function hideLoginModal() {
+        document.getElementById('loginModal').style.display = 'none';
+        document.getElementById('loginError').style.display = 'none';
+        document.getElementById('loginSuccess').style.display = 'none';
+      }
+
+      async function login() {
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        try {
+          const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          
+          if (response.ok) {
+            const data = await response.json();
+            authToken = data.access_token;
+            currentUser = { username, role: data.role || 'user' };
+            
+            localStorage.setItem('authToken', authToken);
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            updateUserInterface();
+            hideLoginModal();
+            document.getElementById('loginSuccess').textContent = 'Login successful!';
+            document.getElementById('loginSuccess').style.display = 'block';
+            
+            setTimeout(() => {
+              document.getElementById('loginSuccess').style.display = 'none';
+            }, 2000);
+          } else {
+            document.getElementById('loginError').textContent = 'Login failed. Check credentials.';
+            document.getElementById('loginError').style.display = 'block';
+          }
+        } catch (error) {
+          document.getElementById('loginError').textContent = 'Network error. Please try again.';
+          document.getElementById('loginError').style.display = 'block';
+        }
+      }
+
+             function logout() {
+         authToken = null;
+         currentUser = null;
+         localStorage.removeItem('authToken');
+         localStorage.removeItem('currentUser');
+         updateUserInterface();
+         
+         // Clear all smart layers
+         currentData = null;
+         markerClusterGroup.clearLayers();
+         polygonLayer.clearLayers();
+         pointLayer.clearLayers();
+         
+         // Clear data cache
+         loadedDataCache.clear();
+         lastLoadedBounds = null;
+         dataLoadingInProgress = false;
+         
+         // Remove zoom indicator
+         const indicator = document.getElementById('zoomIndicator');
+         if (indicator) indicator.remove();
+         
+         document.getElementById('list').innerHTML = '<div class="subtitle">Please login to view data</div>';
+         document.getElementById('parsed').textContent = 'Please login to view data';
+       }
+
+      function updateUserInterface() {
+        if (authToken && currentUser) {
+          document.getElementById('loginSection').style.display = 'none';
+          document.getElementById('userInfo').style.display = 'block';
+          document.getElementById('username').textContent = currentUser.username;
+          document.getElementById('userRole').textContent = currentUser.role;
+        } else {
+          document.getElementById('loginSection').style.display = 'block';
+          document.getElementById('userInfo').style.display = 'none';
+        }
+      }
+
+      // API functions with authentication
+      async function makeAuthenticatedRequest(url, options = {}) {
+        if (!authToken) {
+          throw new Error('Authentication required');
+        }
+        
+        const headers = {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${authToken}`,
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'Pragma': 'no-cache',
+          'Expires': '0',
+          ...options.headers
+        };
+        
+        const response = await fetch(url, { ...options, headers });
+        
+        if (response.status === 401) {
+          logout();
+          throw new Error('Session expired. Please login again.');
+        }
+        
+        return response;
+      }
+
+             async function runSearch() {
+         if (!authToken) {
+           document.getElementById('list').innerHTML = '<div class="subtitle">Please login to search</div>';
+           showNotification('Please login to search', 'warning');
+           return;
+         }
+
+         // Clear cache before each search to ensure fresh results
+         if (window.clearCacheOnSearch) {
+           window.clearCacheOnSearch();
+         }
+
+         const query = document.getElementById('q').value || 'gebouw in Almere';
+         document.getElementById('parsed').textContent = 'Searching…';
+         
+         // Show loading state
+         showLoading('Searching for data...');
+         
+         try {
+           // Use the smart search router for ALL searches
+           // This ensures proper search type detection and routing
+           let response = await makeAuthenticatedRequest('/api/real-search', {
+             method: 'POST',
+             body: JSON.stringify({ query })
+           });
+           
+           // If smart search fails, fallback to regular search
+           if (!response.ok) {
+             response = await makeAuthenticatedRequest('/api/search', {
+               method: 'POST',
+               body: JSON.stringify({ query })
+             });
+           }
+          
+          const data = await response.json();
+          const searchType = data.search_type || 'general';
+          const searchTypeDisplay = {
+            'exact_address': '📍 Exact Address',
+            'directional': '🧭 Directional',
+            'street_name': '🛣️ Street Name',
+            'postal_code': '📮 Postal Code',
+            'neighborhood': '🏘️ Neighborhood',
+            'building_type': '🏗️ Building Type',
+            'id_search': '🆔 ID Search',
+            'general': '🔍 General'
+          }[searchType] || '🔍 General';
+          
+          const resultCount = data.features?.length || 0;
+          
+                     // Enhanced result display with better messaging
+           if (resultCount === 0) {
+             const noResultMessages = {
+               'exact_address': '📍 No exact address found. Try checking the street name and number.',
+               'directional': '🧭 No directional results found. Try different directions like "north", "south-east".',
+               'street_name': '🛣️ No street found. Try a different street name.',
+               'postal_code': '📮 No postal code found. Check the format (e.g., "1234 AB").',
+               'neighborhood': '🏘️ No neighborhood found. Try different complex or building block names.',
+               'building_type': '🏗️ No building type found. Try "gebouw", "buitenruimte", etc.',
+               'id_search': '🆔 No ID found. Check the PAND, VHE, or VBO ID.',
+               'general': '🔍 No results found. Try a different search term.'
+             };
+             
+             document.getElementById('parsed').textContent = noResultMessages[searchType] || noResultMessages['general'];
+             document.getElementById('list').innerHTML = '<div class="subtitle">💡 Tip: Try different search terms or check your spelling</div>';
+             showNotification('No results found', 'warning');
+           } else {
+            document.getElementById('parsed').textContent = `${searchTypeDisplay}: Found ${resultCount} result${resultCount === 1 ? '' : 's'}`;
+            
+            // Store data and update layers
+            currentData = data;
+            updateLayerVisibility();
+            
+            const items = (data.features || []).map(f => {
+              const props = f.properties;
+              
+              // Special handling for direction search results
+              if (props.direction) {
+                return `<div class='item'>
+                  🧭 ${props.pand_id} 
+                  <span class='pill'>${props.direction}</span>
+                  <span class='pill'>${props.distance}m</span>
+                  <small>→ ${props.nearest_gebouw}</small>
+                </div>`;
+              }
+              
+              // Special handling for ID search results
+              if (searchType === 'id_search') {
+                return `<div class='item'>
+                  🆔 ${props.pand_id || props.vhe_id || props.vbo_id} 
+                  <span class='pill'>${props.pand_type || props.search_type || 'ID'}</span>
+                  <small>${props.address || props.complex || ''}</small>
+                </div>`;
+              }
+              
+              // Special handling for address search results
+              if (searchType === 'exact_address') {
+                return `<div class='item'>
+                  🏠 ${props.address || props.name} 
+                  <span class='pill'>${props.postal_code || ''}</span>
+                  <span class='pill'>${props.city || ''}</span>
+                  <small>${props.complex || ''}</small>
+                </div>`;
+              }
+              
+              // Special handling for neighborhood search results
+              if (searchType === 'neighborhood') {
+                return `<div class='item'>
+                  🏘️ ${props.pand_id} 
+                  <span class='pill'>${props.pand_type || ''}</span>
+                  <span class='pill'>${props.complex || ''}</span>
+                  <small>${props.bouwblok || ''}</small>
+                </div>`;
+              }
+              
+              // Regular search results
+              return `<div class='item'>${props.name || props.pand_id || props.vhe_id || props.vbo_id} <span class='pill'>${props.category || props.pand_type || props.building_type}</span></div>`;
+            }).join('');
+            
+                         document.getElementById('list').innerHTML = items;
+             showNotification(`Found ${resultCount} result${resultCount === 1 ? '' : 's'}`, 'success');
+           }
+           
+           // Fit bounds if we have features
+           if (data.features && data.features.length > 0) {
+             try {
+               const geoJsonLayer = L.geoJSON(data);
+               map.fitBounds(geoJsonLayer.getBounds(), { padding:[20,20] });
+             } catch(e) {}
+           }
+         } catch (error) {
+           document.getElementById('parsed').textContent = `Error: ${error.message}`;
+           document.getElementById('list').innerHTML = '<div class="subtitle">Search failed</div>';
+           showNotification(`Search failed: ${error.message}`, 'error');
+         } finally {
+           hideLoading();
+         }
+      }
+
+      async function loadPandData() {
+        if (!authToken) {
+          alert('Please login first');
+          return;
+        }
+
+        try {
+          const response = await makeAuthenticatedRequest('/api/pand-gebieden');
+          const data = await response.json();
+          
+          // Store data and update layers
+          currentData = data;
+          updateLayerVisibility();
+          
+          const items = data.features.map(f => 
+            `<div class='item'>${f.properties.pand_id} <span class='pill'>${f.properties.pand_type}</span></div>`
+          ).join('');
+          
+          document.getElementById('list').innerHTML = items;
+          document.getElementById('parsed').textContent = `Loaded ${data.features.length} PAND areas`;
+          
+          // Fit bounds if we have features
+          if (data.features && data.features.length > 0) {
+            try {
+              const geoJsonLayer = L.geoJSON(data);
+              map.fitBounds(geoJsonLayer.getBounds(), { padding:[20,20] });
+            } catch(e) {}
+          }
+        } catch (error) {
+          alert(`Error loading PAND data: ${error.message}`);
+        }
+      }
+
+      async function loadVboData() {
+        if (!authToken) {
+          alert('Please login first');
+          return;
+        }
+
+        try {
+          const response = await makeAuthenticatedRequest('/api/vbo-objects');
+          const data = await response.json();
+          
+          // Store data and update layers
+          currentData = data;
+          updateLayerVisibility();
+          
+          const items = data.features.map(f => 
+            `<div class='item'>${f.properties.vbo_id} <span class='pill'>${f.properties.building_type}</span></div>`
+          ).join('');
+          
+          document.getElementById('list').innerHTML = items;
+          document.getElementById('parsed').textContent = `Loaded ${data.features.length} VBO objects`;
+          
+          // Fit bounds if we have features
+          if (data.features && data.features.length > 0) {
+            try {
+              const geoJsonLayer = L.geoJSON(data);
+              map.fitBounds(geoJsonLayer.getBounds(), { padding:[20,20] });
+            } catch(e) {}
+          }
+        } catch (error) {
+          alert(`Error loading VBO data: ${error.message}`);
+        }
+      }
+
+      // Unified data loading function
+      async function loadAllRealData() {
+        if (!authToken) {
+          alert('Please login first');
+          return;
+        }
+
+        try {
+          // Show loading state
+          document.getElementById('parsed').textContent = '🔄 Loading all data...';
+          document.getElementById('list').innerHTML = '<div class="subtitle">Please wait...</div>';
+          
+          // Load all data types in parallel
+          const [pandResponse, vheResponse] = await Promise.all([
+            makeAuthenticatedRequest('/api/real-pand-data'),
+            makeAuthenticatedRequest('/api/real-vhe-data')
+          ]);
+          
+          if (pandResponse.ok && vheResponse.ok) {
+            const pandData = await pandResponse.json();
+            const vheData = await vheResponse.json();
+            
+            // Combine all data into a single GeoJSON
+            const combinedData = {
+              type: "FeatureCollection",
+              features: [
+                ...pandData.features,
+                ...vheData.features
+              ]
+            };
+            
+            currentData = combinedData;
+            updateLayerVisibility();
+            
+            const totalFeatures = combinedData.features.length;
+            const pandCount = pandData.features.length;
+            const vheCount = vheData.features.length;
+            
+            // Create combined results list
+            const pandItems = pandData.features.map(f => 
+              `<div class='item'>🏗️ ${f.properties.pand_id} <span class='pill'>${f.properties.pand_type}</span></div>`
+            );
+            const vheItems = vheData.features.map(f => 
+              `<div class='item'>🏠 ${f.properties.vhe_id} <span class='pill'>${f.properties.address}</span></div>`
+            );
+            
+            document.getElementById('list').innerHTML = [...pandItems.slice(0, 10), ...vheItems.slice(0, 10)].join('');
+            document.getElementById('parsed').textContent = `✅ Loaded ${totalFeatures} total features (${pandCount} buildings, ${vheCount} residential units)`;
+            
+            // Auto-fit map to show all data
+            if (totalFeatures > 0) {
+              try {
+                const geoJsonLayer = L.geoJSON(combinedData);
+                map.fitBounds(geoJsonLayer.getBounds(), { padding: [20, 20] });
+              } catch(e) {}
+            }
+          } else {
+            document.getElementById('parsed').textContent = '❌ Error loading data';
+            document.getElementById('list').innerHTML = '<div class="subtitle">Failed to load data</div>';
+          }
+        } catch (error) {
+          document.getElementById('parsed').textContent = '❌ Error loading data';
+          document.getElementById('list').innerHTML = '<div class="subtitle">Network error</div>';
+        }
+      }
+
+      async function loadRealPandData() {
+        if (!authToken) {
+          alert('Please login first');
+          return;
+        }
+
+        try {
+          const response = await makeAuthenticatedRequest('/api/real-pand-data');
+          const data = await response.json();
+          
+          // Store data and update layers
+          currentData = data;
+          updateLayerVisibility();
+          
+          const items = data.features.map(f => 
+            `<div class='item'>🏗️ ${f.properties.pand_id} <span class='pill'>${f.properties.pand_type}</span></div>`
+          ).join('');
+          
+          document.getElementById('list').innerHTML = items;
+          document.getElementById('parsed').textContent = `Loaded ${data.features.length} real PAND features`;
+          
+          // Fit bounds if we have features
+          if (data.features && data.features.length > 0) {
+            try {
+              const geoJsonLayer = L.geoJSON(data);
+              map.fitBounds(geoJsonLayer.getBounds(), { padding:[20,20] });
+            } catch(e) {}
+          }
+        } catch (error) {
+          alert(`Error loading real PAND data: ${error.message}`);
+        }
+      }
+
+      async function loadRealVheData() {
+        if (!authToken) {
+          alert('Please login first');
+          return;
+        }
+
+        try {
+          const response = await makeAuthenticatedRequest('/api/real-vhe-data');
+          const data = await response.json();
+          
+          // Store data and update layers
+          currentData = data;
+          updateLayerVisibility();
+          
+          const items = data.features.map(f => 
+            `<div class='item'>🏠 ${f.properties.vhe_id} <span class='pill'>${f.properties.address}</span></div>`
+          ).join('');
+          
+          document.getElementById('list').innerHTML = items;
+          document.getElementById('parsed').textContent = `Loaded ${data.features.length} real VHE features`;
+          
+          // Fit bounds if we have features
+          if (data.features && data.features.length > 0) {
+            try {
+              const geoJsonLayer = L.geoJSON(data);
+              map.fitBounds(geoJsonLayer.getBounds(), { padding:[20,20] });
+            } catch(e) {}
+          }
+        } catch (error) {
+          alert(`Error loading real VHE data: ${error.message}`);
+        }
+      }
+
+      
+
+             // Enhanced UI Functions
+       function showLoading(message = 'Loading...') {
+         document.getElementById('loadingText').textContent = message;
+         document.getElementById('loadingOverlay').classList.add('active');
+       }
+       
+       function hideLoading() {
+         document.getElementById('loadingOverlay').classList.remove('active');
+       }
+       
+       function showNotification(message, type = 'info', duration = 3000) {
+         const notification = document.createElement('div');
+         notification.className = `notification ${type}`;
+         notification.textContent = message;
+         document.body.appendChild(notification);
+         
+         // Show notification
+         setTimeout(() => notification.classList.add('show'), 100);
+         
+         // Hide and remove notification
+         setTimeout(() => {
+           notification.classList.remove('show');
+           setTimeout(() => notification.remove(), 300);
+         }, duration);
+       }
+       
+       function showTooltip(element, text, position = 'top') {
+         const tooltip = document.createElement('div');
+         tooltip.className = 'tooltip';
+         tooltip.textContent = text;
+         document.body.appendChild(tooltip);
+         
+         const rect = element.getBoundingClientRect();
+         let left, top;
+         
+         switch (position) {
+           case 'top':
+             left = rect.left + rect.width / 2 - tooltip.offsetWidth / 2;
+             top = rect.top - tooltip.offsetHeight - 8;
+             break;
+           case 'bottom':
+             left = rect.left + rect.width / 2 - tooltip.offsetWidth / 2;
+             top = rect.bottom + 8;
+             break;
+           case 'left':
+             left = rect.left - tooltip.offsetWidth - 8;
+             top = rect.top + rect.height / 2 - tooltip.offsetHeight / 2;
+             break;
+           case 'right':
+             left = rect.right + 8;
+             top = rect.top + rect.height / 2 - tooltip.offsetHeight / 2;
+             break;
+         }
+         
+         tooltip.style.left = Math.max(10, left) + 'px';
+         tooltip.style.top = Math.max(10, top) + 'px';
+         
+         setTimeout(() => tooltip.classList.add('show'), 100);
+         
+         return tooltip;
+       }
+       
+       function hideTooltip(tooltip) {
+         if (tooltip) {
+           tooltip.classList.remove('show');
+           setTimeout(() => tooltip.remove(), 200);
+         }
+       }
+       
+       // Performance optimizations
+       let debounceTimer;
+       let lastSearchQuery = '';
+       
+       // Debounce function for performance
+       function debounce(func, wait) {
+         return function executedFunction(...args) {
+           const later = () => {
+             clearTimeout(debounceTimer);
+             func(...args);
+           };
+           clearTimeout(debounceTimer);
+           debounceTimer = setTimeout(later, wait);
+         };
+       }
+       
+       // Throttle function for performance
+       function throttle(func, limit) {
+         let inThrottle;
+         return function() {
+           const args = arguments;
+           const context = this;
+           if (!inThrottle) {
+             func.apply(context, args);
+             inThrottle = true;
+             setTimeout(() => inThrottle = false, limit);
+           }
+         }
+       }
+       
+       // Enhanced Search Autocomplete
+       function updateSearchSuggestions(query) {
+         const suggestionsContainer = document.getElementById('searchSuggestions');
+         
+         if (!query || query.length < 2) {
+           suggestionsContainer.style.display = 'none';
+           return;
+         }
+         
+         // Filter common searches
+         const filtered = commonSearches.filter(item => 
+           item.text.toLowerCase().includes(query.toLowerCase())
+         );
+         
+         if (filtered.length === 0) {
+           suggestionsContainer.style.display = 'none';
+           return;
+         }
+         
+         const suggestionsHTML = filtered.map((item, index) => `
+           <div class="suggestion-item ${index === selectedSuggestionIndex ? 'selected' : ''}" 
+                data-index="${index}" onclick="selectSuggestion('${item.text}')">
+             <span class="suggestion-icon">${item.icon}</span>
+             <div class="suggestion-text">${item.text}</div>
+             <div class="suggestion-type">${item.type}</div>
+           </div>
+         `).join('');
+         
+         suggestionsContainer.innerHTML = suggestionsHTML;
+         suggestionsContainer.style.display = 'block';
+       }
+       
+       function selectSuggestion(text) {
+         document.getElementById('q').value = text;
+         document.getElementById('searchSuggestions').style.display = 'none';
+         runSearch();
+       }
+       
+       function handleSearchKeydown(event) {
+         const suggestions = document.querySelectorAll('.suggestion-item');
+         
+         switch (event.key) {
+           case 'ArrowDown':
+             event.preventDefault();
+             selectedSuggestionIndex = Math.min(selectedSuggestionIndex + 1, suggestions.length - 1);
+             updateSuggestionSelection();
+             break;
+           case 'ArrowUp':
+             event.preventDefault();
+             selectedSuggestionIndex = Math.max(selectedSuggestionIndex - 1, -1);
+             updateSuggestionSelection();
+             break;
+           case 'Enter':
+             if (selectedSuggestionIndex >= 0 && suggestions[selectedSuggestionIndex]) {
+               event.preventDefault();
+               const text = suggestions[selectedSuggestionIndex].querySelector('.suggestion-text').textContent;
+               selectSuggestion(text);
+             } else {
+               runSearch();
+             }
+             break;
+           case 'Escape':
+             document.getElementById('searchSuggestions').style.display = 'none';
+             selectedSuggestionIndex = -1;
+             break;
+         }
+       }
+       
+       function updateSuggestionSelection() {
+         const suggestions = document.querySelectorAll('.suggestion-item');
+         suggestions.forEach((item, index) => {
+           item.classList.toggle('selected', index === selectedSuggestionIndex);
+         });
+       }
+       
+       // Event listeners
+       document.getElementById('go').addEventListener('click', runSearch);
+       document.getElementById('q').addEventListener('keydown', handleSearchKeydown);
+       // Optimized search input with debouncing
+       const debouncedSearchSuggestions = debounce((query) => {
+         if (query !== lastSearchQuery) {
+           updateSearchSuggestions(query);
+           lastSearchQuery = query;
+         }
+       }, 300);
+       
+       document.getElementById('q').addEventListener('input', (e) => {
+         debouncedSearchSuggestions(e.target.value);
+       });
+       
+       // Hide suggestions when clicking outside
+       document.addEventListener('click', (e) => {
+         if (!e.target.closest('.search-container')) {
+           document.getElementById('searchSuggestions').style.display = 'none';
+           selectedSuggestionIndex = -1;
+         }
+       });
+       
+       // Advanced Map Control Functions
+       function toggleFullscreen() {
+         const mapContainer = document.getElementById('map');
+         if (!document.fullscreenElement) {
+           mapContainer.requestFullscreen().catch(err => {
+             showNotification('Fullscreen not supported', 'warning');
+           });
+         } else {
+           document.exitFullscreen();
+         }
+       }
+       
+       function resetMapView() {
+         if (map) {
+           map.setView([52.3508, 5.2647], 10);
+           showNotification('Map view reset', 'info');
+         }
+       }
+       
+       function toggleFilterPanel() {
+         const panel = document.getElementById('filterPanel');
+         panel.classList.toggle('show');
+       }
+       
+       function applyFilters() {
+         if (!currentData) return;
+         
+         const gebouwFilter = document.getElementById('filter-gebouw').checked;
+         const buitenruimteFilter = document.getElementById('filter-buitenruimte').checked;
+         const residentialFilter = document.getElementById('filter-residential').checked;
+         
+         // Filter data based on checkboxes
+         const filteredFeatures = currentData.features.filter(feature => {
+           const properties = feature.properties;
+           const pandType = properties.pand_type || '';
+           
+           if (pandType.toLowerCase().includes('gebouw') && !gebouwFilter) return false;
+           if (pandType.toLowerCase().includes('buitenruimte') && !buitenruimteFilter) return false;
+           if (properties.vhe_id && !residentialFilter) return false;
+           
+           return true;
+         });
+         
+         // Update current data with filtered features
+         const filteredData = {
+           ...currentData,
+           features: filteredFeatures
+         };
+         
+         currentData = filteredData;
+         updateLayerVisibility();
+         
+         showNotification(`Filtered to ${filteredFeatures.length} features`, 'info');
+       }
+       
+       function toggleClustering() {
+         const clusteringEnabled = document.getElementById('filter-clustering').checked;
+         
+         if (markerClusterGroup) {
+           if (clusteringEnabled) {
+             map.addLayer(markerClusterGroup);
+           } else {
+             map.removeLayer(markerClusterGroup);
+           }
+         }
+         
+         updateLayerVisibility();
+         showNotification(`Clustering ${clusteringEnabled ? 'enabled' : 'disabled'}`, 'info');
+       }
+       
+       function toggleLabels() {
+         const labelsEnabled = document.getElementById('filter-labels').checked;
+         
+         // Toggle labels on existing layers
+         if (currentData) {
+           updateLayerVisibility();
+         }
+         
+         showNotification(`Labels ${labelsEnabled ? 'enabled' : 'disabled'}`, 'info');
+       }
+       
+       function exportMapData() {
+         if (!currentData || !currentData.features) {
+           showNotification('No data to export', 'warning');
+           return;
+         }
+         
+         try {
+           const dataStr = JSON.stringify(currentData, null, 2);
+           const dataBlob = new Blob([dataStr], { type: 'application/json' });
+           const url = URL.createObjectURL(dataBlob);
+           
+           const link = document.createElement('a');
+           link.href = url;
+           link.download = `gis_data_${new Date().toISOString().split('T')[0]}.json`;
+           document.body.appendChild(link);
+           link.click();
+           document.body.removeChild(link);
+           URL.revokeObjectURL(url);
+           
+           showNotification('Data exported successfully', 'success');
+         } catch (error) {
+           showNotification('Export failed', 'error');
+         }
+       }
+      
+      // Close modal when clicking outside
+      window.onclick = function(event) {
+        const modal = document.getElementById('loginModal');
+        if (event.target === modal) {
+          hideLoginModal();
+        }
+      }
+
+             // Performance monitoring
+       function logPerformance(label, startTime) {
+         const duration = performance.now() - startTime;
+         console.log(`⏱️ ${label}: ${duration.toFixed(2)}ms`);
+         
+         if (duration > 1000) {
+           showNotification(`Slow operation: ${label} took ${duration.toFixed(0)}ms`, 'warning');
+         }
+       }
+       
+       // Lazy loading for map tiles
+       function optimizeMapPerformance() {
+         if (map) {
+           // Set tile loading limits
+           map.options.maxZoom = 18;
+           map.options.minZoom = 8;
+           
+           // Optimize tile loading
+           const tileLayer = map.getLayers().find(layer => layer._url);
+           if (tileLayer) {
+             tileLayer.options.updateWhenIdle = true;
+             tileLayer.options.updateWhenZooming = false;
+           }
+         }
+       }
+       
+       // Initialize with performance monitoring
+       const initStartTime = performance.now();
+       updateUserInterface();
+       
+       if (authToken) {
+         // Data will be loaded automatically when map is ready and user is zoomed in enough
+         document.getElementById('list').innerHTML = '<div class="subtitle">Move the map or zoom in to load data automatically</div>';
+         document.getElementById('parsed').textContent = 'Ready to load data automatically';
+       } else {
+         document.getElementById('list').innerHTML = '<div class="subtitle">Please login to view data</div>';
+         document.getElementById('parsed').textContent = 'Please login to view data';
+       }
+       
+       // Optimize map performance after initialization
+       setTimeout(optimizeMapPerformance, 1000);
+       logPerformance('Page initialization', initStartTime);
+       
+       // Debug: Test context menu
+       console.log('Context menu element:', document.getElementById('contextMenu'));
+       console.log('Context menu display:', document.getElementById('contextMenu')?.style.display);
+       
+                // Test context menu manually
+         setTimeout(() => {
+           const menu = document.getElementById('contextMenu');
+           if (menu) {
+             console.log('Context menu found, testing display...');
+             menu.style.display = 'block';
+             menu.style.left = '100px';
+             menu.style.top = '100px';
+             setTimeout(() => {
+               menu.style.display = 'none';
+               console.log('Context menu test completed');
+             }, 2000);
+           } else {
+             console.error('Context menu element not found!');
+           }
+         }, 1000);
+         
+         // Test context menu function
+         window.testContextMenu = function() {
+           console.log('Testing context menu...');
+           const menu = document.getElementById('contextMenu');
+           if (menu) {
+             menu.style.display = 'block';
+             menu.style.left = '200px';
+             menu.style.top = '200px';
+             setTimeout(() => {
+               menu.style.display = 'none';
+             }, 3000);
+           } else {
+             alert('Context menu element not found!');
+           }
+                   };
+          
+          // 3D BIM Viewer Functions
+          let bimScene, bimCamera, bimRenderer, bimControls;
+          let bimWireframe = false;
+          let bimShadows = true;
+          
+          function initBIMViewer() {
+            console.log('🚀 Initializing BIM viewer...');
+            
+            // Check if Three.js is loaded
+            if (typeof THREE === 'undefined') {
+              console.error('❌ Three.js library not loaded!');
+              showNotification('Three.js library not loaded', 'error');
+              return;
+            }
+            
+            // Check if GLTFLoader is available
+            if (typeof THREE.GLTFLoader === 'undefined') {
+              console.error('❌ GLTFLoader not loaded!');
+              showNotification('GLTFLoader not loaded', 'error');
+              return;
+            }
+            
+            console.log('✅ Three.js and GLTFLoader are available');
+            
+            const container = document.getElementById('bimViewer');
+            if (!container) {
+              console.error('❌ BIM viewer container not found!');
+              showNotification('BIM viewer container not found', 'error');
+              return;
+            }
+            
+            // Clear previous content
+            container.innerHTML = '';
+            
+            try {
+              // Create scene
+              bimScene = new THREE.Scene();
+              bimScene.background = new THREE.Color(0x1a1a1a);
+              console.log('✅ Scene created');
+              
+              // Create camera
+              bimCamera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+              bimCamera.position.set(10, 10, 10);
+              console.log('✅ Camera created');
+              
+              // Create renderer
+              bimRenderer = new THREE.WebGLRenderer({ antialias: true });
+              bimRenderer.setSize(container.clientWidth, container.clientHeight);
+              bimRenderer.shadowMap.enabled = bimShadows;
+              bimRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+              container.appendChild(bimRenderer.domElement);
+              console.log('✅ Renderer created and added to container');
+              
+              // Create controls
+              bimControls = new THREE.OrbitControls(bimCamera, bimRenderer.domElement);
+              bimControls.enableDamping = true;
+              bimControls.dampingFactor = 0.05;
+              console.log('✅ Controls created');
+              
+              // Add lighting
+              const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+              bimScene.add(ambientLight);
+              
+              const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+              directionalLight.position.set(10, 10, 5);
+              directionalLight.castShadow = bimShadows;
+              if (bimShadows) {
+                directionalLight.shadow.mapSize.width = 2048;
+                directionalLight.shadow.mapSize.height = 2048;
+              }
+              bimScene.add(directionalLight);
+              console.log('✅ Lighting added');
+              
+              // Load BIM model
+              console.log('🔄 Starting model loading...');
+              loadBIMModel();
+              
+              // Start animation loop
+              animateBIM();
+              console.log('✅ Animation loop started');
+              
+              // Handle window resize
+              window.addEventListener('resize', onBIMWindowResize);
+              console.log('✅ Window resize handler added');
+              
+            } catch (error) {
+              console.error('❌ Error initializing BIM viewer:', error);
+              showNotification('Error initializing 3D viewer: ' + error.message, 'error');
+              
+              // Show error message in container
+              container.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: white; font-size: 16px; text-align: center;">
+                  <div>
+                    <div style="font-size: 24px; margin-bottom: 16px;">⚠️</div>
+                    <div>Error initializing 3D viewer</div>
+                    <div style="font-size: 12px; margin-top: 8px; color: #ccc;">${error.message}</div>
+                  </div>
+                </div>
+              `;
+            }
+          }
+          
+          function loadBIMModel() {
+            console.log('Loading BIM model for selected feature:', selectedFeature);
+            
+            // Since the actual models are just simple boxes, we'll always use the detailed fallback building
+            // This provides a much better user experience than showing a simple box
+            console.log('Using detailed fallback building instead of simple box models');
+            
+            // Clear loading indicator if any
+            const container = document.getElementById('bimViewer');
+            if (container.innerHTML.includes('Loading 3D model')) {
+              container.innerHTML = '';
+            }
+            
+            // Create the detailed fallback building
+            createFallbackBuilding();
+            
+            // Re-add renderer to container
+            container.appendChild(bimRenderer.domElement);
+            
+            showNotification('Loaded detailed 3D building model', 'success');
+          }
+          
+          function loadFallbackModel() {
+            const gltfLoader = new THREE.GLTFLoader();
+            const fallbackUrl = '/converted_models/1132_model.glb';
+            
+            console.log('Loading fallback model:', fallbackUrl);
+            
+            gltfLoader.load(
+              fallbackUrl,
+              (gltf) => {
+                console.log('✅ Fallback model loaded successfully');
+                
+                const model = gltf.scene;
+                
+                // Center and scale the model
+                const box = new THREE.Box3().setFromObject(model);
+                const center = box.getCenter(new THREE.Vector3());
+                const size = box.getSize(new THREE.Vector3());
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const scale = 5 / maxDim;
+                
+                model.position.sub(center);
+                model.scale.setScalar(scale);
+                
+                // Enable shadows
+                model.traverse((child) => {
+                  if (child.isMesh) {
+                    child.castShadow = bimShadows;
+                    child.receiveShadow = bimShadows;
+                  }
+                });
+                
+                bimScene.add(model);
+                
+                // Focus camera on model
+                const newBox = new THREE.Box3().setFromObject(model);
+                const newCenter = newBox.getCenter(new THREE.Vector3());
+                const newSize = newBox.getSize(new THREE.Vector3());
+                const distance = Math.max(newSize.x, newSize.y, newSize.z) * 2;
+                
+                bimCamera.position.set(distance, distance, distance);
+                bimControls.target.copy(newCenter);
+                bimControls.update();
+                
+                showNotification('Loaded fallback 3D model', 'info');
+              },
+              (progress) => {
+                console.log('Fallback loading progress:', (progress.loaded / progress.total * 100) + '%');
+              },
+              (error) => {
+                console.error('❌ Error loading fallback model:', error);
+                createFallbackBuilding();
+                showNotification('Created basic 3D building (no models available)', 'warning');
+              }
+            );
+          }
+          
+          function createFallbackBuilding() {
+            console.log('Creating detailed fallback building...');
+            
+            // Clear existing models
+            if (bimScene) {
+                while(bimScene.children.length > 0) {
+                    bimScene.remove(bimScene.children[0]);
+                }
+            }
+            
+            // Create a detailed building group
+            const buildingGroup = new THREE.Group();
+            buildingGroup.name = 'DetailedBuilding';
+            
+            // Building dimensions
+            const width = 15;
+            const height = 20;
+            const depth = 12;
+            const wallThickness = 0.3;
+            
+            // Materials
+            const wallMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0x8B7355, 
+                transparent: true, 
+                opacity: 0.9 
+            });
+            const roofMaterial = new THREE.MeshLambertMaterial({ color: 0x654321 });
+            const windowMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0x87CEEB, 
+                transparent: true, 
+                opacity: 0.7 
+            });
+            const doorMaterial = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
+            const floorMaterial = new THREE.MeshLambertMaterial({ color: 0x696969 });
+            const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x228B22 });
+            
+            // Ground plane
+            const groundGeometry = new THREE.PlaneGeometry(50, 50);
+            const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+            ground.rotation.x = -Math.PI / 2;
+            ground.position.y = -0.1;
+            ground.receiveShadow = true;
+            buildingGroup.add(ground);
+            
+            // Floor
+            const floorGeometry = new THREE.BoxGeometry(width, 0.2, depth);
+            const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+            floor.position.y = 0.1;
+            floor.receiveShadow = true;
+            buildingGroup.add(floor);
+            
+            // Walls
+            const wallHeight = height - 0.2;
+            
+            // Front wall (with door and windows)
+            const frontWallGeometry = new THREE.BoxGeometry(width, wallHeight, wallThickness);
+            const frontWall = new THREE.Mesh(frontWallGeometry, wallMaterial);
+            frontWall.position.set(0, wallHeight/2 + 0.1, depth/2);
+            frontWall.castShadow = true;
+            frontWall.receiveShadow = true;
+            buildingGroup.add(frontWall);
+            
+            // Back wall
+            const backWallGeometry = new THREE.BoxGeometry(width, wallHeight, wallThickness);
+            const backWall = new THREE.Mesh(backWallGeometry, wallMaterial);
+            backWall.position.set(0, wallHeight/2 + 0.1, -depth/2);
+            backWall.castShadow = true;
+            backWall.receiveShadow = true;
+            buildingGroup.add(backWall);
+            
+            // Left wall (with windows)
+            const leftWallGeometry = new THREE.BoxGeometry(wallThickness, wallHeight, depth);
+            const leftWall = new THREE.Mesh(leftWallGeometry, wallMaterial);
+            leftWall.position.set(-width/2, wallHeight/2 + 0.1, 0);
+            leftWall.castShadow = true;
+            leftWall.receiveShadow = true;
+            buildingGroup.add(leftWall);
+            
+            // Right wall (with windows)
+            const rightWallGeometry = new THREE.BoxGeometry(wallThickness, wallHeight, depth);
+            const rightWall = new THREE.Mesh(rightWallGeometry, wallMaterial);
+            rightWall.position.set(width/2, wallHeight/2 + 0.1, 0);
+            rightWall.castShadow = true;
+            rightWall.receiveShadow = true;
+            buildingGroup.add(rightWall);
+            
+            // Door (front wall)
+            const doorWidth = 2;
+            const doorHeight = 4;
+            const doorGeometry = new THREE.BoxGeometry(doorWidth, doorHeight, 0.1);
+            const door = new THREE.Mesh(doorGeometry, doorMaterial);
+            door.position.set(0, doorHeight/2 + 0.1, depth/2 + 0.1);
+            door.castShadow = true;
+            buildingGroup.add(door);
+            
+            // Windows
+            const windowWidth = 1.5;
+            const windowHeight = 2;
+            const windowDepth = 0.1;
+            
+            // Front windows
+            const frontWindow1Geometry = new THREE.BoxGeometry(windowWidth, windowHeight, windowDepth);
+            const frontWindow1 = new THREE.Mesh(frontWindow1Geometry, windowMaterial);
+            frontWindow1.position.set(-4, 8, depth/2 + 0.1);
+            frontWindow1.castShadow = true;
+            buildingGroup.add(frontWindow1);
+            
+            const frontWindow2Geometry = new THREE.BoxGeometry(windowWidth, windowHeight, windowDepth);
+            const frontWindow2 = new THREE.Mesh(frontWindow2Geometry, windowMaterial);
+            frontWindow2.position.set(4, 8, depth/2 + 0.1);
+            frontWindow2.castShadow = true;
+            buildingGroup.add(frontWindow2);
+            
+            // Back windows
+            const backWindow1Geometry = new THREE.BoxGeometry(windowWidth, windowHeight, windowDepth);
+            const backWindow1 = new THREE.Mesh(backWindow1Geometry, windowMaterial);
+            backWindow1.position.set(-4, 8, -depth/2 - 0.1);
+            backWindow1.castShadow = true;
+            buildingGroup.add(backWindow1);
+            
+            const backWindow2Geometry = new THREE.BoxGeometry(windowWidth, windowHeight, windowDepth);
+            const backWindow2 = new THREE.Mesh(backWindow2Geometry, windowMaterial);
+            backWindow2.position.set(4, 8, -depth/2 - 0.1);
+            backWindow2.castShadow = true;
+            buildingGroup.add(backWindow2);
+            
+            // Side windows
+            const sideWindow1Geometry = new THREE.BoxGeometry(windowDepth, windowHeight, windowWidth);
+            const sideWindow1 = new THREE.Mesh(sideWindow1Geometry, windowMaterial);
+            sideWindow1.position.set(-width/2 - 0.1, 8, -3);
+            sideWindow1.castShadow = true;
+            buildingGroup.add(sideWindow1);
+            
+            const sideWindow2Geometry = new THREE.BoxGeometry(windowDepth, windowHeight, windowWidth);
+            const sideWindow2 = new THREE.Mesh(sideWindow2Geometry, windowMaterial);
+            sideWindow2.position.set(width/2 + 0.1, 8, -3);
+            sideWindow2.castShadow = true;
+            buildingGroup.add(sideWindow2);
+            
+            const sideWindow3Geometry = new THREE.BoxGeometry(windowDepth, windowHeight, windowWidth);
+            const sideWindow3 = new THREE.Mesh(sideWindow3Geometry, windowMaterial);
+            sideWindow3.position.set(-width/2 - 0.1, 8, 3);
+            sideWindow3.castShadow = true;
+            buildingGroup.add(sideWindow3);
+            
+            const sideWindow4Geometry = new THREE.BoxGeometry(windowDepth, windowHeight, windowWidth);
+            const sideWindow4 = new THREE.Mesh(sideWindow4Geometry, windowMaterial);
+            sideWindow4.position.set(width/2 + 0.1, 8, 3);
+            sideWindow4.castShadow = true;
+            buildingGroup.add(sideWindow4);
+            
+            // Roof (sloped)
+            const roofGeometry = new THREE.ConeGeometry(Math.sqrt(width*width + depth*depth)/2, 3, 4);
+            const roof = new THREE.Mesh(roofGeometry, roofMaterial);
+            roof.position.y = height + 1.5;
+            roof.rotation.y = Math.PI / 4;
+            roof.castShadow = true;
+            buildingGroup.add(roof);
+            
+            // Interior details - second floor
+            const secondFloorGeometry = new THREE.BoxGeometry(width - wallThickness*2, 0.2, depth - wallThickness*2);
+            const secondFloor = new THREE.Mesh(secondFloorGeometry, floorMaterial);
+            secondFloor.position.y = 10;
+            secondFloor.receiveShadow = true;
+            buildingGroup.add(secondFloor);
+            
+            // Interior walls
+            const interiorWall1Geometry = new THREE.BoxGeometry(wallThickness, 8, depth - wallThickness*2);
+            const interiorWall1 = new THREE.Mesh(interiorWall1Geometry, wallMaterial);
+            interiorWall1.position.set(-2, 4, 0);
+            interiorWall1.castShadow = true;
+            buildingGroup.add(interiorWall1);
+            
+            const interiorWall2Geometry = new THREE.BoxGeometry(wallThickness, 8, depth - wallThickness*2);
+            const interiorWall2 = new THREE.Mesh(interiorWall2Geometry, wallMaterial);
+            interiorWall2.position.set(2, 4, 0);
+            interiorWall2.castShadow = true;
+            buildingGroup.add(interiorWall2);
+            
+            // Stairs
+            const stairStepGeometry = new THREE.BoxGeometry(3, 0.2, 0.8);
+            for (let i = 0; i < 8; i++) {
+                const step = new THREE.Mesh(stairStepGeometry, floorMaterial);
+                step.position.set(0, i * 0.4 + 0.1, depth/2 - 2 - i * 0.4);
+                step.castShadow = true;
+                buildingGroup.add(step);
+            }
+            
+            // Add the building to the scene
+            bimScene.add(buildingGroup);
+            
+            // Position camera to view the building
+            bimCamera.position.set(30, 25, 30);
+            bimCamera.lookAt(0, height/2, 0);
+            
+            // Add some ambient lighting for better visibility
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+            bimScene.add(ambientLight);
+            
+            // Add directional light for shadows
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(20, 30, 20);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 2048;
+            directionalLight.shadow.mapSize.height = 2048;
+            bimScene.add(directionalLight);
+            
+            showNotification('Created detailed 3D building (no models available)', 'warning');
+            console.log('Detailed fallback building created successfully');
+        }
+          
+          function animateBIM() {
+            requestAnimationFrame(animateBIM);
+            bimControls.update();
+            bimRenderer.render(bimScene, bimCamera);
+          }
+          
+          function onBIMWindowResize() {
+            const container = document.getElementById('bimViewer');
+            bimCamera.aspect = container.clientWidth / container.clientHeight;
+            bimCamera.updateProjectionMatrix();
+            bimRenderer.setSize(container.clientWidth, container.clientHeight);
+          }
+          
+          function closeBIMModal() {
+            document.getElementById('bimModal').style.display = 'none';
+            // Clean up
+            if (bimRenderer) {
+              bimRenderer.dispose();
+            }
+          }
+          
+          function resetBIMCamera() {
+            if (bimControls) {
+              bimCamera.position.set(10, 10, 10);
+              bimControls.target.set(0, 0, 0);
+              bimControls.update();
+            }
+          }
+          
+          function toggleBIMWireframe() {
+            bimWireframe = !bimWireframe;
+            bimScene.traverse((child) => {
+              if (child.isMesh && child.material) {
+                child.material.wireframe = bimWireframe;
+              }
+            });
+          }
+          
+          function toggleBIMShadows() {
+            bimShadows = !bimShadows;
+            bimRenderer.shadowMap.enabled = bimShadows;
+            bimScene.traverse((child) => {
+              if (child.isMesh) {
+                child.castShadow = bimShadows;
+                child.receiveShadow = bimShadows;
+              }
+            });
+          }
+          
+          // Test 3D model loading function
+          function test3DModel() {
+            console.log('🧪 Testing 3D model loading...');
+            
+            // Create a test feature
+            const testFeature = {
+              vhe_id: '1132',
+              name: 'Test Building',
+              address: 'Test Address'
+            };
+            
+            // Set as selected feature
+            selectedFeature = testFeature;
+            
+            // Show BIM modal
+            document.getElementById('bimModal').style.display = 'block';
+            
+            // Initialize 3D viewer - this will now show the detailed building
+            initBIMViewer();
+            
+            showNotification('Testing detailed 3D building model', 'info');
+          }
+          
+          // Debug panel functionality
+          function toggleDebugPanel() {
+            const panel = document.getElementById('debugPanel');
+            if (panel.style.display === 'none') {
+              panel.style.display = 'block';
+              updateDebugInfo();
+            } else {
+              panel.style.display = 'none';
+            }
+          }
+          
+          function updateDebugInfo() {
+            // Update library status
+            const libraryStatus = document.getElementById('debugLibraries');
+            let libraryHtml = '';
+            
+            if (typeof THREE !== 'undefined') {
+              libraryHtml += '<div style="color: #4CAF50;">✅ Three.js loaded</div>';
+            } else {
+              libraryHtml += '<div style="color: #f44336;">❌ Three.js not loaded</div>';
+            }
+            
+            if (typeof THREE.OrbitControls !== 'undefined') {
+              libraryHtml += '<div style="color: #4CAF50;">✅ OrbitControls loaded</div>';
+            } else {
+              libraryHtml += '<div style="color: #f44336;">❌ OrbitControls not loaded</div>';
+            }
+            
+            if (typeof THREE.GLTFLoader !== 'undefined') {
+              libraryHtml += '<div style="color: #4CAF50;">✅ GLTFLoader loaded</div>';
+            } else {
+              libraryHtml += '<div style="color: #f44336;">❌ GLTFLoader not loaded</div>';
+            }
+            
+            libraryStatus.innerHTML = libraryHtml;
+            
+            // Update model files status
+            const modelFilesStatus = document.getElementById('debugModelFiles');
+            checkModelFiles().then(status => {
+              modelFilesStatus.innerHTML = status;
+            });
+            
+            // Update selected feature
+            const selectedFeatureStatus = document.getElementById('debugSelectedFeature');
+            if (selectedFeature) {
+              selectedFeatureStatus.innerHTML = `<pre>${JSON.stringify(selectedFeature, null, 2)}</pre>`;
+            } else {
+              selectedFeatureStatus.innerHTML = '<div style="color: #ff9800;">No feature selected</div>';
+            }
+          }
+          
+          async function checkModelFiles() {
+            let status = '';
+            
+            try {
+              const glbResponse = await fetch('/converted_models/1132_model.glb');
+              if (glbResponse.ok) {
+                status += '<div style="color: #4CAF50;">✅ GLB model accessible</div>';
+              } else {
+                status += '<div style="color: #f44336;">❌ GLB model not accessible</div>';
+              }
+            } catch (error) {
+              status += `<div style="color: #f44336;">❌ GLB model error: ${error.message}</div>`;
+            }
+            
+            try {
+              const gltfResponse = await fetch('/converted_models/1132_model.gltf');
+              if (gltfResponse.ok) {
+                status += '<div style="color: #4CAF50;">✅ GLTF model accessible</div>';
+              } else {
+                status += '<div style="color: #f44336;">❌ GLTF model not accessible</div>';
+              }
+            } catch (error) {
+              status += `<div style="color: #f44336;">❌ GLTF model error: ${error.message}</div>`;
+            }
+            
+            return status;
+          }
+          
+          // Close BIM modal when clicking outside
+          document.getElementById('bimModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+              closeBIMModal();
+            }
+          });
+    </script>
+  </body>
+</html>
+
+

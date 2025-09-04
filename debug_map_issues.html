@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Map Debug</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #map { height: 400px; width: 100%; border: 2px solid #ccc; margin: 20px 0; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Map Debug Diagnostic</h1>
+    
+    <div id="status"></div>
+    
+    <button onclick="testMap()">Test Map</button>
+    <button onclick="testTiles()">Test Tiles</button>
+    <button onclick="testAPI()">Test API</button>
+    <button onclick="clearStatus()">Clear Status</button>
+    
+    <div id="map"></div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        let map;
+        const statusDiv = document.getElementById('status');
+        
+        function addStatus(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+            statusDiv.appendChild(div);
+        }
+        
+        function clearStatus() {
+            statusDiv.innerHTML = '';
+        }
+        
+        function testMap() {
+            addStatus('Testing map initialization...', 'info');
+            
+            try {
+                if (map) {
+                    map.remove();
+                }
+                
+                map = L.map('map').setView([52.3508, 5.2647], 10);
+                addStatus('Map created successfully', 'success');
+                
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap'
+                }).addTo(map);
+                addStatus('Tile layer added successfully', 'success');
+                
+                // Add a test marker
+                L.marker([52.3508, 5.2647]).addTo(map)
+                    .bindPopup('Test marker - Map is working!')
+                    .openPopup();
+                addStatus('Test marker added successfully', 'success');
+                
+            } catch (error) {
+                addStatus(`Map error: ${error.message}`, 'error');
+                console.error('Map error:', error);
+            }
+        }
+        
+        function testTiles() {
+            addStatus('Testing tile server connectivity...', 'info');
+            
+            const testTile = 'https://tile.openstreetmap.org/10/511/340.png';
+            
+            fetch(testTile)
+                .then(response => {
+                    if (response.ok) {
+                        addStatus('Tile server is accessible', 'success');
+                    } else {
+                        addStatus(`Tile server error: ${response.status}`, 'error');
+                    }
+                })
+                .catch(error => {
+                    addStatus(`Tile server error: ${error.message}`, 'error');
+                });
+        }
+        
+        function testAPI() {
+            addStatus('Testing API connectivity...', 'info');
+            
+            fetch('http://localhost:8000/health')
+                .then(response => {
+                    if (response.ok) {
+                        addStatus('API server is accessible', 'success');
+                    } else {
+                        addStatus(`API server error: ${response.status}`, 'error');
+                    }
+                })
+                .catch(error => {
+                    addStatus(`API server error: ${error.message}`, 'error');
+                });
+        }
+        
+        // Auto-test on load
+        window.onload = function() {
+            addStatus('Debug page loaded', 'info');
+            setTimeout(testMap, 1000);
+        };
+    </script>
+</body>
+</html>

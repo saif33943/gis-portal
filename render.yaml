@@ -1,0 +1,12 @@
+{
+  "services": [
+    {
+      "type": "web",
+      "name": "gis-portal",
+      "env": "docker",
+      "buildCommand": "docker-compose -f docker-compose.production.yml build",
+      "startCommand": "docker-compose -f docker-compose.production.yml up",
+      "healthCheckPath": "/health"
+    }
+  ]
+}

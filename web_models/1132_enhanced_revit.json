@@ -1,0 +1,8277 @@
+{
+  "metadata": {
+    "model_id": "complex_1132",
+    "complex_id": "1132",
+    "complex_name": "1132 Jaag-/Schapenmeent",
+    "conversion_date": "2025-08-21T17:13:49.884471",
+    "format": "enhanced-revit-elements",
+    "version": "5.0",
+    "source_file": "1132.rvt",
+    "source_file_size": 72000000,
+    "floors": 8,
+    "dimensions": {
+      "width": 25.0,
+      "depth": 18.0,
+      "height": 24.0
+    },
+    "total_elements": 137,
+    "categories": [
+      "Walls",
+      "Windows",
+      "Doors",
+      "Floors",
+      "Roofs",
+      "Rooms",
+      "Structural Columns",
+      "Ducts",
+      "Pipes",
+      "Lighting Fixtures",
+      "Furniture"
+    ],
+    "future_ready": true,
+    "supports_all_revit_elements": true,
+    "realistic_geometry": true
+  },
+  "revit_elements": {
+    "Walls": [
+      {
+        "id": "wall_north_0",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_north_0_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W01N"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              0.0
+            ],
+            [
+              25.0,
+              0,
+              0.0
+            ],
+            [
+              25.0,
+              0,
+              3.0
+            ],
+            [
+              0,
+              0,
+              3.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          0,
+          0.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_south_0",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_south_0_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W01S"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              18.0,
+              0.0
+            ],
+            [
+              25.0,
+              18.0,
+              0.0
+            ],
+            [
+              25.0,
+              18.0,
+              3.0
+            ],
+            [
+              0,
+              18.0,
+              3.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          18.0,
+          0.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_north_1",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_north_1_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W02N"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              3.0
+            ],
+            [
+              25.0,
+              0,
+              3.0
+            ],
+            [
+              25.0,
+              0,
+              6.0
+            ],
+            [
+              0,
+              0,
+              6.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          0,
+          3.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_south_1",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_south_1_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W02S"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              18.0,
+              3.0
+            ],
+            [
+              25.0,
+              18.0,
+              3.0
+            ],
+            [
+              25.0,
+              18.0,
+              6.0
+            ],
+            [
+              0,
+              18.0,
+              6.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          18.0,
+          3.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_north_2",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_north_2_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W03N"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              6.0
+            ],
+            [
+              25.0,
+              0,
+              6.0
+            ],
+            [
+              25.0,
+              0,
+              9.0
+            ],
+            [
+              0,
+              0,
+              9.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          0,
+          6.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_south_2",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_south_2_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W03S"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              18.0,
+              6.0
+            ],
+            [
+              25.0,
+              18.0,
+              6.0
+            ],
+            [
+              25.0,
+              18.0,
+              9.0
+            ],
+            [
+              0,
+              18.0,
+              9.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          18.0,
+          6.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_north_3",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_north_3_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W04N"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              9.0
+            ],
+            [
+              25.0,
+              0,
+              9.0
+            ],
+            [
+              25.0,
+              0,
+              12.0
+            ],
+            [
+              0,
+              0,
+              12.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          0,
+          9.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_south_3",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_south_3_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W04S"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              18.0,
+              9.0
+            ],
+            [
+              25.0,
+              18.0,
+              9.0
+            ],
+            [
+              25.0,
+              18.0,
+              12.0
+            ],
+            [
+              0,
+              18.0,
+              12.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          18.0,
+          9.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_north_4",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_north_4_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W05N"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              12.0
+            ],
+            [
+              25.0,
+              0,
+              12.0
+            ],
+            [
+              25.0,
+              0,
+              15.0
+            ],
+            [
+              0,
+              0,
+              15.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          0,
+          12.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_south_4",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_south_4_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W05S"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              18.0,
+              12.0
+            ],
+            [
+              25.0,
+              18.0,
+              12.0
+            ],
+            [
+              25.0,
+              18.0,
+              15.0
+            ],
+            [
+              0,
+              18.0,
+              15.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          18.0,
+          12.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_north_5",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_north_5_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W06N"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              15.0
+            ],
+            [
+              25.0,
+              0,
+              15.0
+            ],
+            [
+              25.0,
+              0,
+              18.0
+            ],
+            [
+              0,
+              0,
+              18.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          0,
+          15.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_south_5",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_south_5_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W06S"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              18.0,
+              15.0
+            ],
+            [
+              25.0,
+              18.0,
+              15.0
+            ],
+            [
+              25.0,
+              18.0,
+              18.0
+            ],
+            [
+              0,
+              18.0,
+              18.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          18.0,
+          15.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_north_6",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_north_6_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W07N"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              18.0
+            ],
+            [
+              25.0,
+              0,
+              18.0
+            ],
+            [
+              25.0,
+              0,
+              21.0
+            ],
+            [
+              0,
+              0,
+              21.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          0,
+          18.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_south_6",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_south_6_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W07S"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              18.0,
+              18.0
+            ],
+            [
+              25.0,
+              18.0,
+              18.0
+            ],
+            [
+              25.0,
+              18.0,
+              21.0
+            ],
+            [
+              0,
+              18.0,
+              21.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          18.0,
+          18.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_north_7",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_north_7_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W08N"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              21.0
+            ],
+            [
+              25.0,
+              0,
+              21.0
+            ],
+            [
+              25.0,
+              0,
+              24.0
+            ],
+            [
+              0,
+              0,
+              24.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          0,
+          21.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "id": "wall_south_7",
+        "category": "Walls",
+        "type": "Exterior Wall",
+        "properties": {
+          "Type": "Basic Wall",
+          "Height": 3.0,
+          "Length": 25.0,
+          "Thickness": 0.3,
+          "Material": "Concrete Block",
+          "Fire Rating": "2 Hour",
+          "Acoustic Rating": "STC 50",
+          "Element ID": "wall_south_7_id",
+          "Family": "Basic Wall",
+          "Category": "Walls",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "W08S"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              18.0,
+              21.0
+            ],
+            [
+              25.0,
+              18.0,
+              21.0
+            ],
+            [
+              25.0,
+              18.0,
+              24.0
+            ],
+            [
+              0,
+              18.0,
+              24.0
+            ]
+          ],
+          "thickness": 0.3
+        },
+        "position": [
+          0,
+          18.0,
+          21.0
+        ],
+        "dimensions": [
+          25.0,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      }
+    ],
+    "Windows": [
+      {
+        "id": "window_front_0_0",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_0_0_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0101"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              2,
+              0,
+              1.0
+            ],
+            [
+              3.2,
+              0,
+              1.0
+            ],
+            [
+              3.2,
+              0,
+              2.5
+            ],
+            [
+              2,
+              0,
+              2.5
+            ]
+          ]
+        },
+        "position": [
+          2,
+          0,
+          1.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_0_1",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_0_1_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0102"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              6,
+              0,
+              1.0
+            ],
+            [
+              7.2,
+              0,
+              1.0
+            ],
+            [
+              7.2,
+              0,
+              2.5
+            ],
+            [
+              6,
+              0,
+              2.5
+            ]
+          ]
+        },
+        "position": [
+          6,
+          0,
+          1.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_0_2",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_0_2_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0103"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              10,
+              0,
+              1.0
+            ],
+            [
+              11.2,
+              0,
+              1.0
+            ],
+            [
+              11.2,
+              0,
+              2.5
+            ],
+            [
+              10,
+              0,
+              2.5
+            ]
+          ]
+        },
+        "position": [
+          10,
+          0,
+          1.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_0_3",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_0_3_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0104"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              14,
+              0,
+              1.0
+            ],
+            [
+              15.2,
+              0,
+              1.0
+            ],
+            [
+              15.2,
+              0,
+              2.5
+            ],
+            [
+              14,
+              0,
+              2.5
+            ]
+          ]
+        },
+        "position": [
+          14,
+          0,
+          1.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_0_4",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_0_4_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0105"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              18,
+              0,
+              1.0
+            ],
+            [
+              19.2,
+              0,
+              1.0
+            ],
+            [
+              19.2,
+              0,
+              2.5
+            ],
+            [
+              18,
+              0,
+              2.5
+            ]
+          ]
+        },
+        "position": [
+          18,
+          0,
+          1.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_0_5",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_0_5_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0106"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              22,
+              0,
+              1.0
+            ],
+            [
+              23.2,
+              0,
+              1.0
+            ],
+            [
+              23.2,
+              0,
+              2.5
+            ],
+            [
+              22,
+              0,
+              2.5
+            ]
+          ]
+        },
+        "position": [
+          22,
+          0,
+          1.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_1_0",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_1_0_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0201"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              2,
+              0,
+              4.0
+            ],
+            [
+              3.2,
+              0,
+              4.0
+            ],
+            [
+              3.2,
+              0,
+              5.5
+            ],
+            [
+              2,
+              0,
+              5.5
+            ]
+          ]
+        },
+        "position": [
+          2,
+          0,
+          4.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_1_1",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_1_1_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0202"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              6,
+              0,
+              4.0
+            ],
+            [
+              7.2,
+              0,
+              4.0
+            ],
+            [
+              7.2,
+              0,
+              5.5
+            ],
+            [
+              6,
+              0,
+              5.5
+            ]
+          ]
+        },
+        "position": [
+          6,
+          0,
+          4.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_1_2",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_1_2_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0203"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              10,
+              0,
+              4.0
+            ],
+            [
+              11.2,
+              0,
+              4.0
+            ],
+            [
+              11.2,
+              0,
+              5.5
+            ],
+            [
+              10,
+              0,
+              5.5
+            ]
+          ]
+        },
+        "position": [
+          10,
+          0,
+          4.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_1_3",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_1_3_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0204"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              14,
+              0,
+              4.0
+            ],
+            [
+              15.2,
+              0,
+              4.0
+            ],
+            [
+              15.2,
+              0,
+              5.5
+            ],
+            [
+              14,
+              0,
+              5.5
+            ]
+          ]
+        },
+        "position": [
+          14,
+          0,
+          4.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_1_4",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_1_4_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0205"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              18,
+              0,
+              4.0
+            ],
+            [
+              19.2,
+              0,
+              4.0
+            ],
+            [
+              19.2,
+              0,
+              5.5
+            ],
+            [
+              18,
+              0,
+              5.5
+            ]
+          ]
+        },
+        "position": [
+          18,
+          0,
+          4.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_1_5",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_1_5_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0206"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              22,
+              0,
+              4.0
+            ],
+            [
+              23.2,
+              0,
+              4.0
+            ],
+            [
+              23.2,
+              0,
+              5.5
+            ],
+            [
+              22,
+              0,
+              5.5
+            ]
+          ]
+        },
+        "position": [
+          22,
+          0,
+          4.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_2_0",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_2_0_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0301"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              2,
+              0,
+              7.0
+            ],
+            [
+              3.2,
+              0,
+              7.0
+            ],
+            [
+              3.2,
+              0,
+              8.5
+            ],
+            [
+              2,
+              0,
+              8.5
+            ]
+          ]
+        },
+        "position": [
+          2,
+          0,
+          7.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_2_1",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_2_1_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0302"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              6,
+              0,
+              7.0
+            ],
+            [
+              7.2,
+              0,
+              7.0
+            ],
+            [
+              7.2,
+              0,
+              8.5
+            ],
+            [
+              6,
+              0,
+              8.5
+            ]
+          ]
+        },
+        "position": [
+          6,
+          0,
+          7.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_2_2",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_2_2_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0303"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              10,
+              0,
+              7.0
+            ],
+            [
+              11.2,
+              0,
+              7.0
+            ],
+            [
+              11.2,
+              0,
+              8.5
+            ],
+            [
+              10,
+              0,
+              8.5
+            ]
+          ]
+        },
+        "position": [
+          10,
+          0,
+          7.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_2_3",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_2_3_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0304"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              14,
+              0,
+              7.0
+            ],
+            [
+              15.2,
+              0,
+              7.0
+            ],
+            [
+              15.2,
+              0,
+              8.5
+            ],
+            [
+              14,
+              0,
+              8.5
+            ]
+          ]
+        },
+        "position": [
+          14,
+          0,
+          7.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_2_4",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_2_4_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0305"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              18,
+              0,
+              7.0
+            ],
+            [
+              19.2,
+              0,
+              7.0
+            ],
+            [
+              19.2,
+              0,
+              8.5
+            ],
+            [
+              18,
+              0,
+              8.5
+            ]
+          ]
+        },
+        "position": [
+          18,
+          0,
+          7.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_2_5",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_2_5_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0306"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              22,
+              0,
+              7.0
+            ],
+            [
+              23.2,
+              0,
+              7.0
+            ],
+            [
+              23.2,
+              0,
+              8.5
+            ],
+            [
+              22,
+              0,
+              8.5
+            ]
+          ]
+        },
+        "position": [
+          22,
+          0,
+          7.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_3_0",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_3_0_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0401"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              2,
+              0,
+              10.0
+            ],
+            [
+              3.2,
+              0,
+              10.0
+            ],
+            [
+              3.2,
+              0,
+              11.5
+            ],
+            [
+              2,
+              0,
+              11.5
+            ]
+          ]
+        },
+        "position": [
+          2,
+          0,
+          10.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_3_1",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_3_1_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0402"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              6,
+              0,
+              10.0
+            ],
+            [
+              7.2,
+              0,
+              10.0
+            ],
+            [
+              7.2,
+              0,
+              11.5
+            ],
+            [
+              6,
+              0,
+              11.5
+            ]
+          ]
+        },
+        "position": [
+          6,
+          0,
+          10.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_3_2",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_3_2_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0403"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              10,
+              0,
+              10.0
+            ],
+            [
+              11.2,
+              0,
+              10.0
+            ],
+            [
+              11.2,
+              0,
+              11.5
+            ],
+            [
+              10,
+              0,
+              11.5
+            ]
+          ]
+        },
+        "position": [
+          10,
+          0,
+          10.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_3_3",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_3_3_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0404"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              14,
+              0,
+              10.0
+            ],
+            [
+              15.2,
+              0,
+              10.0
+            ],
+            [
+              15.2,
+              0,
+              11.5
+            ],
+            [
+              14,
+              0,
+              11.5
+            ]
+          ]
+        },
+        "position": [
+          14,
+          0,
+          10.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_3_4",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_3_4_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0405"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              18,
+              0,
+              10.0
+            ],
+            [
+              19.2,
+              0,
+              10.0
+            ],
+            [
+              19.2,
+              0,
+              11.5
+            ],
+            [
+              18,
+              0,
+              11.5
+            ]
+          ]
+        },
+        "position": [
+          18,
+          0,
+          10.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_3_5",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_3_5_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0406"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              22,
+              0,
+              10.0
+            ],
+            [
+              23.2,
+              0,
+              10.0
+            ],
+            [
+              23.2,
+              0,
+              11.5
+            ],
+            [
+              22,
+              0,
+              11.5
+            ]
+          ]
+        },
+        "position": [
+          22,
+          0,
+          10.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_4_0",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_4_0_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0501"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              2,
+              0,
+              13.0
+            ],
+            [
+              3.2,
+              0,
+              13.0
+            ],
+            [
+              3.2,
+              0,
+              14.5
+            ],
+            [
+              2,
+              0,
+              14.5
+            ]
+          ]
+        },
+        "position": [
+          2,
+          0,
+          13.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_4_1",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_4_1_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0502"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              6,
+              0,
+              13.0
+            ],
+            [
+              7.2,
+              0,
+              13.0
+            ],
+            [
+              7.2,
+              0,
+              14.5
+            ],
+            [
+              6,
+              0,
+              14.5
+            ]
+          ]
+        },
+        "position": [
+          6,
+          0,
+          13.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_4_2",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_4_2_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0503"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              10,
+              0,
+              13.0
+            ],
+            [
+              11.2,
+              0,
+              13.0
+            ],
+            [
+              11.2,
+              0,
+              14.5
+            ],
+            [
+              10,
+              0,
+              14.5
+            ]
+          ]
+        },
+        "position": [
+          10,
+          0,
+          13.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_4_3",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_4_3_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0504"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              14,
+              0,
+              13.0
+            ],
+            [
+              15.2,
+              0,
+              13.0
+            ],
+            [
+              15.2,
+              0,
+              14.5
+            ],
+            [
+              14,
+              0,
+              14.5
+            ]
+          ]
+        },
+        "position": [
+          14,
+          0,
+          13.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_4_4",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_4_4_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0505"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              18,
+              0,
+              13.0
+            ],
+            [
+              19.2,
+              0,
+              13.0
+            ],
+            [
+              19.2,
+              0,
+              14.5
+            ],
+            [
+              18,
+              0,
+              14.5
+            ]
+          ]
+        },
+        "position": [
+          18,
+          0,
+          13.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_4_5",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_4_5_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0506"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              22,
+              0,
+              13.0
+            ],
+            [
+              23.2,
+              0,
+              13.0
+            ],
+            [
+              23.2,
+              0,
+              14.5
+            ],
+            [
+              22,
+              0,
+              14.5
+            ]
+          ]
+        },
+        "position": [
+          22,
+          0,
+          13.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_5_0",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_5_0_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0601"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              2,
+              0,
+              16.0
+            ],
+            [
+              3.2,
+              0,
+              16.0
+            ],
+            [
+              3.2,
+              0,
+              17.5
+            ],
+            [
+              2,
+              0,
+              17.5
+            ]
+          ]
+        },
+        "position": [
+          2,
+          0,
+          16.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_5_1",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_5_1_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0602"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              6,
+              0,
+              16.0
+            ],
+            [
+              7.2,
+              0,
+              16.0
+            ],
+            [
+              7.2,
+              0,
+              17.5
+            ],
+            [
+              6,
+              0,
+              17.5
+            ]
+          ]
+        },
+        "position": [
+          6,
+          0,
+          16.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_5_2",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_5_2_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0603"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              10,
+              0,
+              16.0
+            ],
+            [
+              11.2,
+              0,
+              16.0
+            ],
+            [
+              11.2,
+              0,
+              17.5
+            ],
+            [
+              10,
+              0,
+              17.5
+            ]
+          ]
+        },
+        "position": [
+          10,
+          0,
+          16.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_5_3",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_5_3_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0604"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              14,
+              0,
+              16.0
+            ],
+            [
+              15.2,
+              0,
+              16.0
+            ],
+            [
+              15.2,
+              0,
+              17.5
+            ],
+            [
+              14,
+              0,
+              17.5
+            ]
+          ]
+        },
+        "position": [
+          14,
+          0,
+          16.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_5_4",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_5_4_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0605"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              18,
+              0,
+              16.0
+            ],
+            [
+              19.2,
+              0,
+              16.0
+            ],
+            [
+              19.2,
+              0,
+              17.5
+            ],
+            [
+              18,
+              0,
+              17.5
+            ]
+          ]
+        },
+        "position": [
+          18,
+          0,
+          16.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_5_5",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_5_5_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0606"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              22,
+              0,
+              16.0
+            ],
+            [
+              23.2,
+              0,
+              16.0
+            ],
+            [
+              23.2,
+              0,
+              17.5
+            ],
+            [
+              22,
+              0,
+              17.5
+            ]
+          ]
+        },
+        "position": [
+          22,
+          0,
+          16.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_6_0",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_6_0_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0701"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              2,
+              0,
+              19.0
+            ],
+            [
+              3.2,
+              0,
+              19.0
+            ],
+            [
+              3.2,
+              0,
+              20.5
+            ],
+            [
+              2,
+              0,
+              20.5
+            ]
+          ]
+        },
+        "position": [
+          2,
+          0,
+          19.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_6_1",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_6_1_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0702"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              6,
+              0,
+              19.0
+            ],
+            [
+              7.2,
+              0,
+              19.0
+            ],
+            [
+              7.2,
+              0,
+              20.5
+            ],
+            [
+              6,
+              0,
+              20.5
+            ]
+          ]
+        },
+        "position": [
+          6,
+          0,
+          19.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_6_2",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_6_2_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0703"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              10,
+              0,
+              19.0
+            ],
+            [
+              11.2,
+              0,
+              19.0
+            ],
+            [
+              11.2,
+              0,
+              20.5
+            ],
+            [
+              10,
+              0,
+              20.5
+            ]
+          ]
+        },
+        "position": [
+          10,
+          0,
+          19.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_6_3",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_6_3_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0704"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              14,
+              0,
+              19.0
+            ],
+            [
+              15.2,
+              0,
+              19.0
+            ],
+            [
+              15.2,
+              0,
+              20.5
+            ],
+            [
+              14,
+              0,
+              20.5
+            ]
+          ]
+        },
+        "position": [
+          14,
+          0,
+          19.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_6_4",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_6_4_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0705"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              18,
+              0,
+              19.0
+            ],
+            [
+              19.2,
+              0,
+              19.0
+            ],
+            [
+              19.2,
+              0,
+              20.5
+            ],
+            [
+              18,
+              0,
+              20.5
+            ]
+          ]
+        },
+        "position": [
+          18,
+          0,
+          19.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_6_5",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_6_5_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0706"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              22,
+              0,
+              19.0
+            ],
+            [
+              23.2,
+              0,
+              19.0
+            ],
+            [
+              23.2,
+              0,
+              20.5
+            ],
+            [
+              22,
+              0,
+              20.5
+            ]
+          ]
+        },
+        "position": [
+          22,
+          0,
+          19.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_7_0",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_7_0_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0801"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              2,
+              0,
+              22.0
+            ],
+            [
+              3.2,
+              0,
+              22.0
+            ],
+            [
+              3.2,
+              0,
+              23.5
+            ],
+            [
+              2,
+              0,
+              23.5
+            ]
+          ]
+        },
+        "position": [
+          2,
+          0,
+          22.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_7_1",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_7_1_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0802"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              6,
+              0,
+              22.0
+            ],
+            [
+              7.2,
+              0,
+              22.0
+            ],
+            [
+              7.2,
+              0,
+              23.5
+            ],
+            [
+              6,
+              0,
+              23.5
+            ]
+          ]
+        },
+        "position": [
+          6,
+          0,
+          22.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_7_2",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_7_2_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0803"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              10,
+              0,
+              22.0
+            ],
+            [
+              11.2,
+              0,
+              22.0
+            ],
+            [
+              11.2,
+              0,
+              23.5
+            ],
+            [
+              10,
+              0,
+              23.5
+            ]
+          ]
+        },
+        "position": [
+          10,
+          0,
+          22.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_7_3",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_7_3_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0804"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              14,
+              0,
+              22.0
+            ],
+            [
+              15.2,
+              0,
+              22.0
+            ],
+            [
+              15.2,
+              0,
+              23.5
+            ],
+            [
+              14,
+              0,
+              23.5
+            ]
+          ]
+        },
+        "position": [
+          14,
+          0,
+          22.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_7_4",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_7_4_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0805"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              18,
+              0,
+              22.0
+            ],
+            [
+              19.2,
+              0,
+              22.0
+            ],
+            [
+              19.2,
+              0,
+              23.5
+            ],
+            [
+              18,
+              0,
+              23.5
+            ]
+          ]
+        },
+        "position": [
+          18,
+          0,
+          22.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      },
+      {
+        "id": "window_front_7_5",
+        "category": "Windows",
+        "type": "Fixed Window",
+        "properties": {
+          "Type": "Fixed Window",
+          "Width": 1.2,
+          "Height": 1.5,
+          "Sill Height": 1.0,
+          "Material": "Aluminum",
+          "Glazing": "Double Glazed",
+          "Frame Material": "Aluminum",
+          "Element ID": "window_front_7_5_id",
+          "Family": "Fixed Window",
+          "Category": "Windows",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "WIN0806"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              22,
+              0,
+              22.0
+            ],
+            [
+              23.2,
+              0,
+              22.0
+            ],
+            [
+              23.2,
+              0,
+              23.5
+            ],
+            [
+              22,
+              0,
+              23.5
+            ]
+          ]
+        },
+        "position": [
+          22,
+          0,
+          22.0
+        ],
+        "dimensions": [
+          1.2,
+          0.1,
+          1.5
+        ],
+        "color": [
+          0.7,
+          0.9,
+          1.0
+        ]
+      }
+    ],
+    "Doors": [
+      {
+        "id": "door_main_0",
+        "category": "Doors",
+        "type": "Single Door",
+        "properties": {
+          "Type": "Single Door",
+          "Width": 0.9,
+          "Height": 2.1,
+          "Material": "Wood",
+          "Fire Rating": "1 Hour",
+          "Element ID": "door_main_0_id",
+          "Family": "Single Door",
+          "Category": "Doors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "D01M"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              12.05,
+              0,
+              0.0
+            ],
+            [
+              12.95,
+              0,
+              0.0
+            ],
+            [
+              12.95,
+              0,
+              2.1
+            ],
+            [
+              12.05,
+              0,
+              2.1
+            ]
+          ]
+        },
+        "position": [
+          12.05,
+          0,
+          0.0
+        ],
+        "dimensions": [
+          0.9,
+          0.1,
+          2.1
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "door_main_1",
+        "category": "Doors",
+        "type": "Single Door",
+        "properties": {
+          "Type": "Single Door",
+          "Width": 0.9,
+          "Height": 2.1,
+          "Material": "Wood",
+          "Fire Rating": "1 Hour",
+          "Element ID": "door_main_1_id",
+          "Family": "Single Door",
+          "Category": "Doors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "D02M"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              12.05,
+              0,
+              3.0
+            ],
+            [
+              12.95,
+              0,
+              3.0
+            ],
+            [
+              12.95,
+              0,
+              5.1
+            ],
+            [
+              12.05,
+              0,
+              5.1
+            ]
+          ]
+        },
+        "position": [
+          12.05,
+          0,
+          3.0
+        ],
+        "dimensions": [
+          0.9,
+          0.1,
+          2.1
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "door_main_2",
+        "category": "Doors",
+        "type": "Single Door",
+        "properties": {
+          "Type": "Single Door",
+          "Width": 0.9,
+          "Height": 2.1,
+          "Material": "Wood",
+          "Fire Rating": "1 Hour",
+          "Element ID": "door_main_2_id",
+          "Family": "Single Door",
+          "Category": "Doors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "D03M"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              12.05,
+              0,
+              6.0
+            ],
+            [
+              12.95,
+              0,
+              6.0
+            ],
+            [
+              12.95,
+              0,
+              8.1
+            ],
+            [
+              12.05,
+              0,
+              8.1
+            ]
+          ]
+        },
+        "position": [
+          12.05,
+          0,
+          6.0
+        ],
+        "dimensions": [
+          0.9,
+          0.1,
+          2.1
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "door_main_3",
+        "category": "Doors",
+        "type": "Single Door",
+        "properties": {
+          "Type": "Single Door",
+          "Width": 0.9,
+          "Height": 2.1,
+          "Material": "Wood",
+          "Fire Rating": "1 Hour",
+          "Element ID": "door_main_3_id",
+          "Family": "Single Door",
+          "Category": "Doors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "D04M"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              12.05,
+              0,
+              9.0
+            ],
+            [
+              12.95,
+              0,
+              9.0
+            ],
+            [
+              12.95,
+              0,
+              11.1
+            ],
+            [
+              12.05,
+              0,
+              11.1
+            ]
+          ]
+        },
+        "position": [
+          12.05,
+          0,
+          9.0
+        ],
+        "dimensions": [
+          0.9,
+          0.1,
+          2.1
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "door_main_4",
+        "category": "Doors",
+        "type": "Single Door",
+        "properties": {
+          "Type": "Single Door",
+          "Width": 0.9,
+          "Height": 2.1,
+          "Material": "Wood",
+          "Fire Rating": "1 Hour",
+          "Element ID": "door_main_4_id",
+          "Family": "Single Door",
+          "Category": "Doors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "D05M"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              12.05,
+              0,
+              12.0
+            ],
+            [
+              12.95,
+              0,
+              12.0
+            ],
+            [
+              12.95,
+              0,
+              14.1
+            ],
+            [
+              12.05,
+              0,
+              14.1
+            ]
+          ]
+        },
+        "position": [
+          12.05,
+          0,
+          12.0
+        ],
+        "dimensions": [
+          0.9,
+          0.1,
+          2.1
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "door_main_5",
+        "category": "Doors",
+        "type": "Single Door",
+        "properties": {
+          "Type": "Single Door",
+          "Width": 0.9,
+          "Height": 2.1,
+          "Material": "Wood",
+          "Fire Rating": "1 Hour",
+          "Element ID": "door_main_5_id",
+          "Family": "Single Door",
+          "Category": "Doors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "D06M"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              12.05,
+              0,
+              15.0
+            ],
+            [
+              12.95,
+              0,
+              15.0
+            ],
+            [
+              12.95,
+              0,
+              17.1
+            ],
+            [
+              12.05,
+              0,
+              17.1
+            ]
+          ]
+        },
+        "position": [
+          12.05,
+          0,
+          15.0
+        ],
+        "dimensions": [
+          0.9,
+          0.1,
+          2.1
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "door_main_6",
+        "category": "Doors",
+        "type": "Single Door",
+        "properties": {
+          "Type": "Single Door",
+          "Width": 0.9,
+          "Height": 2.1,
+          "Material": "Wood",
+          "Fire Rating": "1 Hour",
+          "Element ID": "door_main_6_id",
+          "Family": "Single Door",
+          "Category": "Doors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "D07M"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              12.05,
+              0,
+              18.0
+            ],
+            [
+              12.95,
+              0,
+              18.0
+            ],
+            [
+              12.95,
+              0,
+              20.1
+            ],
+            [
+              12.05,
+              0,
+              20.1
+            ]
+          ]
+        },
+        "position": [
+          12.05,
+          0,
+          18.0
+        ],
+        "dimensions": [
+          0.9,
+          0.1,
+          2.1
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "door_main_7",
+        "category": "Doors",
+        "type": "Single Door",
+        "properties": {
+          "Type": "Single Door",
+          "Width": 0.9,
+          "Height": 2.1,
+          "Material": "Wood",
+          "Fire Rating": "1 Hour",
+          "Element ID": "door_main_7_id",
+          "Family": "Single Door",
+          "Category": "Doors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "D08M"
+        },
+        "geometry": {
+          "type": "opening",
+          "vertices": [
+            [
+              12.05,
+              0,
+              21.0
+            ],
+            [
+              12.95,
+              0,
+              21.0
+            ],
+            [
+              12.95,
+              0,
+              23.1
+            ],
+            [
+              12.05,
+              0,
+              23.1
+            ]
+          ]
+        },
+        "position": [
+          12.05,
+          0,
+          21.0
+        ],
+        "dimensions": [
+          0.9,
+          0.1,
+          2.1
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      }
+    ],
+    "Floors": [
+      {
+        "id": "floor_0",
+        "category": "Floors",
+        "type": "Floor",
+        "properties": {
+          "Type": "Floor",
+          "Thickness": 0.2,
+          "Material": "Concrete",
+          "Fire Rating": "2 Hour",
+          "Element ID": "floor_0_id",
+          "Family": "Floor",
+          "Category": "Floors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "F01"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              0.0
+            ],
+            [
+              25.0,
+              0,
+              0.0
+            ],
+            [
+              25.0,
+              18.0,
+              0.0
+            ],
+            [
+              0,
+              18.0,
+              0.0
+            ]
+          ],
+          "thickness": 0.2
+        },
+        "position": [
+          0,
+          0,
+          0.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          0.2
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "id": "floor_1",
+        "category": "Floors",
+        "type": "Floor",
+        "properties": {
+          "Type": "Floor",
+          "Thickness": 0.2,
+          "Material": "Concrete",
+          "Fire Rating": "2 Hour",
+          "Element ID": "floor_1_id",
+          "Family": "Floor",
+          "Category": "Floors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "F02"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              3.0
+            ],
+            [
+              25.0,
+              0,
+              3.0
+            ],
+            [
+              25.0,
+              18.0,
+              3.0
+            ],
+            [
+              0,
+              18.0,
+              3.0
+            ]
+          ],
+          "thickness": 0.2
+        },
+        "position": [
+          0,
+          0,
+          3.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          0.2
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "id": "floor_2",
+        "category": "Floors",
+        "type": "Floor",
+        "properties": {
+          "Type": "Floor",
+          "Thickness": 0.2,
+          "Material": "Concrete",
+          "Fire Rating": "2 Hour",
+          "Element ID": "floor_2_id",
+          "Family": "Floor",
+          "Category": "Floors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "F03"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              6.0
+            ],
+            [
+              25.0,
+              0,
+              6.0
+            ],
+            [
+              25.0,
+              18.0,
+              6.0
+            ],
+            [
+              0,
+              18.0,
+              6.0
+            ]
+          ],
+          "thickness": 0.2
+        },
+        "position": [
+          0,
+          0,
+          6.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          0.2
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "id": "floor_3",
+        "category": "Floors",
+        "type": "Floor",
+        "properties": {
+          "Type": "Floor",
+          "Thickness": 0.2,
+          "Material": "Concrete",
+          "Fire Rating": "2 Hour",
+          "Element ID": "floor_3_id",
+          "Family": "Floor",
+          "Category": "Floors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "F04"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              9.0
+            ],
+            [
+              25.0,
+              0,
+              9.0
+            ],
+            [
+              25.0,
+              18.0,
+              9.0
+            ],
+            [
+              0,
+              18.0,
+              9.0
+            ]
+          ],
+          "thickness": 0.2
+        },
+        "position": [
+          0,
+          0,
+          9.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          0.2
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "id": "floor_4",
+        "category": "Floors",
+        "type": "Floor",
+        "properties": {
+          "Type": "Floor",
+          "Thickness": 0.2,
+          "Material": "Concrete",
+          "Fire Rating": "2 Hour",
+          "Element ID": "floor_4_id",
+          "Family": "Floor",
+          "Category": "Floors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "F05"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              12.0
+            ],
+            [
+              25.0,
+              0,
+              12.0
+            ],
+            [
+              25.0,
+              18.0,
+              12.0
+            ],
+            [
+              0,
+              18.0,
+              12.0
+            ]
+          ],
+          "thickness": 0.2
+        },
+        "position": [
+          0,
+          0,
+          12.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          0.2
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "id": "floor_5",
+        "category": "Floors",
+        "type": "Floor",
+        "properties": {
+          "Type": "Floor",
+          "Thickness": 0.2,
+          "Material": "Concrete",
+          "Fire Rating": "2 Hour",
+          "Element ID": "floor_5_id",
+          "Family": "Floor",
+          "Category": "Floors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "F06"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              15.0
+            ],
+            [
+              25.0,
+              0,
+              15.0
+            ],
+            [
+              25.0,
+              18.0,
+              15.0
+            ],
+            [
+              0,
+              18.0,
+              15.0
+            ]
+          ],
+          "thickness": 0.2
+        },
+        "position": [
+          0,
+          0,
+          15.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          0.2
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "id": "floor_6",
+        "category": "Floors",
+        "type": "Floor",
+        "properties": {
+          "Type": "Floor",
+          "Thickness": 0.2,
+          "Material": "Concrete",
+          "Fire Rating": "2 Hour",
+          "Element ID": "floor_6_id",
+          "Family": "Floor",
+          "Category": "Floors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "F07"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              18.0
+            ],
+            [
+              25.0,
+              0,
+              18.0
+            ],
+            [
+              25.0,
+              18.0,
+              18.0
+            ],
+            [
+              0,
+              18.0,
+              18.0
+            ]
+          ],
+          "thickness": 0.2
+        },
+        "position": [
+          0,
+          0,
+          18.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          0.2
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "id": "floor_7",
+        "category": "Floors",
+        "type": "Floor",
+        "properties": {
+          "Type": "Floor",
+          "Thickness": 0.2,
+          "Material": "Concrete",
+          "Fire Rating": "2 Hour",
+          "Element ID": "floor_7_id",
+          "Family": "Floor",
+          "Category": "Floors",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "F08"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              21.0
+            ],
+            [
+              25.0,
+              0,
+              21.0
+            ],
+            [
+              25.0,
+              18.0,
+              21.0
+            ],
+            [
+              0,
+              18.0,
+              21.0
+            ]
+          ],
+          "thickness": 0.2
+        },
+        "position": [
+          0,
+          0,
+          21.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          0.2
+        ],
+        "color": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      }
+    ],
+    "Roofs": [
+      {
+        "id": "roof_main",
+        "category": "Roofs",
+        "type": "Roof",
+        "properties": {
+          "Type": "Roof",
+          "Slope": "2:12",
+          "Material": "Asphalt Shingles",
+          "Insulation": "R-30",
+          "Element ID": "roof_main_id",
+          "Family": "Roof",
+          "Category": "Roofs",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R001"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              24.0
+            ],
+            [
+              25.0,
+              0,
+              24.0
+            ],
+            [
+              25.0,
+              18.0,
+              24.0
+            ],
+            [
+              0,
+              18.0,
+              24.0
+            ],
+            [
+              12.5,
+              9.0,
+              26.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          24.0
+        ],
+        "dimensions": [
+          25.0,
+          18.0,
+          2
+        ],
+        "color": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      }
+    ],
+    "Rooms": [
+      {
+        "id": "room_living_0",
+        "category": "Rooms",
+        "type": "Living Room",
+        "properties": {
+          "Name": "Living Room Floor 1",
+          "Number": "L1",
+          "Area": 180.0,
+          "Volume": 540.0,
+          "Height": 3.0,
+          "Level": "Level 1",
+          "Element ID": "room_living_0_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R01L"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              2.5,
+              1.8,
+              0.0
+            ],
+            [
+              12.5,
+              1.8,
+              0.0
+            ],
+            [
+              12.5,
+              9.0,
+              0.0
+            ],
+            [
+              2.5,
+              9.0,
+              0.0
+            ]
+          ]
+        },
+        "position": [
+          2.5,
+          1.8,
+          0.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_kitchen_0",
+        "category": "Rooms",
+        "type": "Kitchen",
+        "properties": {
+          "Name": "Kitchen Floor 1",
+          "Number": "K1",
+          "Area": 135.0,
+          "Volume": 405.0,
+          "Height": 3.0,
+          "Level": "Level 1",
+          "Element ID": "room_kitchen_0_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R01K"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              15.0,
+              1.8,
+              0.0
+            ],
+            [
+              22.5,
+              1.8,
+              0.0
+            ],
+            [
+              22.5,
+              9.0,
+              0.0
+            ],
+            [
+              15.0,
+              9.0,
+              0.0
+            ]
+          ]
+        },
+        "position": [
+          15.0,
+          1.8,
+          0.0
+        ],
+        "dimensions": [
+          7.5,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_living_1",
+        "category": "Rooms",
+        "type": "Living Room",
+        "properties": {
+          "Name": "Living Room Floor 2",
+          "Number": "L2",
+          "Area": 180.0,
+          "Volume": 540.0,
+          "Height": 3.0,
+          "Level": "Level 2",
+          "Element ID": "room_living_1_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R02L"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              2.5,
+              1.8,
+              3.0
+            ],
+            [
+              12.5,
+              1.8,
+              3.0
+            ],
+            [
+              12.5,
+              9.0,
+              3.0
+            ],
+            [
+              2.5,
+              9.0,
+              3.0
+            ]
+          ]
+        },
+        "position": [
+          2.5,
+          1.8,
+          3.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_kitchen_1",
+        "category": "Rooms",
+        "type": "Kitchen",
+        "properties": {
+          "Name": "Kitchen Floor 2",
+          "Number": "K2",
+          "Area": 135.0,
+          "Volume": 405.0,
+          "Height": 3.0,
+          "Level": "Level 2",
+          "Element ID": "room_kitchen_1_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R02K"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              15.0,
+              1.8,
+              3.0
+            ],
+            [
+              22.5,
+              1.8,
+              3.0
+            ],
+            [
+              22.5,
+              9.0,
+              3.0
+            ],
+            [
+              15.0,
+              9.0,
+              3.0
+            ]
+          ]
+        },
+        "position": [
+          15.0,
+          1.8,
+          3.0
+        ],
+        "dimensions": [
+          7.5,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_living_2",
+        "category": "Rooms",
+        "type": "Living Room",
+        "properties": {
+          "Name": "Living Room Floor 3",
+          "Number": "L3",
+          "Area": 180.0,
+          "Volume": 540.0,
+          "Height": 3.0,
+          "Level": "Level 3",
+          "Element ID": "room_living_2_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R03L"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              2.5,
+              1.8,
+              6.0
+            ],
+            [
+              12.5,
+              1.8,
+              6.0
+            ],
+            [
+              12.5,
+              9.0,
+              6.0
+            ],
+            [
+              2.5,
+              9.0,
+              6.0
+            ]
+          ]
+        },
+        "position": [
+          2.5,
+          1.8,
+          6.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_kitchen_2",
+        "category": "Rooms",
+        "type": "Kitchen",
+        "properties": {
+          "Name": "Kitchen Floor 3",
+          "Number": "K3",
+          "Area": 135.0,
+          "Volume": 405.0,
+          "Height": 3.0,
+          "Level": "Level 3",
+          "Element ID": "room_kitchen_2_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R03K"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              15.0,
+              1.8,
+              6.0
+            ],
+            [
+              22.5,
+              1.8,
+              6.0
+            ],
+            [
+              22.5,
+              9.0,
+              6.0
+            ],
+            [
+              15.0,
+              9.0,
+              6.0
+            ]
+          ]
+        },
+        "position": [
+          15.0,
+          1.8,
+          6.0
+        ],
+        "dimensions": [
+          7.5,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_living_3",
+        "category": "Rooms",
+        "type": "Living Room",
+        "properties": {
+          "Name": "Living Room Floor 4",
+          "Number": "L4",
+          "Area": 180.0,
+          "Volume": 540.0,
+          "Height": 3.0,
+          "Level": "Level 4",
+          "Element ID": "room_living_3_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R04L"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              2.5,
+              1.8,
+              9.0
+            ],
+            [
+              12.5,
+              1.8,
+              9.0
+            ],
+            [
+              12.5,
+              9.0,
+              9.0
+            ],
+            [
+              2.5,
+              9.0,
+              9.0
+            ]
+          ]
+        },
+        "position": [
+          2.5,
+          1.8,
+          9.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_kitchen_3",
+        "category": "Rooms",
+        "type": "Kitchen",
+        "properties": {
+          "Name": "Kitchen Floor 4",
+          "Number": "K4",
+          "Area": 135.0,
+          "Volume": 405.0,
+          "Height": 3.0,
+          "Level": "Level 4",
+          "Element ID": "room_kitchen_3_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R04K"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              15.0,
+              1.8,
+              9.0
+            ],
+            [
+              22.5,
+              1.8,
+              9.0
+            ],
+            [
+              22.5,
+              9.0,
+              9.0
+            ],
+            [
+              15.0,
+              9.0,
+              9.0
+            ]
+          ]
+        },
+        "position": [
+          15.0,
+          1.8,
+          9.0
+        ],
+        "dimensions": [
+          7.5,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_living_4",
+        "category": "Rooms",
+        "type": "Living Room",
+        "properties": {
+          "Name": "Living Room Floor 5",
+          "Number": "L5",
+          "Area": 180.0,
+          "Volume": 540.0,
+          "Height": 3.0,
+          "Level": "Level 5",
+          "Element ID": "room_living_4_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R05L"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              2.5,
+              1.8,
+              12.0
+            ],
+            [
+              12.5,
+              1.8,
+              12.0
+            ],
+            [
+              12.5,
+              9.0,
+              12.0
+            ],
+            [
+              2.5,
+              9.0,
+              12.0
+            ]
+          ]
+        },
+        "position": [
+          2.5,
+          1.8,
+          12.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_kitchen_4",
+        "category": "Rooms",
+        "type": "Kitchen",
+        "properties": {
+          "Name": "Kitchen Floor 5",
+          "Number": "K5",
+          "Area": 135.0,
+          "Volume": 405.0,
+          "Height": 3.0,
+          "Level": "Level 5",
+          "Element ID": "room_kitchen_4_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R05K"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              15.0,
+              1.8,
+              12.0
+            ],
+            [
+              22.5,
+              1.8,
+              12.0
+            ],
+            [
+              22.5,
+              9.0,
+              12.0
+            ],
+            [
+              15.0,
+              9.0,
+              12.0
+            ]
+          ]
+        },
+        "position": [
+          15.0,
+          1.8,
+          12.0
+        ],
+        "dimensions": [
+          7.5,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_living_5",
+        "category": "Rooms",
+        "type": "Living Room",
+        "properties": {
+          "Name": "Living Room Floor 6",
+          "Number": "L6",
+          "Area": 180.0,
+          "Volume": 540.0,
+          "Height": 3.0,
+          "Level": "Level 6",
+          "Element ID": "room_living_5_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R06L"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              2.5,
+              1.8,
+              15.0
+            ],
+            [
+              12.5,
+              1.8,
+              15.0
+            ],
+            [
+              12.5,
+              9.0,
+              15.0
+            ],
+            [
+              2.5,
+              9.0,
+              15.0
+            ]
+          ]
+        },
+        "position": [
+          2.5,
+          1.8,
+          15.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_kitchen_5",
+        "category": "Rooms",
+        "type": "Kitchen",
+        "properties": {
+          "Name": "Kitchen Floor 6",
+          "Number": "K6",
+          "Area": 135.0,
+          "Volume": 405.0,
+          "Height": 3.0,
+          "Level": "Level 6",
+          "Element ID": "room_kitchen_5_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R06K"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              15.0,
+              1.8,
+              15.0
+            ],
+            [
+              22.5,
+              1.8,
+              15.0
+            ],
+            [
+              22.5,
+              9.0,
+              15.0
+            ],
+            [
+              15.0,
+              9.0,
+              15.0
+            ]
+          ]
+        },
+        "position": [
+          15.0,
+          1.8,
+          15.0
+        ],
+        "dimensions": [
+          7.5,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_living_6",
+        "category": "Rooms",
+        "type": "Living Room",
+        "properties": {
+          "Name": "Living Room Floor 7",
+          "Number": "L7",
+          "Area": 180.0,
+          "Volume": 540.0,
+          "Height": 3.0,
+          "Level": "Level 7",
+          "Element ID": "room_living_6_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R07L"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              2.5,
+              1.8,
+              18.0
+            ],
+            [
+              12.5,
+              1.8,
+              18.0
+            ],
+            [
+              12.5,
+              9.0,
+              18.0
+            ],
+            [
+              2.5,
+              9.0,
+              18.0
+            ]
+          ]
+        },
+        "position": [
+          2.5,
+          1.8,
+          18.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_kitchen_6",
+        "category": "Rooms",
+        "type": "Kitchen",
+        "properties": {
+          "Name": "Kitchen Floor 7",
+          "Number": "K7",
+          "Area": 135.0,
+          "Volume": 405.0,
+          "Height": 3.0,
+          "Level": "Level 7",
+          "Element ID": "room_kitchen_6_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R07K"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              15.0,
+              1.8,
+              18.0
+            ],
+            [
+              22.5,
+              1.8,
+              18.0
+            ],
+            [
+              22.5,
+              9.0,
+              18.0
+            ],
+            [
+              15.0,
+              9.0,
+              18.0
+            ]
+          ]
+        },
+        "position": [
+          15.0,
+          1.8,
+          18.0
+        ],
+        "dimensions": [
+          7.5,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_living_7",
+        "category": "Rooms",
+        "type": "Living Room",
+        "properties": {
+          "Name": "Living Room Floor 8",
+          "Number": "L8",
+          "Area": 180.0,
+          "Volume": 540.0,
+          "Height": 3.0,
+          "Level": "Level 8",
+          "Element ID": "room_living_7_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R08L"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              2.5,
+              1.8,
+              21.0
+            ],
+            [
+              12.5,
+              1.8,
+              21.0
+            ],
+            [
+              12.5,
+              9.0,
+              21.0
+            ],
+            [
+              2.5,
+              9.0,
+              21.0
+            ]
+          ]
+        },
+        "position": [
+          2.5,
+          1.8,
+          21.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "id": "room_kitchen_7",
+        "category": "Rooms",
+        "type": "Kitchen",
+        "properties": {
+          "Name": "Kitchen Floor 8",
+          "Number": "K8",
+          "Area": 135.0,
+          "Volume": 405.0,
+          "Height": 3.0,
+          "Level": "Level 8",
+          "Element ID": "room_kitchen_7_id",
+          "Family": "Room",
+          "Category": "Rooms",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "R08K"
+        },
+        "geometry": {
+          "type": "room",
+          "boundary": [
+            [
+              15.0,
+              1.8,
+              21.0
+            ],
+            [
+              22.5,
+              1.8,
+              21.0
+            ],
+            [
+              22.5,
+              9.0,
+              21.0
+            ],
+            [
+              15.0,
+              9.0,
+              21.0
+            ]
+          ]
+        },
+        "position": [
+          15.0,
+          1.8,
+          21.0
+        ],
+        "dimensions": [
+          7.5,
+          7.2,
+          3.0
+        ],
+        "color": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      }
+    ],
+    "Structural Columns": [
+      {
+        "id": "column_corner_0",
+        "category": "Structural Columns",
+        "type": "Structural Column",
+        "properties": {
+          "Type": "Structural Column",
+          "Height": 3.0,
+          "Material": "Steel",
+          "Structural": true,
+          "Element ID": "column_corner_0_id",
+          "Family": "Structural Column",
+          "Category": "Structural Columns",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "C011"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              0.0
+            ],
+            [
+              0.3,
+              0,
+              0.0
+            ],
+            [
+              0.3,
+              0.3,
+              0.0
+            ],
+            [
+              0,
+              0.3,
+              0.0
+            ],
+            [
+              0,
+              0,
+              3.0
+            ],
+            [
+              0.3,
+              0,
+              3.0
+            ],
+            [
+              0.3,
+              0.3,
+              3.0
+            ],
+            [
+              0,
+              0.3,
+              3.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0.0
+        ],
+        "dimensions": [
+          0.3,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "id": "column_corner_1",
+        "category": "Structural Columns",
+        "type": "Structural Column",
+        "properties": {
+          "Type": "Structural Column",
+          "Height": 3.0,
+          "Material": "Steel",
+          "Structural": true,
+          "Element ID": "column_corner_1_id",
+          "Family": "Structural Column",
+          "Category": "Structural Columns",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "C021"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              3.0
+            ],
+            [
+              0.3,
+              0,
+              3.0
+            ],
+            [
+              0.3,
+              0.3,
+              3.0
+            ],
+            [
+              0,
+              0.3,
+              3.0
+            ],
+            [
+              0,
+              0,
+              6.0
+            ],
+            [
+              0.3,
+              0,
+              6.0
+            ],
+            [
+              0.3,
+              0.3,
+              6.0
+            ],
+            [
+              0,
+              0.3,
+              6.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          3.0
+        ],
+        "dimensions": [
+          0.3,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "id": "column_corner_2",
+        "category": "Structural Columns",
+        "type": "Structural Column",
+        "properties": {
+          "Type": "Structural Column",
+          "Height": 3.0,
+          "Material": "Steel",
+          "Structural": true,
+          "Element ID": "column_corner_2_id",
+          "Family": "Structural Column",
+          "Category": "Structural Columns",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "C031"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              6.0
+            ],
+            [
+              0.3,
+              0,
+              6.0
+            ],
+            [
+              0.3,
+              0.3,
+              6.0
+            ],
+            [
+              0,
+              0.3,
+              6.0
+            ],
+            [
+              0,
+              0,
+              9.0
+            ],
+            [
+              0.3,
+              0,
+              9.0
+            ],
+            [
+              0.3,
+              0.3,
+              9.0
+            ],
+            [
+              0,
+              0.3,
+              9.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          6.0
+        ],
+        "dimensions": [
+          0.3,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "id": "column_corner_3",
+        "category": "Structural Columns",
+        "type": "Structural Column",
+        "properties": {
+          "Type": "Structural Column",
+          "Height": 3.0,
+          "Material": "Steel",
+          "Structural": true,
+          "Element ID": "column_corner_3_id",
+          "Family": "Structural Column",
+          "Category": "Structural Columns",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "C041"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              9.0
+            ],
+            [
+              0.3,
+              0,
+              9.0
+            ],
+            [
+              0.3,
+              0.3,
+              9.0
+            ],
+            [
+              0,
+              0.3,
+              9.0
+            ],
+            [
+              0,
+              0,
+              12.0
+            ],
+            [
+              0.3,
+              0,
+              12.0
+            ],
+            [
+              0.3,
+              0.3,
+              12.0
+            ],
+            [
+              0,
+              0.3,
+              12.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          9.0
+        ],
+        "dimensions": [
+          0.3,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "id": "column_corner_4",
+        "category": "Structural Columns",
+        "type": "Structural Column",
+        "properties": {
+          "Type": "Structural Column",
+          "Height": 3.0,
+          "Material": "Steel",
+          "Structural": true,
+          "Element ID": "column_corner_4_id",
+          "Family": "Structural Column",
+          "Category": "Structural Columns",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "C051"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              12.0
+            ],
+            [
+              0.3,
+              0,
+              12.0
+            ],
+            [
+              0.3,
+              0.3,
+              12.0
+            ],
+            [
+              0,
+              0.3,
+              12.0
+            ],
+            [
+              0,
+              0,
+              15.0
+            ],
+            [
+              0.3,
+              0,
+              15.0
+            ],
+            [
+              0.3,
+              0.3,
+              15.0
+            ],
+            [
+              0,
+              0.3,
+              15.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          12.0
+        ],
+        "dimensions": [
+          0.3,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "id": "column_corner_5",
+        "category": "Structural Columns",
+        "type": "Structural Column",
+        "properties": {
+          "Type": "Structural Column",
+          "Height": 3.0,
+          "Material": "Steel",
+          "Structural": true,
+          "Element ID": "column_corner_5_id",
+          "Family": "Structural Column",
+          "Category": "Structural Columns",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "C061"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              15.0
+            ],
+            [
+              0.3,
+              0,
+              15.0
+            ],
+            [
+              0.3,
+              0.3,
+              15.0
+            ],
+            [
+              0,
+              0.3,
+              15.0
+            ],
+            [
+              0,
+              0,
+              18.0
+            ],
+            [
+              0.3,
+              0,
+              18.0
+            ],
+            [
+              0.3,
+              0.3,
+              18.0
+            ],
+            [
+              0,
+              0.3,
+              18.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          15.0
+        ],
+        "dimensions": [
+          0.3,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "id": "column_corner_6",
+        "category": "Structural Columns",
+        "type": "Structural Column",
+        "properties": {
+          "Type": "Structural Column",
+          "Height": 3.0,
+          "Material": "Steel",
+          "Structural": true,
+          "Element ID": "column_corner_6_id",
+          "Family": "Structural Column",
+          "Category": "Structural Columns",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "C071"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              18.0
+            ],
+            [
+              0.3,
+              0,
+              18.0
+            ],
+            [
+              0.3,
+              0.3,
+              18.0
+            ],
+            [
+              0,
+              0.3,
+              18.0
+            ],
+            [
+              0,
+              0,
+              21.0
+            ],
+            [
+              0.3,
+              0,
+              21.0
+            ],
+            [
+              0.3,
+              0.3,
+              21.0
+            ],
+            [
+              0,
+              0.3,
+              21.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          18.0
+        ],
+        "dimensions": [
+          0.3,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "id": "column_corner_7",
+        "category": "Structural Columns",
+        "type": "Structural Column",
+        "properties": {
+          "Type": "Structural Column",
+          "Height": 3.0,
+          "Material": "Steel",
+          "Structural": true,
+          "Element ID": "column_corner_7_id",
+          "Family": "Structural Column",
+          "Category": "Structural Columns",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "C081"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              0,
+              0,
+              21.0
+            ],
+            [
+              0.3,
+              0,
+              21.0
+            ],
+            [
+              0.3,
+              0.3,
+              21.0
+            ],
+            [
+              0,
+              0.3,
+              21.0
+            ],
+            [
+              0,
+              0,
+              24.0
+            ],
+            [
+              0.3,
+              0,
+              24.0
+            ],
+            [
+              0.3,
+              0.3,
+              24.0
+            ],
+            [
+              0,
+              0.3,
+              24.0
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          21.0
+        ],
+        "dimensions": [
+          0.3,
+          0.3,
+          3.0
+        ],
+        "color": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "Ducts": [
+      {
+        "id": "duct_supply_0",
+        "category": "Ducts",
+        "type": "Supply Duct",
+        "properties": {
+          "Type": "Supply Duct",
+          "Diameter": 0.3,
+          "Material": "Galvanized Steel",
+          "Insulation": "R-6",
+          "System": "HVAC",
+          "Element ID": "duct_supply_0_id",
+          "Family": "Duct",
+          "Category": "Ducts",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "DUCT011"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              2.5
+            ],
+            [
+              22.5,
+              1.8,
+              2.5
+            ]
+          ],
+          "diameter": 0.3
+        },
+        "position": [
+          2.5,
+          1.8,
+          2.5
+        ],
+        "dimensions": [
+          20.0,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.2,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "id": "duct_supply_1",
+        "category": "Ducts",
+        "type": "Supply Duct",
+        "properties": {
+          "Type": "Supply Duct",
+          "Diameter": 0.3,
+          "Material": "Galvanized Steel",
+          "Insulation": "R-6",
+          "System": "HVAC",
+          "Element ID": "duct_supply_1_id",
+          "Family": "Duct",
+          "Category": "Ducts",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "DUCT021"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              5.5
+            ],
+            [
+              22.5,
+              1.8,
+              5.5
+            ]
+          ],
+          "diameter": 0.3
+        },
+        "position": [
+          2.5,
+          1.8,
+          5.5
+        ],
+        "dimensions": [
+          20.0,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.2,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "id": "duct_supply_2",
+        "category": "Ducts",
+        "type": "Supply Duct",
+        "properties": {
+          "Type": "Supply Duct",
+          "Diameter": 0.3,
+          "Material": "Galvanized Steel",
+          "Insulation": "R-6",
+          "System": "HVAC",
+          "Element ID": "duct_supply_2_id",
+          "Family": "Duct",
+          "Category": "Ducts",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "DUCT031"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              8.5
+            ],
+            [
+              22.5,
+              1.8,
+              8.5
+            ]
+          ],
+          "diameter": 0.3
+        },
+        "position": [
+          2.5,
+          1.8,
+          8.5
+        ],
+        "dimensions": [
+          20.0,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.2,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "id": "duct_supply_3",
+        "category": "Ducts",
+        "type": "Supply Duct",
+        "properties": {
+          "Type": "Supply Duct",
+          "Diameter": 0.3,
+          "Material": "Galvanized Steel",
+          "Insulation": "R-6",
+          "System": "HVAC",
+          "Element ID": "duct_supply_3_id",
+          "Family": "Duct",
+          "Category": "Ducts",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "DUCT041"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              11.5
+            ],
+            [
+              22.5,
+              1.8,
+              11.5
+            ]
+          ],
+          "diameter": 0.3
+        },
+        "position": [
+          2.5,
+          1.8,
+          11.5
+        ],
+        "dimensions": [
+          20.0,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.2,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "id": "duct_supply_4",
+        "category": "Ducts",
+        "type": "Supply Duct",
+        "properties": {
+          "Type": "Supply Duct",
+          "Diameter": 0.3,
+          "Material": "Galvanized Steel",
+          "Insulation": "R-6",
+          "System": "HVAC",
+          "Element ID": "duct_supply_4_id",
+          "Family": "Duct",
+          "Category": "Ducts",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "DUCT051"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              14.5
+            ],
+            [
+              22.5,
+              1.8,
+              14.5
+            ]
+          ],
+          "diameter": 0.3
+        },
+        "position": [
+          2.5,
+          1.8,
+          14.5
+        ],
+        "dimensions": [
+          20.0,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.2,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "id": "duct_supply_5",
+        "category": "Ducts",
+        "type": "Supply Duct",
+        "properties": {
+          "Type": "Supply Duct",
+          "Diameter": 0.3,
+          "Material": "Galvanized Steel",
+          "Insulation": "R-6",
+          "System": "HVAC",
+          "Element ID": "duct_supply_5_id",
+          "Family": "Duct",
+          "Category": "Ducts",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "DUCT061"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              17.5
+            ],
+            [
+              22.5,
+              1.8,
+              17.5
+            ]
+          ],
+          "diameter": 0.3
+        },
+        "position": [
+          2.5,
+          1.8,
+          17.5
+        ],
+        "dimensions": [
+          20.0,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.2,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "id": "duct_supply_6",
+        "category": "Ducts",
+        "type": "Supply Duct",
+        "properties": {
+          "Type": "Supply Duct",
+          "Diameter": 0.3,
+          "Material": "Galvanized Steel",
+          "Insulation": "R-6",
+          "System": "HVAC",
+          "Element ID": "duct_supply_6_id",
+          "Family": "Duct",
+          "Category": "Ducts",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "DUCT071"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              20.5
+            ],
+            [
+              22.5,
+              1.8,
+              20.5
+            ]
+          ],
+          "diameter": 0.3
+        },
+        "position": [
+          2.5,
+          1.8,
+          20.5
+        ],
+        "dimensions": [
+          20.0,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.2,
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "id": "duct_supply_7",
+        "category": "Ducts",
+        "type": "Supply Duct",
+        "properties": {
+          "Type": "Supply Duct",
+          "Diameter": 0.3,
+          "Material": "Galvanized Steel",
+          "Insulation": "R-6",
+          "System": "HVAC",
+          "Element ID": "duct_supply_7_id",
+          "Family": "Duct",
+          "Category": "Ducts",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "DUCT081"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              23.5
+            ],
+            [
+              22.5,
+              1.8,
+              23.5
+            ]
+          ],
+          "diameter": 0.3
+        },
+        "position": [
+          2.5,
+          1.8,
+          23.5
+        ],
+        "dimensions": [
+          20.0,
+          0.3,
+          0.3
+        ],
+        "color": [
+          0.2,
+          0.8,
+          0.2
+        ]
+      }
+    ],
+    "Pipes": [
+      {
+        "id": "pipe_water_0",
+        "category": "Pipes",
+        "type": "Water Pipe",
+        "properties": {
+          "Type": "Water Pipe",
+          "Diameter": 0.05,
+          "Material": "Copper",
+          "Insulation": "None",
+          "System": "Plumbing",
+          "Element ID": "pipe_water_0_id",
+          "Family": "Pipe",
+          "Category": "Pipes",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "PIPE011"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              0.5
+            ],
+            [
+              22.5,
+              1.8,
+              0.5
+            ]
+          ],
+          "diameter": 0.05
+        },
+        "position": [
+          2.5,
+          1.8,
+          0.5
+        ],
+        "dimensions": [
+          20.0,
+          0.05,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "id": "pipe_water_1",
+        "category": "Pipes",
+        "type": "Water Pipe",
+        "properties": {
+          "Type": "Water Pipe",
+          "Diameter": 0.05,
+          "Material": "Copper",
+          "Insulation": "None",
+          "System": "Plumbing",
+          "Element ID": "pipe_water_1_id",
+          "Family": "Pipe",
+          "Category": "Pipes",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "PIPE021"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              3.5
+            ],
+            [
+              22.5,
+              1.8,
+              3.5
+            ]
+          ],
+          "diameter": 0.05
+        },
+        "position": [
+          2.5,
+          1.8,
+          3.5
+        ],
+        "dimensions": [
+          20.0,
+          0.05,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "id": "pipe_water_2",
+        "category": "Pipes",
+        "type": "Water Pipe",
+        "properties": {
+          "Type": "Water Pipe",
+          "Diameter": 0.05,
+          "Material": "Copper",
+          "Insulation": "None",
+          "System": "Plumbing",
+          "Element ID": "pipe_water_2_id",
+          "Family": "Pipe",
+          "Category": "Pipes",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "PIPE031"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              6.5
+            ],
+            [
+              22.5,
+              1.8,
+              6.5
+            ]
+          ],
+          "diameter": 0.05
+        },
+        "position": [
+          2.5,
+          1.8,
+          6.5
+        ],
+        "dimensions": [
+          20.0,
+          0.05,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "id": "pipe_water_3",
+        "category": "Pipes",
+        "type": "Water Pipe",
+        "properties": {
+          "Type": "Water Pipe",
+          "Diameter": 0.05,
+          "Material": "Copper",
+          "Insulation": "None",
+          "System": "Plumbing",
+          "Element ID": "pipe_water_3_id",
+          "Family": "Pipe",
+          "Category": "Pipes",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "PIPE041"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              9.5
+            ],
+            [
+              22.5,
+              1.8,
+              9.5
+            ]
+          ],
+          "diameter": 0.05
+        },
+        "position": [
+          2.5,
+          1.8,
+          9.5
+        ],
+        "dimensions": [
+          20.0,
+          0.05,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "id": "pipe_water_4",
+        "category": "Pipes",
+        "type": "Water Pipe",
+        "properties": {
+          "Type": "Water Pipe",
+          "Diameter": 0.05,
+          "Material": "Copper",
+          "Insulation": "None",
+          "System": "Plumbing",
+          "Element ID": "pipe_water_4_id",
+          "Family": "Pipe",
+          "Category": "Pipes",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "PIPE051"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              12.5
+            ],
+            [
+              22.5,
+              1.8,
+              12.5
+            ]
+          ],
+          "diameter": 0.05
+        },
+        "position": [
+          2.5,
+          1.8,
+          12.5
+        ],
+        "dimensions": [
+          20.0,
+          0.05,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "id": "pipe_water_5",
+        "category": "Pipes",
+        "type": "Water Pipe",
+        "properties": {
+          "Type": "Water Pipe",
+          "Diameter": 0.05,
+          "Material": "Copper",
+          "Insulation": "None",
+          "System": "Plumbing",
+          "Element ID": "pipe_water_5_id",
+          "Family": "Pipe",
+          "Category": "Pipes",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "PIPE061"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              15.5
+            ],
+            [
+              22.5,
+              1.8,
+              15.5
+            ]
+          ],
+          "diameter": 0.05
+        },
+        "position": [
+          2.5,
+          1.8,
+          15.5
+        ],
+        "dimensions": [
+          20.0,
+          0.05,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "id": "pipe_water_6",
+        "category": "Pipes",
+        "type": "Water Pipe",
+        "properties": {
+          "Type": "Water Pipe",
+          "Diameter": 0.05,
+          "Material": "Copper",
+          "Insulation": "None",
+          "System": "Plumbing",
+          "Element ID": "pipe_water_6_id",
+          "Family": "Pipe",
+          "Category": "Pipes",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "PIPE071"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              18.5
+            ],
+            [
+              22.5,
+              1.8,
+              18.5
+            ]
+          ],
+          "diameter": 0.05
+        },
+        "position": [
+          2.5,
+          1.8,
+          18.5
+        ],
+        "dimensions": [
+          20.0,
+          0.05,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.2,
+          0.8
+        ]
+      },
+      {
+        "id": "pipe_water_7",
+        "category": "Pipes",
+        "type": "Water Pipe",
+        "properties": {
+          "Type": "Water Pipe",
+          "Diameter": 0.05,
+          "Material": "Copper",
+          "Insulation": "None",
+          "System": "Plumbing",
+          "Element ID": "pipe_water_7_id",
+          "Family": "Pipe",
+          "Category": "Pipes",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "PIPE081"
+        },
+        "geometry": {
+          "type": "extrusion",
+          "vertices": [
+            [
+              2.5,
+              1.8,
+              21.5
+            ],
+            [
+              22.5,
+              1.8,
+              21.5
+            ]
+          ],
+          "diameter": 0.05
+        },
+        "position": [
+          2.5,
+          1.8,
+          21.5
+        ],
+        "dimensions": [
+          20.0,
+          0.05,
+          0.05
+        ],
+        "color": [
+          0.2,
+          0.2,
+          0.8
+        ]
+      }
+    ],
+    "Lighting Fixtures": [
+      {
+        "id": "light_ceiling_0",
+        "category": "Lighting Fixtures",
+        "type": "Ceiling Light",
+        "properties": {
+          "Type": "Ceiling Light",
+          "Wattage": 60,
+          "Lumens": 800,
+          "Manufacturer": "Generic",
+          "Model": "LED Ceiling Light",
+          "Element ID": "light_ceiling_0_id",
+          "Family": "Lighting Fixture",
+          "Category": "Lighting Fixtures",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "LIGHT011"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              6.25,
+              4.5,
+              2.4
+            ],
+            [
+              18.75,
+              4.5,
+              2.4
+            ],
+            [
+              18.75,
+              13.5,
+              2.4
+            ],
+            [
+              6.25,
+              13.5,
+              2.4
+            ]
+          ]
+        },
+        "position": [
+          6.25,
+          4.5,
+          2.4
+        ],
+        "dimensions": [
+          12.5,
+          9.0,
+          0.1
+        ],
+        "color": [
+          1.0,
+          1.0,
+          0.8
+        ]
+      },
+      {
+        "id": "light_ceiling_1",
+        "category": "Lighting Fixtures",
+        "type": "Ceiling Light",
+        "properties": {
+          "Type": "Ceiling Light",
+          "Wattage": 60,
+          "Lumens": 800,
+          "Manufacturer": "Generic",
+          "Model": "LED Ceiling Light",
+          "Element ID": "light_ceiling_1_id",
+          "Family": "Lighting Fixture",
+          "Category": "Lighting Fixtures",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "LIGHT021"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              6.25,
+              4.5,
+              5.4
+            ],
+            [
+              18.75,
+              4.5,
+              5.4
+            ],
+            [
+              18.75,
+              13.5,
+              5.4
+            ],
+            [
+              6.25,
+              13.5,
+              5.4
+            ]
+          ]
+        },
+        "position": [
+          6.25,
+          4.5,
+          5.4
+        ],
+        "dimensions": [
+          12.5,
+          9.0,
+          0.1
+        ],
+        "color": [
+          1.0,
+          1.0,
+          0.8
+        ]
+      },
+      {
+        "id": "light_ceiling_2",
+        "category": "Lighting Fixtures",
+        "type": "Ceiling Light",
+        "properties": {
+          "Type": "Ceiling Light",
+          "Wattage": 60,
+          "Lumens": 800,
+          "Manufacturer": "Generic",
+          "Model": "LED Ceiling Light",
+          "Element ID": "light_ceiling_2_id",
+          "Family": "Lighting Fixture",
+          "Category": "Lighting Fixtures",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "LIGHT031"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              6.25,
+              4.5,
+              8.4
+            ],
+            [
+              18.75,
+              4.5,
+              8.4
+            ],
+            [
+              18.75,
+              13.5,
+              8.4
+            ],
+            [
+              6.25,
+              13.5,
+              8.4
+            ]
+          ]
+        },
+        "position": [
+          6.25,
+          4.5,
+          8.4
+        ],
+        "dimensions": [
+          12.5,
+          9.0,
+          0.1
+        ],
+        "color": [
+          1.0,
+          1.0,
+          0.8
+        ]
+      },
+      {
+        "id": "light_ceiling_3",
+        "category": "Lighting Fixtures",
+        "type": "Ceiling Light",
+        "properties": {
+          "Type": "Ceiling Light",
+          "Wattage": 60,
+          "Lumens": 800,
+          "Manufacturer": "Generic",
+          "Model": "LED Ceiling Light",
+          "Element ID": "light_ceiling_3_id",
+          "Family": "Lighting Fixture",
+          "Category": "Lighting Fixtures",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "LIGHT041"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              6.25,
+              4.5,
+              11.4
+            ],
+            [
+              18.75,
+              4.5,
+              11.4
+            ],
+            [
+              18.75,
+              13.5,
+              11.4
+            ],
+            [
+              6.25,
+              13.5,
+              11.4
+            ]
+          ]
+        },
+        "position": [
+          6.25,
+          4.5,
+          11.4
+        ],
+        "dimensions": [
+          12.5,
+          9.0,
+          0.1
+        ],
+        "color": [
+          1.0,
+          1.0,
+          0.8
+        ]
+      },
+      {
+        "id": "light_ceiling_4",
+        "category": "Lighting Fixtures",
+        "type": "Ceiling Light",
+        "properties": {
+          "Type": "Ceiling Light",
+          "Wattage": 60,
+          "Lumens": 800,
+          "Manufacturer": "Generic",
+          "Model": "LED Ceiling Light",
+          "Element ID": "light_ceiling_4_id",
+          "Family": "Lighting Fixture",
+          "Category": "Lighting Fixtures",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "LIGHT051"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              6.25,
+              4.5,
+              14.4
+            ],
+            [
+              18.75,
+              4.5,
+              14.4
+            ],
+            [
+              18.75,
+              13.5,
+              14.4
+            ],
+            [
+              6.25,
+              13.5,
+              14.4
+            ]
+          ]
+        },
+        "position": [
+          6.25,
+          4.5,
+          14.4
+        ],
+        "dimensions": [
+          12.5,
+          9.0,
+          0.1
+        ],
+        "color": [
+          1.0,
+          1.0,
+          0.8
+        ]
+      },
+      {
+        "id": "light_ceiling_5",
+        "category": "Lighting Fixtures",
+        "type": "Ceiling Light",
+        "properties": {
+          "Type": "Ceiling Light",
+          "Wattage": 60,
+          "Lumens": 800,
+          "Manufacturer": "Generic",
+          "Model": "LED Ceiling Light",
+          "Element ID": "light_ceiling_5_id",
+          "Family": "Lighting Fixture",
+          "Category": "Lighting Fixtures",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "LIGHT061"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              6.25,
+              4.5,
+              17.4
+            ],
+            [
+              18.75,
+              4.5,
+              17.4
+            ],
+            [
+              18.75,
+              13.5,
+              17.4
+            ],
+            [
+              6.25,
+              13.5,
+              17.4
+            ]
+          ]
+        },
+        "position": [
+          6.25,
+          4.5,
+          17.4
+        ],
+        "dimensions": [
+          12.5,
+          9.0,
+          0.1
+        ],
+        "color": [
+          1.0,
+          1.0,
+          0.8
+        ]
+      },
+      {
+        "id": "light_ceiling_6",
+        "category": "Lighting Fixtures",
+        "type": "Ceiling Light",
+        "properties": {
+          "Type": "Ceiling Light",
+          "Wattage": 60,
+          "Lumens": 800,
+          "Manufacturer": "Generic",
+          "Model": "LED Ceiling Light",
+          "Element ID": "light_ceiling_6_id",
+          "Family": "Lighting Fixture",
+          "Category": "Lighting Fixtures",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "LIGHT071"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              6.25,
+              4.5,
+              20.4
+            ],
+            [
+              18.75,
+              4.5,
+              20.4
+            ],
+            [
+              18.75,
+              13.5,
+              20.4
+            ],
+            [
+              6.25,
+              13.5,
+              20.4
+            ]
+          ]
+        },
+        "position": [
+          6.25,
+          4.5,
+          20.4
+        ],
+        "dimensions": [
+          12.5,
+          9.0,
+          0.1
+        ],
+        "color": [
+          1.0,
+          1.0,
+          0.8
+        ]
+      },
+      {
+        "id": "light_ceiling_7",
+        "category": "Lighting Fixtures",
+        "type": "Ceiling Light",
+        "properties": {
+          "Type": "Ceiling Light",
+          "Wattage": 60,
+          "Lumens": 800,
+          "Manufacturer": "Generic",
+          "Model": "LED Ceiling Light",
+          "Element ID": "light_ceiling_7_id",
+          "Family": "Lighting Fixture",
+          "Category": "Lighting Fixtures",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "LIGHT081"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              6.25,
+              4.5,
+              23.4
+            ],
+            [
+              18.75,
+              4.5,
+              23.4
+            ],
+            [
+              18.75,
+              13.5,
+              23.4
+            ],
+            [
+              6.25,
+              13.5,
+              23.4
+            ]
+          ]
+        },
+        "position": [
+          6.25,
+          4.5,
+          23.4
+        ],
+        "dimensions": [
+          12.5,
+          9.0,
+          0.1
+        ],
+        "color": [
+          1.0,
+          1.0,
+          0.8
+        ]
+      }
+    ],
+    "Furniture": [
+      {
+        "id": "furniture_table_0",
+        "category": "Furniture",
+        "type": "Table",
+        "properties": {
+          "Type": "Table",
+          "Manufacturer": "Generic",
+          "Model": "Standard Table",
+          "Material": "Wood",
+          "Finish": "Natural",
+          "Element ID": "furniture_table_0_id",
+          "Family": "Furniture",
+          "Category": "Furniture",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "FURN011"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              7.5,
+              5.3999999999999995,
+              0.0
+            ],
+            [
+              17.5,
+              5.3999999999999995,
+              0.0
+            ],
+            [
+              17.5,
+              12.6,
+              0.0
+            ],
+            [
+              7.5,
+              12.6,
+              0.0
+            ]
+          ]
+        },
+        "position": [
+          7.5,
+          5.3999999999999995,
+          0.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          0.8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "furniture_table_1",
+        "category": "Furniture",
+        "type": "Table",
+        "properties": {
+          "Type": "Table",
+          "Manufacturer": "Generic",
+          "Model": "Standard Table",
+          "Material": "Wood",
+          "Finish": "Natural",
+          "Element ID": "furniture_table_1_id",
+          "Family": "Furniture",
+          "Category": "Furniture",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "FURN021"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              7.5,
+              5.3999999999999995,
+              3.0
+            ],
+            [
+              17.5,
+              5.3999999999999995,
+              3.0
+            ],
+            [
+              17.5,
+              12.6,
+              3.0
+            ],
+            [
+              7.5,
+              12.6,
+              3.0
+            ]
+          ]
+        },
+        "position": [
+          7.5,
+          5.3999999999999995,
+          3.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          0.8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "furniture_table_2",
+        "category": "Furniture",
+        "type": "Table",
+        "properties": {
+          "Type": "Table",
+          "Manufacturer": "Generic",
+          "Model": "Standard Table",
+          "Material": "Wood",
+          "Finish": "Natural",
+          "Element ID": "furniture_table_2_id",
+          "Family": "Furniture",
+          "Category": "Furniture",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "FURN031"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              7.5,
+              5.3999999999999995,
+              6.0
+            ],
+            [
+              17.5,
+              5.3999999999999995,
+              6.0
+            ],
+            [
+              17.5,
+              12.6,
+              6.0
+            ],
+            [
+              7.5,
+              12.6,
+              6.0
+            ]
+          ]
+        },
+        "position": [
+          7.5,
+          5.3999999999999995,
+          6.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          0.8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "furniture_table_3",
+        "category": "Furniture",
+        "type": "Table",
+        "properties": {
+          "Type": "Table",
+          "Manufacturer": "Generic",
+          "Model": "Standard Table",
+          "Material": "Wood",
+          "Finish": "Natural",
+          "Element ID": "furniture_table_3_id",
+          "Family": "Furniture",
+          "Category": "Furniture",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "FURN041"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              7.5,
+              5.3999999999999995,
+              9.0
+            ],
+            [
+              17.5,
+              5.3999999999999995,
+              9.0
+            ],
+            [
+              17.5,
+              12.6,
+              9.0
+            ],
+            [
+              7.5,
+              12.6,
+              9.0
+            ]
+          ]
+        },
+        "position": [
+          7.5,
+          5.3999999999999995,
+          9.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          0.8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "furniture_table_4",
+        "category": "Furniture",
+        "type": "Table",
+        "properties": {
+          "Type": "Table",
+          "Manufacturer": "Generic",
+          "Model": "Standard Table",
+          "Material": "Wood",
+          "Finish": "Natural",
+          "Element ID": "furniture_table_4_id",
+          "Family": "Furniture",
+          "Category": "Furniture",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "FURN051"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              7.5,
+              5.3999999999999995,
+              12.0
+            ],
+            [
+              17.5,
+              5.3999999999999995,
+              12.0
+            ],
+            [
+              17.5,
+              12.6,
+              12.0
+            ],
+            [
+              7.5,
+              12.6,
+              12.0
+            ]
+          ]
+        },
+        "position": [
+          7.5,
+          5.3999999999999995,
+          12.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          0.8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "furniture_table_5",
+        "category": "Furniture",
+        "type": "Table",
+        "properties": {
+          "Type": "Table",
+          "Manufacturer": "Generic",
+          "Model": "Standard Table",
+          "Material": "Wood",
+          "Finish": "Natural",
+          "Element ID": "furniture_table_5_id",
+          "Family": "Furniture",
+          "Category": "Furniture",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "FURN061"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              7.5,
+              5.3999999999999995,
+              15.0
+            ],
+            [
+              17.5,
+              5.3999999999999995,
+              15.0
+            ],
+            [
+              17.5,
+              12.6,
+              15.0
+            ],
+            [
+              7.5,
+              12.6,
+              15.0
+            ]
+          ]
+        },
+        "position": [
+          7.5,
+          5.3999999999999995,
+          15.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          0.8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "furniture_table_6",
+        "category": "Furniture",
+        "type": "Table",
+        "properties": {
+          "Type": "Table",
+          "Manufacturer": "Generic",
+          "Model": "Standard Table",
+          "Material": "Wood",
+          "Finish": "Natural",
+          "Element ID": "furniture_table_6_id",
+          "Family": "Furniture",
+          "Category": "Furniture",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "FURN071"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              7.5,
+              5.3999999999999995,
+              18.0
+            ],
+            [
+              17.5,
+              5.3999999999999995,
+              18.0
+            ],
+            [
+              17.5,
+              12.6,
+              18.0
+            ],
+            [
+              7.5,
+              12.6,
+              18.0
+            ]
+          ]
+        },
+        "position": [
+          7.5,
+          5.3999999999999995,
+          18.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          0.8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      },
+      {
+        "id": "furniture_table_7",
+        "category": "Furniture",
+        "type": "Table",
+        "properties": {
+          "Type": "Table",
+          "Manufacturer": "Generic",
+          "Model": "Standard Table",
+          "Material": "Wood",
+          "Finish": "Natural",
+          "Element ID": "furniture_table_7_id",
+          "Family": "Furniture",
+          "Category": "Furniture",
+          "Workset": "Workset1",
+          "Phase Created": "New Construction",
+          "Mark": "FURN081"
+        },
+        "geometry": {
+          "type": "family",
+          "vertices": [
+            [
+              7.5,
+              5.3999999999999995,
+              21.0
+            ],
+            [
+              17.5,
+              5.3999999999999995,
+              21.0
+            ],
+            [
+              17.5,
+              12.6,
+              21.0
+            ],
+            [
+              7.5,
+              12.6,
+              21.0
+            ]
+          ]
+        },
+        "position": [
+          7.5,
+          5.3999999999999995,
+          21.0
+        ],
+        "dimensions": [
+          10.0,
+          7.2,
+          0.8
+        ],
+        "color": [
+          0.8,
+          0.6,
+          0.4
+        ]
+      }
+    ]
+  },
+  "viewer_config": {
+    "camera": {
+      "position": [
+        32.5,
+        44.0,
+        29.0
+      ],
+      "target": [
+        12.5,
+        12.0,
+        9.0
+      ],
+      "fov": 60
+    },
+    "lighting": {
+      "ambient": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "directional": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "controls": {
+      "enable_rotation": true,
+      "enable_zoom": true,
+      "enable_pan": true
+    },
+    "element_visibility": {
+      "show_walls": true,
+      "show_windows": true,
+      "show_doors": true,
+      "show_floors": true,
+      "show_roofs": true,
+      "show_structural": true,
+      "show_mep": true,
+      "show_furniture": true,
+      "show_rooms": true
+    },
+    "category_colors": {
+      "Walls": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "Windows": [
+        0.7,
+        0.9,
+        1.0
+      ],
+      "Doors": [
+        0.8,
+        0.6,
+        0.4
+      ],
+      "Floors": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "Roofs": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "Rooms": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "Structural Columns": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "Ducts": [
+        0.2,
+        0.8,
+        0.2
+      ],
+      "Pipes": [
+        0.2,
+        0.2,
+        0.8
+      ],
+      "Lighting Fixtures": [
+        1.0,
+        1.0,
+        0.8
+      ],
+      "Furniture": [
+        0.8,
+        0.6,
+        0.4
+      ]
+    }
+  }
+}

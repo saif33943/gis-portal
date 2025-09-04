@@ -1,0 +1,291 @@
+{
+  "summary": {
+    "total_tests": 40,
+    "passed_tests": 39,
+    "failed_tests": 1,
+    "success_rate": 97.5,
+    "timestamp": "2025-08-25 12:26:58"
+  },
+  "test_results": [
+    {
+      "test": "Health Check",
+      "success": true,
+      "details": "Server is healthy: GIS Portal API is running",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:54"
+    },
+    {
+      "test": "Authentication",
+      "success": true,
+      "details": "Successfully authenticated",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:54"
+    },
+    {
+      "test": "User Info",
+      "success": true,
+      "details": "User: admin",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:54"
+    },
+    {
+      "test": "Real Search - Address",
+      "success": true,
+      "details": "Found 0 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:54"
+    },
+    {
+      "test": "Real Search - Postal Code",
+      "success": true,
+      "details": "Found 0 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:54"
+    },
+    {
+      "test": "Real Search - Street",
+      "success": true,
+      "details": "Found 233 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:54"
+    },
+    {
+      "test": "Real Search - Direction",
+      "success": true,
+      "details": "Found 106 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:56"
+    },
+    {
+      "test": "Real Search - Complex",
+      "success": true,
+      "details": "Found 0 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:56"
+    },
+    {
+      "test": "Address Search",
+      "success": true,
+      "details": "Found 100 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:56"
+    },
+    {
+      "test": "Street Search",
+      "success": true,
+      "details": "Found 233 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:56"
+    },
+    {
+      "test": "Postal Search",
+      "success": true,
+      "details": "Found 0 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:56"
+    },
+    {
+      "test": "VHE Search",
+      "success": true,
+      "details": "Found 0 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:56"
+    },
+    {
+      "test": "PAND Search",
+      "success": true,
+      "details": "Found 498 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:56"
+    },
+    {
+      "test": "Real PAND Data",
+      "success": true,
+      "details": "Retrieved 1186 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:57"
+    },
+    {
+      "test": "Real VHE Data",
+      "success": true,
+      "details": "Retrieved 644 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:57"
+    },
+    {
+      "test": "Real Data Stats",
+      "success": true,
+      "details": "Data retrieved successfully",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:57"
+    },
+    {
+      "test": "Building Statistics",
+      "success": true,
+      "details": "Retrieved 8 statistics",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:57"
+    },
+    {
+      "test": "Flood Risk Analysis",
+      "success": true,
+      "details": "Data retrieved successfully",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:57"
+    },
+    {
+      "test": "Infrastructure",
+      "success": true,
+      "details": "Retrieved 4 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:57"
+    },
+    {
+      "test": "Maintenance Records",
+      "success": true,
+      "details": "Retrieved 5 features",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:57"
+    },
+    {
+      "test": "BIM Models List",
+      "success": true,
+      "details": "Found 1 models",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:57"
+    },
+    {
+      "test": "BIM Model Details",
+      "success": true,
+      "details": "BIM data retrieved",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "BIM Model Rooms",
+      "success": false,
+      "details": "Status: 404",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "BIM Viewer",
+      "success": true,
+      "details": "HTML viewer page served correctly",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "NLP Parse: Meent 1",
+      "success": true,
+      "details": "Parsed successfully",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "NLP Parse: 1315 AL",
+      "success": true,
+      "details": "Parsed successfully",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "NLP Parse: north",
+      "success": true,
+      "details": "Parsed successfully",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "NLP Parse: complex",
+      "success": true,
+      "details": "Parsed successfully",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "NLP Parse: gebouw",
+      "success": true,
+      "details": "Parsed successfully",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "NLP Parse: straat",
+      "success": true,
+      "details": "Parsed successfully",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Suggestions: Me",
+      "success": true,
+      "details": "Found 10 suggestions",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Suggestions: 13",
+      "success": true,
+      "details": "Found 10 suggestions",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Suggestions: nor",
+      "success": true,
+      "details": "Found 0 suggestions",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Suggestions: com",
+      "success": true,
+      "details": "Found 1 suggestions",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Invalid Search",
+      "success": true,
+      "details": "Handled gracefully: 200",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Invalid Model ID",
+      "success": true,
+      "details": "Properly handled error: 404",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Invalid Endpoint",
+      "success": true,
+      "details": "Properly handled error: 404",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Main Interface",
+      "success": true,
+      "details": "Retrieved 133608 bytes",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "BIM Viewer",
+      "success": true,
+      "details": "Retrieved 45161 bytes",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    },
+    {
+      "test": "Professional 3D Viewer",
+      "success": true,
+      "details": "Retrieved 133608 bytes",
+      "response_data": null,
+      "timestamp": "2025-08-25 12:26:58"
+    }
+  ]
+}

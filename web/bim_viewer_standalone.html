@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIS Portal - 3D BIM Viewer</title>
+    
+    <!-- Three.js for 3D rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Leaflet for map integration -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .container {
+            display: flex;
+            height: 100vh;
+            flex-direction: row;
+        }
+        
+        .sidebar {
+            width: 350px;
+            background: #2a2a2a;
+            border-right: 1px solid #444;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        /* Mobile Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 40vh;
+                border-right: none;
+                border-bottom: 1px solid #444;
+                transform: translateY(0);
+            }
+            
+            .sidebar.collapsed {
+                transform: translateY(-100%);
+            }
+            
+            .main-content {
+                height: 60vh;
+            }
+            
+            .mobile-toggle {
+                display: block;
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                z-index: 1000;
+                background: #4CAF50;
+                border: none;
+                color: white;
+                padding: 8px 12px;
+                border-radius: 5px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            
+            .header h1 {
+                font-size: 18px;
+            }
+            
+            .sidebar-header h2 {
+                font-size: 18px;
+            }
+            
+            .control-group h3 {
+                font-size: 14px;
+            }
+            
+            .room-item {
+                padding: 10px;
+            }
+            
+            .room-name {
+                font-size: 14px;
+            }
+            
+            .room-details {
+                font-size: 11px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .sidebar {
+                height: 35vh;
+            }
+            
+            .main-content {
+                height: 65vh;
+            }
+            
+            .header {
+                padding: 10px 15px;
+            }
+            
+            .header h1 {
+                font-size: 16px;
+            }
+            
+            .viewer-tabs .tab {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .model-info {
+                padding: 15px;
+            }
+            
+            .controls {
+                padding: 15px;
+            }
+            
+            .room-list {
+                padding: 15px;
+            }
+        }
+        
+        .mobile-toggle {
+            display: none;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: #333;
+            padding: 15px 20px;
+            border-bottom: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            color: #4CAF50;
+        }
+        
+        .viewer-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        #viewer3d {
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .viewer-tabs {
+            display: flex;
+            background: #333;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: #4CAF50;
+            border-bottom-color: #4CAF50;
+        }
+        
+        .tab:hover {
+            background: #555;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            background: #333;
+            border-bottom: 1px solid #444;
+        }
+        
+        .sidebar-header h2 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .model-info {
+            padding: 20px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .info-value {
+            color: #ccc;
+        }
+        
+        .controls {
+            padding: 20px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        .control-group h3 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .control-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #555;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .toggle-switch.active {
+            background: #4CAF50;
+        }
+        
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        
+        .toggle-switch.active::after {
+            transform: translateX(26px);
+        }
+        
+        .room-list {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .room-item {
+            background: #333;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .room-item:hover {
+            background: #444;
+        }
+        
+        .room-item.selected {
+            background: #4CAF50;
+        }
+        
+        .room-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .room-details {
+            font-size: 12px;
+            color: #ccc;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        
+        .spinner {
+            border: 4px solid #333;
+            border-top: 4px solid #4CAF50;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .coordinates-display {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Mobile Toggle Button -->
+        <button class="mobile-toggle" id="mobile-toggle">📱 Toggle Panel</button>
+        
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>🏗️ BIM Viewer</h2>
+                <p>Interactive 3D Building Model</p>
+            </div>
+            
+            <div class="model-info">
+                <div class="info-item">
+                    <div class="info-label">Model:</div>
+                    <div class="info-value" id="model-name">Loading...</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Complex:</div>
+                    <div class="info-value" id="complex-id">Loading...</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Status:</div>
+                    <div class="info-value" id="model-status">Loading...</div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <h3>🎮 Viewer Controls</h3>
+                    <div class="control-item">
+                        <span>Grid</span>
+                        <div class="toggle-switch active" id="grid-toggle"></div>
+                    </div>
+                    <div class="control-item">
+                        <span>Axes</span>
+                        <div class="toggle-switch active" id="axes-toggle"></div>
+                    </div>
+                    <div class="control-item">
+                        <span>Wireframe</span>
+                        <div class="toggle-switch" id="wireframe-toggle"></div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>📍 Placement</h3>
+                    <div class="control-item">
+                        <span>Show on Map</span>
+                        <div class="toggle-switch active" id="map-toggle"></div>
+                    </div>
+                    <div class="control-item">
+                        <span>Precise Location</span>
+                        <div class="toggle-switch active" id="precise-toggle"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="room-list">
+                <h3>🏠 Rooms</h3>
+                <div id="rooms-container">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading rooms...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>GIS Portal - 3D BIM Viewer</h1>
+                <div>
+                    <span id="coordinates-display">Loading coordinates...</span>
+                </div>
+            </div>
+            
+            <div class="viewer-tabs">
+                <div class="tab active" data-view="3d">3D Model</div>
+                <div class="tab" data-view="map">Map View</div>
+            </div>
+            
+            <div class="viewer-container">
+                <div id="viewer3d" class="viewer-panel active"></div>
+                <div id="map" class="viewer-panel"></div>
+                
+                <div class="loading" id="loading-overlay">
+                    <div class="spinner"></div>
+                    <p>Loading 3D model...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global variables
+        let scene, camera, renderer, controls;
+        let map, mapMarker;
+        let currentModel = null;
+        let buildingMesh = null;
+        let rooms = [];
+        
+        // Initialize the viewer
+        async function initViewer() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const modelId = urlParams.get('model') || 'complex_1132';
+            
+            try {
+                // Load model data
+                await loadModelData(modelId);
+                
+                // Initialize 3D viewer
+                init3DViewer();
+                
+                // Apply viewer configuration after 3D viewer is initialized
+                if (currentModel && currentModel.web_model && currentModel.web_model.viewer_config) {
+                    applyViewerConfig(currentModel.web_model.viewer_config);
+                }
+                
+                // Initialize map
+                initMap();
+                
+                // Load rooms
+                await loadRooms(modelId);
+                
+                // Hide loading overlay
+                document.getElementById('loading-overlay').style.display = 'none';
+                
+            } catch (error) {
+                console.error('Error initializing viewer:', error);
+                document.getElementById('loading-overlay').innerHTML = `
+                    <div class="spinner"></div>
+                    <p>Error loading model: ${error.message}</p>
+                `;
+            }
+        }
+        
+        // Load model data from API
+        async function loadModelData(modelId) {
+            console.log('loadModelData called with modelId:', modelId);
+            
+            // Get authentication token from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            
+            console.log('Token from URL:', token ? 'Present' : 'Missing');
+            console.log('Full URL:', window.location.href);
+            
+            const headers = {};
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+            
+            const apiUrl = `/api/bim/models/${modelId}`;
+            console.log('API URL:', apiUrl);
+            console.log('Headers:', headers);
+            
+            const response = await fetch(apiUrl, {
+                headers: headers
+            });
+            
+            if (!response.ok) {
+                if (response.status === 401) {
+                    throw new Error('Authentication required. Please login first.');
+                } else if (response.status === 404) {
+                    throw new Error('Model not found. Please check the model ID.');
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            }
+            
+            const data = await response.json();
+            
+            if (!data.success) {
+                throw new Error(data.error || 'Failed to load model');
+            }
+            
+            currentModel = data.model;
+            console.log('Loaded model data:', currentModel);
+            
+            // Update UI
+            document.getElementById('model-name').textContent = currentModel.model_name;
+            document.getElementById('complex-id').textContent = currentModel.complex_id;
+            document.getElementById('model-status').textContent = currentModel.status;
+            
+            // Update coordinates display
+            if (currentModel.coordinates) {
+                const coords = currentModel.coordinates;
+                document.getElementById('coordinates-display').textContent = 
+                    `Lat: ${coords.lat.toFixed(6)}, Lng: ${coords.lng.toFixed(6)}`;
+            }
+            
+            // Apply viewer configuration if available
+            if (currentModel.web_model && currentModel.web_model.viewer_config) {
+                console.log('Viewer config available:', currentModel.web_model.viewer_config);
+            }
+        }
+        
+        // Initialize 3D viewer
+        function init3DViewer() {
+            const container = document.getElementById('viewer3d');
+            
+            // Create scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a1a);
+            
+            // Create camera with default settings
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.set(10, 10, 10);
+            
+            // Create renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+            
+            // Add controls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            
+            // Mobile-optimized controls
+            if (window.innerWidth <= 768) {
+                controls.enablePan = true;
+                controls.enableZoom = true;
+                controls.enableRotate = true;
+                controls.panSpeed = 0.8;
+                controls.zoomSpeed = 0.8;
+                controls.rotateSpeed = 0.8;
+                controls.maxDistance = 50;
+                controls.minDistance = 5;
+            }
+            
+            // Add lighting with default settings
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.3);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.7);
+            directionalLight.position.set(10, 10, 5);
+            directionalLight.castShadow = true;
+            scene.add(directionalLight);
+            
+            // Add grid
+            const gridHelper = new THREE.GridHelper(20, 20, 0x444444, 0x222222);
+            scene.add(gridHelper);
+            
+            // Add axes
+            const axesHelper = new THREE.AxesHelper(5);
+            scene.add(axesHelper);
+            
+            // Apply viewer configuration if available
+            if (currentModel && currentModel.web_model && currentModel.web_model.viewer_config) {
+                applyViewerConfig(currentModel.web_model.viewer_config);
+            }
+            
+            // Load building geometry
+            loadBuildingGeometry();
+            
+            // Start render loop
+            animate();
+        }
+        
+        // Apply viewer configuration
+        function applyViewerConfig(config) {
+            console.log('Applying viewer configuration:', config);
+            
+            // Apply camera settings
+            if (config.camera) {
+                if (config.camera.position) {
+                    camera.position.set(...config.camera.position);
+                }
+                if (config.camera.target) {
+                    controls.target.set(...config.camera.target);
+                }
+                if (config.camera.fov) {
+                    camera.fov = config.camera.fov;
+                    camera.updateProjectionMatrix();
+                }
+            }
+            
+            // Apply lighting settings
+            if (config.lighting) {
+                // Update ambient light
+                if (config.lighting.ambient) {
+                    scene.children.forEach(child => {
+                        if (child instanceof THREE.AmbientLight) {
+                            child.intensity = config.lighting.ambient[0];
+                        }
+                    });
+                }
+                
+                // Update directional light
+                if (config.lighting.directional) {
+                    scene.children.forEach(child => {
+                        if (child instanceof THREE.DirectionalLight) {
+                            child.intensity = config.lighting.directional[0];
+                        }
+                    });
+                }
+            }
+            
+            // Apply control settings
+            if (config.controls) {
+                if (config.controls.enable_rotation !== undefined) {
+                    controls.enableRotate = config.controls.enable_rotation;
+                }
+                if (config.controls.enable_zoom !== undefined) {
+                    controls.enableZoom = config.controls.enable_zoom;
+                }
+                if (config.controls.enable_pan !== undefined) {
+                    controls.enablePan = config.controls.enable_pan;
+                }
+            }
+            
+            console.log('✅ Viewer configuration applied');
+        }
+        
+        // Load building geometry
+        function loadBuildingGeometry() {
+            console.log('🔍 loadBuildingGeometry called');
+            console.log('🔍 currentModel:', currentModel);
+            
+            if (!currentModel || !currentModel.web_model) {
+                console.warn('❌ No model data available');
+                console.warn('currentModel:', currentModel);
+                return;
+            }
+            
+            console.log('✅ Loading BIM geometry:', currentModel.web_model);
+            
+            // Clear existing building mesh
+            if (buildingMesh) {
+                console.log('🗑️ Removing existing building mesh');
+                scene.remove(buildingMesh);
+            }
+            
+            // Check if we have enhanced Revit elements data
+            if (currentModel.web_model.revit_elements) {
+                console.log('🎯 Found enhanced Revit elements data');
+                console.log('📊 Revit elements structure:', currentModel.web_model.revit_elements);
+                loadEnhancedRevitElements(currentModel.web_model.revit_elements);
+                return;
+            }
+            
+            // Check if we have old geometry structure
+            const geometry = currentModel.web_model.geometry;
+            if (geometry && geometry.vertices && geometry.faces) {
+                console.log('📐 Found legacy geometry structure');
+                loadLegacyGeometry(geometry);
+                return;
+            }
+            
+            console.warn('❌ No recognized geometry data, falling back to simple geometry');
+            // Fallback to simple geometry
+            const buildingGeometry = new THREE.BoxGeometry(20, 6, 15);
+            const buildingMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0x808080,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            buildingMesh = new THREE.Mesh(buildingGeometry, buildingMaterial);
+            buildingMesh.castShadow = true;
+            buildingMesh.receiveShadow = true;
+            scene.add(buildingMesh);
+            console.log('✅ Fallback geometry added to scene');
+        }
+        
+        // Load enhanced Revit elements by category
+        function loadEnhancedRevitElements(revitElements) {
+            console.log('🏗️ Creating enhanced Revit elements from categories:', Object.keys(revitElements));
+            
+            try {
+                // Create a group to hold all building elements
+                const buildingGroup = new THREE.Group();
+                console.log('✅ Created building group');
+                
+                let totalElements = 0;
+                let successfulElements = 0;
+                
+                // Process each category
+                Object.keys(revitElements).forEach(categoryName => {
+                    const categoryElements = revitElements[categoryName];
+                    console.log(`📦 Processing category ${categoryName} with ${categoryElements.length} elements`);
+                    
+                    categoryElements.forEach((element, index) => {
+                        totalElements++;
+                        console.log(`  🔧 Creating element ${index + 1}/${categoryElements.length}: ${element.id}`);
+                        
+                        const elementMesh = createElementMesh(element, categoryName);
+                        if (elementMesh) {
+                            buildingGroup.add(elementMesh);
+                            successfulElements++;
+                            console.log(`    ✅ Added element ${element.id} to group`);
+                        } else {
+                            console.error(`    ❌ Failed to create mesh for element ${element.id}`);
+                        }
+                    });
+                });
+                
+                console.log(`📊 Element creation summary: ${successfulElements}/${totalElements} elements created successfully`);
+                
+                // Add the building group to the scene
+                scene.add(buildingGroup);
+                buildingMesh = buildingGroup; // Store reference for later removal
+                
+                console.log('✅ Enhanced Revit elements loaded successfully');
+                console.log('🎯 Building group added to scene, children count:', buildingGroup.children.length);
+                
+                // Debug: Check if elements are actually in the scene
+                console.log('🔍 Scene children count:', scene.children.length);
+                scene.children.forEach((child, index) => {
+                    console.log(`  Scene child ${index}:`, child.type, child.name || 'unnamed');
+                    if (child.type === 'Group') {
+                        console.log(`    Group children: ${child.children.length}`);
+                        child.children.forEach((grandChild, gIndex) => {
+                            console.log(`      Grandchild ${gIndex}:`, grandChild.type, grandChild.userData?.elementId || 'no id');
+                        });
+                    }
+                });
+                
+            } catch (error) {
+                console.error('❌ Error in loadEnhancedRevitElements:', error);
+                console.error('Stack trace:', error.stack);
+            }
+        }
+        
+        // Create a mesh for a single Revit element
+        function createElementMesh(element, categoryName) {
+            try {
+                console.log(`  🔧 Creating mesh for element: ${element.id}`);
+                
+                const geometry = element.geometry;
+                const position = element.position || [0, 0, 0];
+                const dimensions = element.dimensions || [1, 1, 1];
+                const color = element.color || [0.8, 0.8, 0.8];
+                
+                console.log(`    📐 Geometry type: ${geometry.type}`);
+                console.log(`    📍 Position: ${position}`);
+                console.log(`    📏 Dimensions: ${dimensions}`);
+                console.log(`    🎨 Color: ${color}`);
+                
+                let elementGeometry;
+                
+                // Create geometry based on element type
+                switch (geometry.type) {
+                    case 'extrusion':
+                        // Create box geometry for extrusion
+                        elementGeometry = new THREE.BoxGeometry(
+                            dimensions[0], 
+                            dimensions[1], 
+                            dimensions[2]
+                        );
+                        console.log(`    ✅ Created BoxGeometry: ${dimensions[0]}x${dimensions[1]}x${dimensions[2]}`);
+                        break;
+                        
+                    case 'opening':
+                        // Create box geometry for openings (windows, doors)
+                        elementGeometry = new THREE.BoxGeometry(
+                            dimensions[0], 
+                            dimensions[1], 
+                            dimensions[2]
+                        );
+                        console.log(`    ✅ Created BoxGeometry for opening: ${dimensions[0]}x${dimensions[1]}x${dimensions[2]}`);
+                        break;
+                        
+                    case 'room':
+                        // Create box geometry for rooms
+                        elementGeometry = new THREE.BoxGeometry(
+                            dimensions[0], 
+                            dimensions[1], 
+                            dimensions[2]
+                        );
+                        console.log(`    ✅ Created BoxGeometry for room: ${dimensions[0]}x${dimensions[1]}x${dimensions[2]}`);
+                        break;
+                        
+                    case 'family':
+                        // Create box geometry for family instances
+                        elementGeometry = new THREE.BoxGeometry(
+                            dimensions[0], 
+                            dimensions[1], 
+                            dimensions[2]
+                        );
+                        console.log(`    ✅ Created BoxGeometry for family: ${dimensions[0]}x${dimensions[1]}x${dimensions[2]}`);
+                        break;
+                        
+                    default:
+                        // Default to box geometry
+                        elementGeometry = new THREE.BoxGeometry(
+                            dimensions[0], 
+                            dimensions[1], 
+                            dimensions[2]
+                        );
+                        console.log(`    ✅ Created default BoxGeometry: ${dimensions[0]}x${dimensions[1]}x${dimensions[2]}`);
+                }
+                
+                // Create material with element color
+                const material = new THREE.MeshLambertMaterial({
+                    color: new THREE.Color(color[0], color[1], color[2]),
+                    transparent: true,
+                    opacity: 0.8
+                });
+                console.log(`    ✅ Created material with color: [${color[0]}, ${color[1]}, ${color[2]}]`);
+                
+                // Create mesh
+                const mesh = new THREE.Mesh(elementGeometry, material);
+                console.log(`    ✅ Created mesh`);
+                
+                // Position the element
+                mesh.position.set(position[0], position[1], position[2]);
+                console.log(`    ✅ Positioned mesh at: [${position[0]}, ${position[1]}, ${position[2]}]`);
+                
+                // Add element properties for interaction
+                mesh.userData = {
+                    elementId: element.id,
+                    category: categoryName,
+                    properties: element.properties || {},
+                    type: geometry.type
+                };
+                console.log(`    ✅ Added userData: ${element.id}, ${categoryName}`);
+                
+                // Enable shadows
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                console.log(`    ✅ Enabled shadows`);
+                
+                console.log(`    ✅ Successfully created mesh for element ${element.id}`);
+                return mesh;
+                
+            } catch (error) {
+                console.error(`❌ Error creating mesh for element ${element.id}:`, error);
+                console.error('Stack trace:', error.stack);
+                return null;
+            }
+        }
+        
+        // Load legacy geometry structure (for backward compatibility)
+        function loadLegacyGeometry(geometry) {
+            const vertices = geometry.vertices;
+            const faces = geometry.faces;
+            
+            // Create Three.js geometry from vertices and faces
+            const buildingGeometry = new THREE.BufferGeometry();
+            
+            // Convert vertices to Float32Array for Three.js
+            const positions = [];
+            const normals = [];
+            const uvs = [];
+            
+            // Process each face
+            faces.forEach((face, faceIndex) => {
+                // Create triangles from face (assuming quads, converting to triangles)
+                if (face.length === 4) {
+                    // Proper triangulation: split quad into two triangles
+                    // Triangle 1: vertices 0, 1, 2
+                    for (let i = 0; i < 3; i++) {
+                        const vertexIndex = face[i];
+                        const vertex = vertices[vertexIndex];
+                        positions.push(vertex[0], vertex[1], vertex[2]);
+                    }
+                    
+                    // Triangle 2: vertices 0, 2, 3
+                    const indices = [0, 2, 3];
+                    for (let i = 0; i < 3; i++) {
+                        const vertexIndex = face[indices[i]];
+                        const vertex = vertices[vertexIndex];
+                        positions.push(vertex[0], vertex[1], vertex[2]);
+                    }
+                } else if (face.length === 3) {
+                    // Triangle face
+                    for (let i = 0; i < 3; i++) {
+                        const vertexIndex = face[i];
+                        const vertex = vertices[vertexIndex];
+                        positions.push(vertex[0], vertex[1], vertex[2]);
+                    }
+                }
+            });
+            
+            // Set positions
+            buildingGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            
+            // Compute normals
+            buildingGeometry.computeVertexNormals();
+            
+            // Create material with proper colors
+            let buildingMaterial;
+            if (geometry.materials && geometry.materials.length > 0) {
+                const material = geometry.materials[0]; // Use first material for now
+                buildingMaterial = new THREE.MeshLambertMaterial({ 
+                    color: new THREE.Color(material.color[0], material.color[1], material.color[2]),
+                    transparent: true,
+                    opacity: material.opacity || 0.8
+                });
+            } else {
+                buildingMaterial = new THREE.MeshLambertMaterial({ 
+                    color: 0x808080,
+                    transparent: true,
+                    opacity: 0.8
+                });
+            }
+            
+            buildingMesh = new THREE.Mesh(buildingGeometry, buildingMaterial);
+            buildingMesh.castShadow = true;
+            buildingMesh.receiveShadow = true;
+            
+            // Center the building
+            buildingGeometry.computeBoundingBox();
+            const center = new THREE.Vector3();
+            buildingGeometry.boundingBox.getCenter(center);
+            buildingMesh.position.sub(center);
+            
+            scene.add(buildingMesh);
+            console.log('✅ Legacy geometry loaded successfully');
+        }
+        
+        // Initialize map
+        function initMap() {
+            map = L.map('map').setView([52.33536958523035, 5.235641209761205], 18);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            
+            // Add building marker
+            if (currentModel && currentModel.coordinates) {
+                const coords = currentModel.coordinates;
+                mapMarker = L.marker([coords.lat, coords.lng])
+                    .addTo(map)
+                    .bindPopup(`
+                        <strong>${currentModel.model_name}</strong><br>
+                        Complex: ${currentModel.complex_id}<br>
+                        Status: ${currentModel.status}
+                    `);
+            }
+        }
+        
+        // Load rooms data
+        async function loadRooms(modelId) {
+            try {
+                // Get authentication token from URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const token = urlParams.get('token');
+                
+                const headers = {};
+                if (token) {
+                    headers['Authorization'] = `Bearer ${token}`;
+                }
+                
+                const response = await fetch(`/api/bim/models/${modelId}/rooms`, {
+                    headers: headers
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        rooms = data.rooms;
+                        displayRooms();
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading rooms:', error);
+            }
+        }
+        
+        // Display rooms in sidebar
+        function displayRooms() {
+            const container = document.getElementById('rooms-container');
+            
+            if (rooms.length === 0) {
+                container.innerHTML = '<p>No rooms available</p>';
+                return;
+            }
+            
+            container.innerHTML = rooms.map(room => `
+                <div class="room-item" data-room-id="${room.id}">
+                    <div class="room-name">${room.name}</div>
+                    <div class="room-details">
+                        Floor: ${room.floor} | Area: ${room.area}m² | Volume: ${room.volume}m³
+                    </div>
+                </div>
+            `).join('');
+            
+            // Add click handlers
+            document.querySelectorAll('.room-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.room-item').forEach(i => i.classList.remove('selected'));
+                    item.classList.add('selected');
+                    
+                    const roomId = item.dataset.roomId;
+                    highlightRoom(roomId);
+                });
+            });
+        }
+        
+        // Highlight room in 3D view
+        function highlightRoom(roomId) {
+            // Reset all materials
+            scene.children.forEach(child => {
+                if (child.isMesh && child.userData.roomId) {
+                    child.material.opacity = 0.6;
+                }
+            });
+            
+            // Highlight selected room
+            scene.children.forEach(child => {
+                if (child.isMesh && child.userData.roomId === roomId) {
+                    child.material.opacity = 1.0;
+                    child.material.emissive = new THREE.Color(0x444444);
+                }
+            });
+        }
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', handleResize);
+        
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const view = tab.dataset.view;
+                
+                // Update active tab
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show/hide panels
+                document.querySelectorAll('.viewer-panel').forEach(panel => {
+                    panel.style.display = 'none';
+                });
+                
+                if (view === '3d') {
+                    document.getElementById('viewer3d').style.display = 'block';
+                } else if (view === 'map') {
+                    document.getElementById('map').style.display = 'block';
+                    if (map) map.invalidateSize();
+                }
+            });
+        });
+        
+        // Toggle controls
+        document.getElementById('grid-toggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            const grid = scene.children.find(child => child instanceof THREE.GridHelper);
+            if (grid) grid.visible = this.classList.contains('active');
+        });
+        
+        document.getElementById('axes-toggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            const axes = scene.children.find(child => child instanceof THREE.AxesHelper);
+            if (axes) axes.visible = this.classList.contains('active');
+        });
+        
+        document.getElementById('wireframe-toggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            scene.children.forEach(child => {
+                if (child.isMesh) {
+                    child.material.wireframe = this.classList.contains('active');
+                }
+            });
+        });
+        
+        // Mobile-specific functionality
+        function initMobileFeatures() {
+            const mobileToggle = document.getElementById('mobile-toggle');
+            const sidebar = document.getElementById('sidebar');
+            let isSidebarCollapsed = false;
+            
+            if (mobileToggle && sidebar) {
+                mobileToggle.addEventListener('click', () => {
+                    isSidebarCollapsed = !isSidebarCollapsed;
+                    sidebar.classList.toggle('collapsed', isSidebarCollapsed);
+                    mobileToggle.textContent = isSidebarCollapsed ? '📱 Show Panel' : '📱 Hide Panel';
+                    
+                    // Trigger resize for 3D viewer
+                    setTimeout(() => {
+                        window.dispatchEvent(new Event('resize'));
+                    }, 300);
+                });
+            }
+            
+            // Handle orientation change
+            window.addEventListener('orientationchange', () => {
+                setTimeout(() => {
+                    window.dispatchEvent(new Event('resize'));
+                    if (map) map.invalidateSize();
+                }, 500);
+            });
+            
+            // Handle touch events for better mobile interaction
+            if (renderer) {
+                renderer.domElement.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                }, { passive: false });
+                
+                renderer.domElement.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                }, { passive: false });
+            }
+        }
+        
+        // Enhanced resize handler for mobile
+        function handleResize() {
+            const container = document.getElementById('viewer3d');
+            if (container && camera && renderer) {
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+                
+                // Adjust camera for mobile
+                if (window.innerWidth <= 768) {
+                    camera.position.set(15, 15, 15);
+                    controls.target.set(10, 7.5, 3);
+                    controls.update();
+                }
+            }
+        }
+        
+        // Initialize viewer when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initViewer();
+            initMobileFeatures();
+        });
+    </script>
+</body>
+</html>

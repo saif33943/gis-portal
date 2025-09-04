@@ -1,0 +1,32 @@
+{
+  "model_id": "revit_1132",
+  "model_name": "Complex 1132 - 1132 Jaag-/Schapenmeent",
+  "building_name": "1132 Jaag-/Schapenmeent",
+  "revit_file_path": "bim_models\\1132.rvt",
+  "complex_id": "1132",
+  "location": {
+    "latitude": 52.33536958523035,
+    "longitude": 5.235641209761205,
+    "address": "1132 Jaag-/Schapenmeent"
+  },
+  "metadata": {
+    "organization": "Goedestede",
+    "province": "Flevoland",
+    "municipality": "Almere",
+    "show_3d_model": "yes",
+    "display_level": "bouwblok",
+    "photogallery": {
+      "image_file": "Foto's/1132_Luchtfoto-1.jpg",
+      "caption": "Luchtfoto",
+      "display_name": "Foto's"
+    }
+  },
+  "file_info": {
+    "original_name": "1132.rvt",
+    "file_size": 75841536,
+    "file_type": "Revit",
+    "registration_date": "2025-08-20T14:29:23.690936"
+  },
+  "processing_status": "registered",
+  "conversion_status": "pending"
+}

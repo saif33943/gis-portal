@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional 3D BIM Viewer - 1132.rvt</title>
+    
+    <!-- Three.js for professional 3D rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #viewer {
+            width: 100%;
+            height: 100%;
+        }
+
+        #ui-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 350px;
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        #info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 400px;
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: none;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .panel-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #4CAF50;
+            text-align: center;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .checkbox-group label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #333;
+            outline: none;
+            margin: 10px 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #4CAF50;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #4CAF50;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        #status {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+        }
+
+        .element-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .element-info h4 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .element-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .material-preview {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+            border: 2px solid #fff;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #4CAF50;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="viewer"></div>
+        
+        <!-- Loading Screen -->
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <h3>Loading Professional 3D Model...</h3>
+            <p>Converting 1132.rvt with materials and detailed geometry</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="loading-status">Initializing...</p>
+        </div>
+
+        <!-- Control Panel -->
+        <div id="ui-panel">
+            <div class="panel-title">Professional 3D BIM Viewer</div>
+            
+            <div class="control-group">
+                <div class="control-label">Model Controls</div>
+                <button class="btn" onclick="resetView()">Reset View</button>
+                <button class="btn" onclick="fitCameraToModel()">Fit to Model</button>
+                <button class="btn" onclick="toggleWireframe()">Toggle Wireframe</button>
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">Rendering Options</div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="shadows" checked onchange="toggleShadows()">
+                    <label for="shadows">Shadows</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="materials" checked onchange="toggleMaterials()">
+                    <label for="materials">Materials</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="textures" checked onchange="toggleTextures()">
+                    <label for="textures">Textures</label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">Element Visibility</div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="show-walls" checked onchange="toggleElementVisibility('Wall')">
+                    <label for="show-walls">Walls</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="show-windows" checked onchange="toggleElementVisibility('Window')">
+                    <label for="show-windows">Windows</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="show-doors" checked onchange="toggleElementVisibility('Door')">
+                    <label for="show-doors">Doors</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="show-slabs" checked onchange="toggleElementVisibility('Slab')">
+                    <label for="show-slabs">Floors</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="show-columns" checked onchange="toggleElementVisibility('Column')">
+                    <label for="show-columns">Columns</label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">Lighting</div>
+                <label>Ambient Light: <span id="ambient-value">0.6</span></label>
+                <input type="range" class="slider" id="ambient-light" min="0" max="1" step="0.1" value="0.6" onchange="updateAmbientLight()">
+                
+                <label>Directional Light: <span id="directional-value">0.8</span></label>
+                <input type="range" class="slider" id="directional-light" min="0" max="2" step="0.1" value="0.8" onchange="updateDirectionalLight()">
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">Camera</div>
+                <button class="btn btn-secondary" onclick="setCameraView('front')">Front</button>
+                <button class="btn btn-secondary" onclick="setCameraView('side')">Side</button>
+                <button class="btn btn-secondary" onclick="setCameraView('top')">Top</button>
+                <button class="btn btn-secondary" onclick="setCameraView('isometric')">Isometric</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="element-count">0</div>
+                    <div class="stat-label">Elements</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="material-count">0</div>
+                    <div class="stat-label">Materials</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="fps">0</div>
+                    <div class="stat-label">FPS</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="memory">0</div>
+                    <div class="stat-label">Memory (MB)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div id="info-panel">
+            <div class="panel-title">Element Information</div>
+            <div id="element-details"></div>
+        </div>
+
+        <div id="status">Loading Professional 3D Model...</div>
+    </div>
+
+    <script>
+        // Global variables
+        let scene, camera, renderer, controls;
+        let modelGroup = null;
+        let elementObjects = new Map();
+        let materials = new Map();
+        let wireframeMode = false;
+        let shadowsEnabled = true;
+        let materialsEnabled = true;
+        let texturesEnabled = true;
+        let ambientLight, directionalLight;
+        let frameCount = 0;
+        let lastTime = performance.now();
+        let fps = 0;
+
+        // Initialize the professional 3D viewer
+        async function init() {
+            updateLoadingStatus('Initializing 3D scene...', 10);
+            
+            // Create scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0a0a0a);
+            scene.fog = new THREE.Fog(0x0a0a0a, 50, 200);
+
+            updateLoadingStatus('Setting up camera...', 20);
+            
+            // Create camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(50, 50, 50);
+
+            updateLoadingStatus('Creating renderer...', 30);
+            
+            // Create renderer
+            renderer = new THREE.WebGLRenderer({ 
+                antialias: true,
+                alpha: true,
+                powerPreference: "high-performance"
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.2;
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            document.getElementById('viewer').appendChild(renderer.domElement);
+
+            updateLoadingStatus('Adding controls...', 40);
+            
+            // Add controls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.maxDistance = 200;
+            controls.minDistance = 5;
+
+            updateLoadingStatus('Setting up lighting...', 50);
+            
+            // Add professional lighting
+            setupLighting();
+
+            updateLoadingStatus('Adding grid and axes...', 60);
+            
+            // Add grid and axes
+            addGrid();
+            addAxes();
+
+            updateLoadingStatus('Loading model data...', 70);
+            
+            // Load the professional model
+            await loadProfessionalModel();
+
+            updateLoadingStatus('Finalizing setup...', 90);
+            
+            // Start animation loop
+            animate();
+
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize, false);
+
+            updateLoadingStatus('Professional 3D viewer ready!', 100);
+            
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                updateStatus('Professional 3D BIM Viewer Ready');
+            }, 1000);
+        }
+
+        function setupLighting() {
+            // Ambient light
+            ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+            scene.add(ambientLight);
+
+            // Directional light (sun)
+            directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(50, 50, 25);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 4096;
+            directionalLight.shadow.mapSize.height = 4096;
+            directionalLight.shadow.camera.near = 0.5;
+            directionalLight.shadow.camera.far = 500;
+            directionalLight.shadow.camera.left = -100;
+            directionalLight.shadow.camera.right = 100;
+            directionalLight.shadow.camera.top = 100;
+            directionalLight.shadow.camera.bottom = -100;
+            scene.add(directionalLight);
+
+            // Additional fill lights
+            const fillLight1 = new THREE.DirectionalLight(0x4040ff, 0.3);
+            fillLight1.position.set(-50, 25, 50);
+            scene.add(fillLight1);
+
+            const fillLight2 = new THREE.DirectionalLight(0xff4040, 0.2);
+            fillLight2.position.set(50, 25, -50);
+            scene.add(fillLight2);
+        }
+
+        function addGrid() {
+            const gridHelper = new THREE.GridHelper(100, 100, 0x444444, 0x222222);
+            gridHelper.position.y = 0;
+            scene.add(gridHelper);
+        }
+
+        function addAxes() {
+            const axesHelper = new THREE.AxesHelper(20);
+            scene.add(axesHelper);
+        }
+
+        async function loadProfessionalModel() {
+            try {
+                // Load the web model data
+                const response = await fetch('../web_models/1132_working_web.json');
+                const modelData = await response.json();
+                
+                updateLoadingStatus('Processing model data...', 75);
+                
+                // Create model group
+                modelGroup = new THREE.Group();
+                modelGroup.name = 'Professional BIM Model';
+                
+                // Process materials
+                processMaterials(modelData.materials);
+                
+                updateLoadingStatus('Creating 3D elements...', 80);
+                
+                // Process building elements
+                await processBuildingElements(modelData.revit_elements);
+                
+                // Add model to scene
+                scene.add(modelGroup);
+                
+                // Apply viewer configuration
+                if (modelData.viewer_config) {
+                    applyViewerConfig(modelData.viewer_config);
+                }
+                
+                // Update statistics
+                updateStatistics(modelData);
+                
+                updateLoadingStatus('Model loaded successfully!', 95);
+                
+            } catch (error) {
+                console.error('Error loading professional model:', error);
+                updateLoadingStatus('Error loading model: ' + error.message, 0);
+                // Create fallback model
+                createFallbackModel();
+            }
+        }
+
+        function processMaterials(materialsData) {
+            materials.clear();
+            
+            for (const [materialId, materialData] of Object.entries(materialsData)) {
+                const material = new THREE.MeshStandardMaterial({
+                    name: materialData.name,
+                    color: new THREE.Color(
+                        materialData.color[0],
+                        materialData.color[1],
+                        materialData.color[2]
+                    ),
+                    transparent: materialData.transparency > 0,
+                    opacity: 1 - materialData.transparency,
+                    metalness: materialData.name === 'Steel' ? 0.8 : 0.1,
+                    roughness: materialData.name === 'Glass' ? 0.1 : 0.7,
+                    side: THREE.DoubleSide
+                });
+                
+                materials.set(materialData.name, material);
+            }
+        }
+
+        async function processBuildingElements(elementsData) {
+            let elementCount = 0;
+            
+            for (const [category, elements] of Object.entries(elementsData)) {
+                for (const element of elements) {
+                    try {
+                        const mesh = createElementMesh(element, category);
+                        if (mesh) {
+                            modelGroup.add(mesh);
+                            elementObjects.set(element.id, mesh);
+                            elementCount++;
+                        }
+                    } catch (error) {
+                        console.warn(`Error creating element ${element.id}:`, error);
+                    }
+                }
+            }
+            
+            console.log(`Created ${elementCount} professional 3D elements`);
+        }
+
+        function createElementMesh(element, category) {
+            const geometry = new THREE.BoxGeometry(
+                element.dimensions[0],
+                element.dimensions[1],
+                element.dimensions[2]
+            );
+            
+            // Get material
+            let material;
+            if (materials.has(element.material)) {
+                material = materials.get(element.material).clone();
+            } else {
+                // Fallback material
+                material = new THREE.MeshStandardMaterial({
+                    color: getCategoryColor(category),
+                    metalness: 0.1,
+                    roughness: 0.7
+                });
+            }
+            
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.position.set(
+                element.position[0],
+                element.position[1],
+                element.position[2]
+            );
+            
+            // Enable shadows
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            
+            // Store element data
+            mesh.userData = {
+                id: element.id,
+                name: element.name,
+                category: category,
+                material: element.material,
+                properties: element.properties || {}
+            };
+            
+            // Add click event
+            mesh.addEventListener('click', () => selectElement(element.id));
+            
+            return mesh;
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                'Wall': 0xcccccc,
+                'Window': 0x87ceeb,
+                'Door': 0x8b4513,
+                'Slab': 0x696969,
+                'Column': 0x708090
+            };
+            return colors[category] || 0x888888;
+        }
+
+        function applyViewerConfig(config) {
+            if (config.camera) {
+                camera.position.set(...config.camera.position);
+                if (config.camera.target) {
+                    controls.target.set(...config.camera.target);
+                }
+                if (config.camera.fov) {
+                    camera.fov = config.camera.fov;
+                    camera.updateProjectionMatrix();
+                }
+            }
+            
+            if (config.lighting) {
+                if (config.lighting.ambient !== undefined) {
+                    ambientLight.intensity = config.lighting.ambient;
+                }
+                if (config.lighting.directional !== undefined) {
+                    directionalLight.intensity = config.lighting.directional;
+                }
+            }
+        }
+
+        function updateStatistics(modelData) {
+            const totalElements = Object.values(modelData.revit_elements)
+                .reduce((sum, elements) => sum + elements.length, 0);
+            
+            document.getElementById('element-count').textContent = totalElements;
+            document.getElementById('material-count').textContent = Object.keys(modelData.materials).length;
+        }
+
+        function createFallbackModel() {
+            // Create a simple fallback model
+            const geometry = new THREE.BoxGeometry(10, 5, 10);
+            const material = new THREE.MeshStandardMaterial({ color: 0x888888 });
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            
+            modelGroup = new THREE.Group();
+            modelGroup.add(mesh);
+            scene.add(modelGroup);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Update controls
+            controls.update();
+            
+            // Calculate FPS
+            frameCount++;
+            const currentTime = performance.now();
+            if (currentTime - lastTime >= 1000) {
+                fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
+                document.getElementById('fps').textContent = fps;
+                frameCount = 0;
+                lastTime = currentTime;
+            }
+            
+            // Update memory usage
+            if (renderer.info) {
+                const memory = Math.round(renderer.info.memory.geometries + renderer.info.memory.textures);
+                document.getElementById('memory').textContent = memory;
+            }
+            
+            // Render scene
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // UI Control Functions
+        function resetView() {
+            camera.position.set(50, 50, 50);
+            controls.target.set(0, 0, 0);
+            controls.update();
+        }
+
+        function fitCameraToModel() {
+            if (modelGroup) {
+                const box = new THREE.Box3().setFromObject(modelGroup);
+                const center = box.getCenter(new THREE.Vector3());
+                const size = box.getSize(new THREE.Vector3());
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const fov = camera.fov * (Math.PI / 180);
+                const cameraDistance = Math.abs(maxDim / Math.sin(fov / 2) / 2);
+                
+                camera.position.copy(center);
+                camera.position.add(new THREE.Vector3(cameraDistance, cameraDistance, cameraDistance));
+                controls.target.copy(center);
+                controls.update();
+            }
+        }
+
+        function toggleWireframe() {
+            wireframeMode = !wireframeMode;
+            elementObjects.forEach(mesh => {
+                mesh.material.wireframe = wireframeMode;
+            });
+        }
+
+        function toggleShadows() {
+            shadowsEnabled = !shadowsEnabled;
+            renderer.shadowMap.enabled = shadowsEnabled;
+            directionalLight.castShadow = shadowsEnabled;
+            elementObjects.forEach(mesh => {
+                mesh.castShadow = shadowsEnabled;
+                mesh.receiveShadow = shadowsEnabled;
+            });
+        }
+
+        function toggleMaterials() {
+            materialsEnabled = !materialsEnabled;
+            elementObjects.forEach(mesh => {
+                if (materialsEnabled) {
+                    mesh.material = materials.get(mesh.userData.material) || mesh.material;
+                } else {
+                    mesh.material = new THREE.MeshBasicMaterial({ color: 0x888888 });
+                }
+            });
+        }
+
+        function toggleTextures() {
+            texturesEnabled = !texturesEnabled;
+            // Implementation for texture toggling
+        }
+
+        function toggleElementVisibility(category) {
+            const checkbox = document.getElementById(`show-${category.toLowerCase()}`);
+            const visible = checkbox.checked;
+            
+            elementObjects.forEach(mesh => {
+                if (mesh.userData.category === category) {
+                    mesh.visible = visible;
+                }
+            });
+        }
+
+        function updateAmbientLight() {
+            const value = parseFloat(document.getElementById('ambient-light').value);
+            ambientLight.intensity = value;
+            document.getElementById('ambient-value').textContent = value.toFixed(1);
+        }
+
+        function updateDirectionalLight() {
+            const value = parseFloat(document.getElementById('directional-light').value);
+            directionalLight.intensity = value;
+            document.getElementById('directional-value').textContent = value.toFixed(1);
+        }
+
+        function setCameraView(view) {
+            const views = {
+                'front': { pos: [0, 0, 50], target: [0, 0, 0] },
+                'side': { pos: [50, 0, 0], target: [0, 0, 0] },
+                'top': { pos: [0, 50, 0], target: [0, 0, 0] },
+                'isometric': { pos: [50, 50, 50], target: [0, 0, 0] }
+            };
+            
+            const viewConfig = views[view];
+            if (viewConfig) {
+                camera.position.set(...viewConfig.pos);
+                controls.target.set(...viewConfig.target);
+                controls.update();
+            }
+        }
+
+        function selectElement(elementId) {
+            const mesh = elementObjects.get(elementId);
+            if (mesh) {
+                // Highlight selected element
+                elementObjects.forEach(m => {
+                    m.material.emissive.setHex(0x000000);
+                });
+                mesh.material.emissive.setHex(0x333333);
+                
+                // Show element info
+                showElementInfo(mesh.userData);
+            }
+        }
+
+        function showElementInfo(elementData) {
+            const infoPanel = document.getElementById('info-panel');
+            const elementDetails = document.getElementById('element-details');
+            
+            const materialColor = materials.has(elementData.material) 
+                ? materials.get(elementData.material).color.getHexString()
+                : '888888';
+            
+            elementDetails.innerHTML = `
+                <div class="element-info">
+                    <h4>${elementData.name}</h4>
+                    <p><strong>ID:</strong> ${elementData.id}</p>
+                    <p><strong>Category:</strong> ${elementData.category}</p>
+                    <p><strong>Material:</strong> 
+                        <span class="material-preview" style="background-color: #${materialColor}"></span>
+                        ${elementData.material}
+                    </p>
+                    ${Object.entries(elementData.properties).map(([key, value]) => 
+                        `<p><strong>${key}:</strong> ${value}</p>`
+                    ).join('')}
+                </div>
+            `;
+            
+            infoPanel.style.display = 'block';
+        }
+
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+        }
+
+        function updateLoadingStatus(message, progress) {
+            document.getElementById('loading-status').textContent = message;
+            document.getElementById('progress-fill').style.width = progress + '%';
+        }
+
+        // Initialize the viewer
+        init();
+    </script>
+</body>
+</html>

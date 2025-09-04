@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enhanced GIS Portal - Google Maps Style 2D/3D</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0a0a0b;
+            --panel: #1a1a1d;
+            --text: #ffffff;
+            --accent: #00d4aa;
+            --border: rgba(255,255,255,0.12);
+            --shadow: rgba(0,0,0,0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            overflow: hidden;
+        }
+        
+        /* Login Modal */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .login-form {
+            background: var(--panel);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            width: 420px;
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+        
+        .login-form h2 {
+            margin-bottom: 32px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .login-form button {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            border: none;
+            border-radius: 8px;
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .login-form button:hover {
+            background: #00b894;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 212, 170, 0.3);
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            background: rgba(26, 26, 29, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+        
+        .brand {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .view-indicator {
+            background: rgba(10, 10, 11, 0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Main Container */
+        .main-container {
+            position: relative;
+            height: 100vh;
+            padding-top: 64px;
+        }
+        
+        #map-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        #map {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        #map.three-d-mode {
+            transform: perspective(1500px) rotateX(65deg) scale(2.2);
+            opacity: 0.08;
+            filter: brightness(0.5) contrast(1.5) saturate(0.8);
+        }
+        
+        #map-3d {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        #map-3d.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        /* Hide markers in 3D mode with smooth transition */
+        .leaflet-marker-icon,
+        .leaflet-marker-shadow {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .three-d-mode .leaflet-marker-icon,
+        .three-d-mode .leaflet-marker-shadow {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transform: scale(0.8) !important;
+        }
+        
+        /* Enhanced Controls */
+        .map-controls {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .map-control-btn {
+            width: 52px;
+            height: 52px;
+            background: rgba(26, 26, 29, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        .map-control-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 212, 170, 0.3);
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: rgba(26, 26, 29, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            z-index: 100;
+            font-size: 13px;
+            box-shadow: 0 -2px 20px var(--shadow);
+        }
+        
+        .status-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .status-info span {
+            padding: 6px 12px;
+            background: rgba(10, 10, 11, 0.6);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Enhanced Loading indicator */
+        .loading-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 26, 29, 0.95);
+            padding: 20px 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            z-index: 1001;
+            display: none;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 12px 32px var(--shadow);
+        }
+        
+        .loading-indicator.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        /* Performance optimizations */
+        .leaflet-container {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .leaflet-popup-content-wrapper {
+            background: rgba(26, 26, 29, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+        
+        .leaflet-popup-tip {
+            background: rgba(26, 26, 29, 0.95);
+        }
+        
+        .leaflet-popup-content {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .leaflet-popup-content h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .leaflet-popup-content p {
+            margin-bottom: 6px;
+        }
+        
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="login-modal" class="login-modal">
+        <div class="login-form">
+            <h2>🚀 Enhanced GIS Portal</h2>
+            <input type="text" id="username" placeholder="Username" value="admin">
+            <input type="password" id="password" placeholder="Password" value="admin123">
+            <button onclick="login()">Login to Portal</button>
+        </div>
+    </div>
+    
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" class="loading-indicator">
+        <span>🔄 Loading 3D models...</span>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="brand">🗺️ Enhanced GIS Portal</div>
+        <div class="view-indicator" id="view-indicator">2D Map - Press Ctrl+Left Mouse for 3D</div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        <div id="map-container">
+            <canvas id="map-3d"></canvas>
+            <div id="map"></div>
+        </div>
+        
+        <!-- Map Controls -->
+        <div class="map-controls">
+            <button class="map-control-btn" id="reset-view" title="Reset View">🏠</button>
+        </div>
+    </div>
+    
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-info">
+            <span id="zoom-level">Zoom: 10</span>
+            <span id="coordinates">52.3508, 5.2647</span>
+            <span id="3d-models-count">3D Models: 0</span>
+        </div>
+        <div class="status-info">
+            <span id="status-message">Ready</span>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Global variables
+        let map, scene, camera, renderer, controls;
+        let currentView = '2d';
+        let authToken = null;
+        let vheData = [];
+        let loadedModels = new Map();
+        let modelLoadingQueue = [];
+        let isLoadingModels = false;
+        let mapCenter = [52.3508, 5.2647];
+        let mapZoom = 10;
+        let terrain = null;
+        let isTransitioning = false;
+        let markers = [];
+        let frameCount = 0;
+        let lastTime = performance.now();
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Initializing Enhanced GIS Portal...');
+            initializeMap();
+            initialize3DScene();
+            setupEventListeners();
+            checkAuthentication();
+        });
+        
+        // Login function
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.access_token;
+                    localStorage.setItem('authToken', authToken);
+                    
+                    document.getElementById('login-modal').classList.add('hidden');
+                    updateStatusMessage('✅ Login successful');
+                    
+                    await loadData();
+                } else {
+                    updateStatusMessage('❌ Login failed');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                updateStatusMessage('❌ Login error');
+            }
+        }
+        
+        // Initialize 2D Map
+        function initializeMap() {
+            console.log('🗺️ Initializing 2D map...');
+            
+            map = L.map('map', { 
+                zoomControl: false,
+                center: mapCenter,
+                zoom: mapZoom,
+                preferCanvas: true // Better performance
+            });
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+            
+            L.control.zoom({ position: 'bottomright' }).addTo(map);
+            
+            map.on('zoomend', updateZoomLevel);
+            map.on('moveend', updateCoordinates);
+            map.on('moveend', onMapMove);
+            
+            console.log('✅ 2D map initialized');
+        }
+        
+        // Initialize 3D Scene
+        function initialize3DScene() {
+            console.log('🎨 Initializing 3D scene...');
+            
+            const canvas = document.getElementById('map-3d');
+            const container = canvas.parentElement;
+            
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x87CEEB); // Sky blue like Google Maps
+            
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 2000);
+            camera.position.set(0, 15, 15);
+            
+            renderer = new THREE.WebGLRenderer({ 
+                canvas: canvas,
+                antialias: true,
+                powerPreference: "high-performance"
+            });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Limit pixel ratio for performance
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.shadowMap.autoUpdate = false; // Performance optimization
+            
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.maxPolarAngle = Math.PI / 2.1; // Limit to ground level
+            controls.minDistance = 5;
+            controls.maxDistance = 500;
+            
+            // Enhanced lighting setup
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.7);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            directionalLight.position.set(10, 15, 8);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 2048;
+            directionalLight.shadow.mapSize.height = 2048;
+            directionalLight.shadow.camera.near = 0.5;
+            directionalLight.shadow.camera.far = 500;
+            directionalLight.shadow.camera.left = -100;
+            directionalLight.shadow.camera.right = 100;
+            directionalLight.shadow.camera.top = 100;
+            directionalLight.shadow.camera.bottom = -100;
+            scene.add(directionalLight);
+            
+            // Create enhanced terrain
+            createTerrain();
+            
+            animate();
+            
+            console.log('✅ 3D scene initialized');
+        }
+        
+        // Create enhanced terrain
+        function createTerrain() {
+            // Create a larger, more detailed ground plane
+            const groundGeometry = new THREE.PlaneGeometry(1500, 1500, 100, 100);
+            
+            // Create terrain material with better colors
+            const groundMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0x90EE90, // Light green like Google Maps terrain
+                side: THREE.DoubleSide
+            });
+            
+            terrain = new THREE.Mesh(groundGeometry, groundMaterial);
+            terrain.rotation.x = -Math.PI / 2;
+            terrain.receiveShadow = true;
+            scene.add(terrain);
+            
+            // Add more realistic elevation variation
+            const vertices = groundGeometry.attributes.position.array;
+            for (let i = 0; i < vertices.length; i += 3) {
+                const x = vertices[i];
+                const z = vertices[i + 2];
+                // Create more natural terrain with noise-like variation
+                vertices[i + 2] = Math.sin(x * 0.01) * Math.cos(z * 0.01) * 3 + Math.random() * 1.5;
+            }
+            groundGeometry.attributes.position.needsUpdate = true;
+            groundGeometry.computeVertexNormals();
+        }
+        
+        // Optimized animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            frameCount++;
+            const currentTime = performance.now();
+            
+            // Update controls only when needed
+            if (controls.enabled) {
+                controls.update();
+            }
+            
+            // Render only when 3D is active or transitioning
+            if (currentView === '3d' || isTransitioning) {
+                renderer.render(scene, camera);
+            }
+            
+            // Performance monitoring (every 60 frames)
+            if (frameCount % 60 === 0) {
+                const fps = Math.round(1000 / (currentTime - lastTime) * 60);
+                if (fps < 30) {
+                    console.warn(`Low FPS detected: ${fps}`);
+                }
+                lastTime = currentTime;
+            }
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('reset-view').addEventListener('click', resetView);
+            window.addEventListener('resize', handleResize);
+            
+            // Google Maps style: Ctrl+Left Mouse for 3D
+            const mapContainer = document.getElementById('map-container');
+            
+            mapContainer.addEventListener('mousedown', function(e) {
+                if (e.button === 0 && e.ctrlKey && !isTransitioning) { // Left mouse + Ctrl
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleView();
+                }
+            });
+            
+            // Prevent default Ctrl+click behavior
+            mapContainer.addEventListener('click', function(e) {
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Keyboard shortcuts for better UX
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === '3' && !isTransitioning) {
+                    e.preventDefault();
+                    if (currentView === '2d') {
+                        switchTo3D();
+                    }
+                } else if (e.ctrlKey && e.key === '2' && !isTransitioning) {
+                    e.preventDefault();
+                    if (currentView === '3d') {
+                        switchTo2D();
+                    }
+                }
+            });
+            
+            // Add visual feedback for transitions
+            mapContainer.addEventListener('mouseenter', function() {
+                if (!isTransitioning) {
+                    document.getElementById('view-indicator').style.opacity = '0.8';
+                }
+            });
+            
+            mapContainer.addEventListener('mouseleave', function() {
+                document.getElementById('view-indicator').style.opacity = '1';
+            });
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === '3' && !isTransitioning) {
+                    e.preventDefault();
+                    if (currentView === '2d') {
+                        switchTo3D();
+                    }
+                } else if (e.ctrlKey && e.key === '2' && !isTransitioning) {
+                    e.preventDefault();
+                    if (currentView === '3d') {
+                        switchTo2D();
+                    }
+                }
+            });
+        }
+        
+        // Toggle between 2D and 3D views
+        function toggleView() {
+            if (isTransitioning) return;
+            
+            if (currentView === '2d') {
+                switchTo3D();
+            } else {
+                switchTo2D();
+            }
+        }
+        
+        // Switch to 3D view (Google Maps style)
+        function switchTo3D() {
+            console.log('🔄 Switching to 3D view (Google Maps style)');
+            
+            isTransitioning = true;
+            currentView = '3d';
+            document.getElementById('view-indicator').textContent = '3D View - Press Ctrl+Left Mouse for 2D';
+            
+            // Store current map state
+            mapCenter = map.getCenter();
+            mapZoom = map.getZoom();
+            
+            // Transform the 2D map into 3D perspective
+            const mapElement = document.getElementById('map');
+            mapElement.classList.add('three-d-mode');
+            
+            // Show 3D scene
+            const map3d = document.getElementById('map-3d');
+            map3d.classList.add('active');
+            
+            // Sync camera position with map view
+            syncCameraWithMap();
+            
+            // Load 3D models for current viewport
+            load3DModelsForViewport();
+            
+            handleResize();
+            updateStatusMessage('🌍 Switched to 3D view');
+            
+            // Allow transitions after animation completes
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 1000);
+        }
+        
+        // Switch to 2D view
+        function switchTo2D() {
+            console.log('🔄 Switching to 2D view');
+            
+            isTransitioning = true;
+            currentView = '2d';
+            document.getElementById('view-indicator').textContent = '2D Map - Press Ctrl+Left Mouse for 3D';
+            
+            // Transform back to 2D
+            const mapElement = document.getElementById('map');
+            mapElement.classList.remove('three-d-mode');
+            
+            // Hide 3D scene
+            const map3d = document.getElementById('map-3d');
+            map3d.classList.remove('active');
+            
+            // Restore map state
+            map.setView(mapCenter, mapZoom);
+            
+            setTimeout(() => map.invalidateSize(), 100);
+            updateStatusMessage('🗺️ Switched to 2D view');
+            
+            // Allow transitions after animation completes
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 1000);
+        }
+        
+        // Enhanced camera sync with map view
+        function syncCameraWithMap() {
+            const center = map.getCenter();
+            const zoom = map.getZoom();
+            
+            // Convert map coordinates to 3D space
+            const x = (center.lng - 5.235) * 100000;
+            const z = (center.lat - 52.335) * 100000;
+            
+            // Enhanced camera positioning based on zoom level
+            const distance = Math.max(25, 120 - zoom * 6);
+            const height = Math.max(15, 60 - zoom * 4);
+            
+            camera.position.set(x, height, z + distance);
+            controls.target.set(x, 0, z);
+            controls.update();
+        }
+        
+        // Reset view
+        function resetView() {
+            if (currentView === '2d') {
+                map.setView([52.3508, 5.2647], 10);
+            } else {
+                syncCameraWithMap();
+            }
+            updateStatusMessage('🔄 View reset');
+        }
+        
+        // Handle map movement
+        function onMapMove() {
+            if (currentView === '3d') {
+                syncCameraWithMap();
+                load3DModelsForViewport();
+            }
+        }
+        
+        // Enhanced 3D model loading for viewport
+        function load3DModelsForViewport() {
+            if (!authToken || !vheData.length) return;
+            
+            const bounds = map.getBounds();
+            const viewportVHEs = vheData.filter(vhe => {
+                return vhe.coordinates[0] >= bounds.getSouth() && 
+                       vhe.coordinates[0] <= bounds.getNorth() &&
+                       vhe.coordinates[1] >= bounds.getWest() && 
+                       vhe.coordinates[1] <= bounds.getEast() &&
+                       vhe.glb_data;
+            });
+            
+            // Queue models for loading with priority
+            viewportVHEs.forEach(vhe => {
+                if (!loadedModels.has(vhe.vhe_id) && !modelLoadingQueue.includes(vhe.vhe_id)) {
+                    modelLoadingQueue.push(vhe.vhe_id);
+                }
+            });
+            
+            // Start loading if not already loading
+            if (!isLoadingModels && modelLoadingQueue.length > 0) {
+                processModelQueue();
+            }
+        }
+        
+        // Enhanced model loading queue processing
+        async function processModelQueue() {
+            if (isLoadingModels || modelLoadingQueue.length === 0) return;
+            
+            isLoadingModels = true;
+            showLoadingIndicator();
+            
+            const batchSize = 3; // Smaller batch for better performance
+            const batch = modelLoadingQueue.splice(0, batchSize);
+            
+            try {
+                for (const vheId of batch) {
+                    const vhe = vheData.find(v => v.vhe_id === vheId);
+                    if (vhe && vhe.glb_data) {
+                        await loadGLBModel(vhe);
+                    }
+                }
+                
+                updateStatusMessage(`🏗️ Loaded ${batch.length} 3D models`);
+                document.getElementById('3d-models-count').textContent = `3D Models: ${loadedModels.size}`;
+                
+            } catch (error) {
+                console.error('Error loading model batch:', error);
+                updateStatusMessage('❌ Error loading 3D models');
+            }
+            
+            hideLoadingIndicator();
+            isLoadingModels = false;
+            
+            // Process next batch if queue is not empty
+            if (modelLoadingQueue.length > 0) {
+                setTimeout(processModelQueue, 200); // Slightly longer delay for better performance
+            }
+        }
+        
+        // Enhanced GLB model loading
+        async function loadGLBModel(vhe) {
+            return new Promise((resolve, reject) => {
+                const loader = new THREE.GLTFLoader();
+                
+                // Construct GLB file path from VHE ID
+                const glbFileName = `1132_${vhe.vhe_id}.glb`;
+                const glbPath = `/sample_data/GLB/${glbFileName}`;
+                
+                console.log('Loading GLB model:', glbPath);
+                
+                loader.load(
+                    glbPath,
+                    (gltf) => {
+                        const model = gltf.scene;
+                        
+                        // Use transformation data from VHE properties
+                        const glbData = vhe.glb_data;
+                        
+                        // Convert geographic coordinates to 3D space
+                        const lat = vhe.coordinates[0];
+                        const lng = vhe.coordinates[1];
+                        
+                        // Convert to 3D coordinates (relative to map center)
+                        const x = (lng - 5.235) * 100000;
+                        const z = (lat - 52.335) * 100000;
+                        const y = 0; // Ground level
+                        
+                        // Apply transformations
+                        model.position.set(
+                            x + (glbData.displ_x || 0),
+                            y + (glbData.displ_z || 0), // Z becomes Y in 3D
+                            z + (glbData.displ_y || 0)  // Y becomes Z in 3D
+                        );
+                        
+                        model.scale.setScalar(glbData.scale || 1);
+                        
+                        // Enhanced shadows and lighting for realistic buildings
+                        model.traverse((child) => {
+                            if (child.isMesh) {
+                                child.castShadow = true;
+                                child.receiveShadow = true;
+                                
+                                // Enhanced material properties
+                                if (child.material) {
+                                    child.material.side = THREE.DoubleSide;
+                                    // Add some ambient occlusion effect
+                                    if (child.material.color) {
+                                        child.material.color.multiplyScalar(0.9);
+                                    }
+                                }
+                            }
+                        });
+                        
+                        scene.add(model);
+                        loadedModels.set(vhe.vhe_id, { model: model, data: vhe });
+                        
+                        console.log(`✅ Loaded 3D building model: ${vhe.vhe_id} at position (${x}, ${y}, ${z})`);
+                        resolve(model);
+                    },
+                    (progress) => {
+                        if (progress.lengthComputable) {
+                            const percent = (progress.loaded / progress.total * 100).toFixed(1);
+                            console.log(`Loading progress for ${vhe.vhe_id}: ${percent}%`);
+                        }
+                    },
+                    (error) => {
+                        console.error(`❌ Error loading GLB model ${vhe.vhe_id}:`, error);
+                        reject(error);
+                    }
+                );
+            });
+        }
+        
+        // Show loading indicator
+        function showLoadingIndicator() {
+            document.getElementById('loading-indicator').classList.add('show');
+        }
+        
+        // Hide loading indicator
+        function hideLoadingIndicator() {
+            document.getElementById('loading-indicator').classList.remove('show');
+        }
+        
+        // Check authentication
+        async function checkAuthentication() {
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                authToken = token;
+                document.getElementById('login-modal').classList.add('hidden');
+                await loadData();
+            } else {
+                updateStatusMessage('🔐 Please login to view data');
+            }
+        }
+        
+        // Load data
+        async function loadData() {
+            if (!authToken) return;
+            
+            try {
+                updateStatusMessage('📊 Loading VHE data...');
+                
+                const response = await fetch('/api/enhanced/vhe-data', {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    vheData = data.data.features.map(feature => ({
+                        vhe_id: feature.properties.vhe_id,
+                        coordinates: [feature.geometry.coordinates[1], feature.geometry.coordinates[0]],
+                        address: feature.properties.address,
+                        glb_data: feature.properties.glb_data
+                    }));
+                    
+                    addMarkersToMap(data.data.features);
+                    updateStatusMessage(`✅ Loaded ${vheData.length} VHE units`);
+                } else {
+                    console.error('Failed to load VHE data:', response.status);
+                    updateStatusMessage('❌ Failed to load VHE data');
+                }
+            } catch (error) {
+                console.error('Error loading data:', error);
+                updateStatusMessage('❌ Error loading data');
+            }
+        }
+        
+        // Add enhanced markers to map
+        function addMarkersToMap(features) {
+            features.forEach(feature => {
+                const coords = feature.geometry.coordinates;
+                const marker = L.marker([coords[1], coords[0]]).addTo(map);
+                markers.push(marker);
+                
+                const popupContent = `
+                    <div style="min-width: 220px;">
+                        <h4>🏠 ${feature.properties.address}</h4>
+                        <p><strong>VHE ID:</strong> ${feature.properties.vhe_id}</p>
+                        ${feature.properties.has_3d_model ? '<p>🏗️ 3D Building Available</p>' : ''}
+                        <p style="font-size: 12px; color: #888; margin-top: 8px;">
+                            Click marker for details • Ctrl+Left Mouse for 3D
+                        </p>
+                    </div>
+                `;
+                
+                marker.bindPopup(popupContent);
+            });
+        }
+        
+        // Update zoom level
+        function updateZoomLevel() {
+            const zoom = map.getZoom();
+            document.getElementById('zoom-level').textContent = `Zoom: ${zoom}`;
+        }
+        
+        // Update coordinates
+        function updateCoordinates() {
+            const center = map.getCenter();
+            document.getElementById('coordinates').textContent = 
+                `${center.lat.toFixed(4)}, ${center.lng.toFixed(4)}`;
+        }
+        
+        // Enhanced window resize handling
+        function handleResize() {
+            if (currentView === '3d') {
+                const container = document.getElementById('map-3d').parentElement;
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height);
+            }
+        }
+        
+        // Update status message
+        function updateStatusMessage(message) {
+            document.getElementById('status-message').textContent = message;
+            console.log('Status:', message);
+        }
+        
+        console.log('✅ Enhanced GIS Portal initialized with refinements');
+    </script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Detailed 3D Building</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .viewer-container {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            margin: 20px 0;
+            position: relative;
+            background: #000;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .info {
+            background: #333;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background: #4CAF50; }
+        .error { background: #f44336; }
+        .info-status { background: #2196F3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Detailed 3D Building</h1>
+        
+        <div class="info">
+            <h3>What this test shows:</h3>
+            <ul>
+                <li>✅ Detailed building with walls, doors, windows, floors, and roof</li>
+                <li>✅ Proper lighting and shadows</li>
+                <li>✅ Interactive camera controls</li>
+                <li>✅ Multiple building elements (interior walls, stairs, second floor)</li>
+                <li>✅ Ground plane and landscaping</li>
+            </ul>
+        </div>
+        
+        <div class="controls">
+            <button onclick="createDetailedBuilding()">🏗️ Create Detailed Building</button>
+            <button onclick="resetCamera()">📷 Reset Camera</button>
+            <button onclick="toggleWireframe()">🔲 Toggle Wireframe</button>
+            <button onclick="toggleShadows()">🌗 Toggle Shadows</button>
+            <button onclick="clearScene()">🗑️ Clear Scene</button>
+        </div>
+        
+        <div id="status" class="status info-status">Ready to test detailed 3D building...</div>
+        
+        <div id="viewer" class="viewer-container"></div>
+        
+        <div class="info">
+            <h3>Building Features:</h3>
+            <ul>
+                <li><strong>Exterior:</strong> 4 walls with windows, front door, sloped roof</li>
+                <li><strong>Interior:</strong> Second floor, interior walls, staircase</li>
+                <li><strong>Windows:</strong> 8 windows (2 front, 2 back, 4 sides)</li>
+                <li><strong>Materials:</strong> Different colors for walls, roof, windows, door</li>
+                <li><strong>Lighting:</strong> Ambient and directional lighting with shadows</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Three.js Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        let scene, camera, renderer, controls;
+        let wireframeMode = false;
+        let shadowsEnabled = true;
+
+        function updateStatus(message, type = 'info') {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        function initViewer() {
+            updateStatus('Initializing 3D viewer...', 'info');
+            
+            // Create scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a1a);
+            
+            // Create camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(30, 25, 30);
+            
+            // Create renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(document.getElementById('viewer').clientWidth, document.getElementById('viewer').clientHeight);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            document.getElementById('viewer').appendChild(renderer.domElement);
+            
+            // Create controls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(20, 30, 20);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 2048;
+            directionalLight.shadow.mapSize.height = 2048;
+            scene.add(directionalLight);
+            
+            updateStatus('3D viewer initialized successfully!', 'success');
+            
+            // Start animation loop
+            animate();
+        }
+
+        function createDetailedBuilding() {
+            updateStatus('Creating detailed building...', 'info');
+            
+            // Clear existing scene
+            clearScene();
+            
+            // Create a detailed building group
+            const buildingGroup = new THREE.Group();
+            buildingGroup.name = 'DetailedBuilding';
+            
+            // Building dimensions
+            const width = 15;
+            const height = 20;
+            const depth = 12;
+            const wallThickness = 0.3;
+            
+            // Materials
+            const wallMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0x8B7355, 
+                transparent: true, 
+                opacity: 0.9 
+            });
+            const roofMaterial = new THREE.MeshLambertMaterial({ color: 0x654321 });
+            const windowMaterial = new THREE.MeshLambertMaterial({ 
+                color: 0x87CEEB, 
+                transparent: true, 
+                opacity: 0.7 
+            });
+            const doorMaterial = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
+            const floorMaterial = new THREE.MeshLambertMaterial({ color: 0x696969 });
+            const groundMaterial = new THREE.MeshLambertMaterial({ color: 0x228B22 });
+            
+            // Ground plane
+            const groundGeometry = new THREE.PlaneGeometry(50, 50);
+            const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+            ground.rotation.x = -Math.PI / 2;
+            ground.position.y = -0.1;
+            ground.receiveShadow = shadowsEnabled;
+            buildingGroup.add(ground);
+            
+            // Floor
+            const floorGeometry = new THREE.BoxGeometry(width, 0.2, depth);
+            const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+            floor.position.y = 0.1;
+            floor.receiveShadow = shadowsEnabled;
+            buildingGroup.add(floor);
+            
+            // Walls
+            const wallHeight = height - 0.2;
+            
+            // Front wall (with door and windows)
+            const frontWallGeometry = new THREE.BoxGeometry(width, wallHeight, wallThickness);
+            const frontWall = new THREE.Mesh(frontWallGeometry, wallMaterial);
+            frontWall.position.set(0, wallHeight/2 + 0.1, depth/2);
+            frontWall.castShadow = shadowsEnabled;
+            frontWall.receiveShadow = shadowsEnabled;
+            buildingGroup.add(frontWall);
+            
+            // Back wall
+            const backWallGeometry = new THREE.BoxGeometry(width, wallHeight, wallThickness);
+            const backWall = new THREE.Mesh(backWallGeometry, wallMaterial);
+            backWall.position.set(0, wallHeight/2 + 0.1, -depth/2);
+            backWall.castShadow = shadowsEnabled;
+            backWall.receiveShadow = shadowsEnabled;
+            buildingGroup.add(backWall);
+            
+            // Left wall (with windows)
+            const leftWallGeometry = new THREE.BoxGeometry(wallThickness, wallHeight, depth);
+            const leftWall = new THREE.Mesh(leftWallGeometry, wallMaterial);
+            leftWall.position.set(-width/2, wallHeight/2 + 0.1, 0);
+            leftWall.castShadow = shadowsEnabled;
+            leftWall.receiveShadow = shadowsEnabled;
+            buildingGroup.add(leftWall);
+            
+            // Right wall (with windows)
+            const rightWallGeometry = new THREE.BoxGeometry(wallThickness, wallHeight, depth);
+            const rightWall = new THREE.Mesh(rightWallGeometry, wallMaterial);
+            rightWall.position.set(width/2, wallHeight/2 + 0.1, 0);
+            rightWall.castShadow = shadowsEnabled;
+            rightWall.receiveShadow = shadowsEnabled;
+            buildingGroup.add(rightWall);
+            
+            // Door (front wall)
+            const doorWidth = 2;
+            const doorHeight = 4;
+            const doorGeometry = new THREE.BoxGeometry(doorWidth, doorHeight, 0.1);
+            const door = new THREE.Mesh(doorGeometry, doorMaterial);
+            door.position.set(0, doorHeight/2 + 0.1, depth/2 + 0.1);
+            door.castShadow = shadowsEnabled;
+            buildingGroup.add(door);
+            
+            // Windows
+            const windowWidth = 1.5;
+            const windowHeight = 2;
+            const windowDepth = 0.1;
+            
+            // Front windows
+            const frontWindow1Geometry = new THREE.BoxGeometry(windowWidth, windowHeight, windowDepth);
+            const frontWindow1 = new THREE.Mesh(frontWindow1Geometry, windowMaterial);
+            frontWindow1.position.set(-4, 8, depth/2 + 0.1);
+            frontWindow1.castShadow = shadowsEnabled;
+            buildingGroup.add(frontWindow1);
+            
+            const frontWindow2Geometry = new THREE.BoxGeometry(windowWidth, windowHeight, windowDepth);
+            const frontWindow2 = new THREE.Mesh(frontWindow2Geometry, windowMaterial);
+            frontWindow2.position.set(4, 8, depth/2 + 0.1);
+            frontWindow2.castShadow = shadowsEnabled;
+            buildingGroup.add(frontWindow2);
+            
+            // Back windows
+            const backWindow1Geometry = new THREE.BoxGeometry(windowWidth, windowHeight, windowDepth);
+            const backWindow1 = new THREE.Mesh(backWindow1Geometry, windowMaterial);
+            backWindow1.position.set(-4, 8, -depth/2 - 0.1);
+            backWindow1.castShadow = shadowsEnabled;
+            buildingGroup.add(backWindow1);
+            
+            const backWindow2Geometry = new THREE.BoxGeometry(windowWidth, windowHeight, windowDepth);
+            const backWindow2 = new THREE.Mesh(backWindow2Geometry, windowMaterial);
+            backWindow2.position.set(4, 8, -depth/2 - 0.1);
+            backWindow2.castShadow = shadowsEnabled;
+            buildingGroup.add(backWindow2);
+            
+            // Side windows
+            const sideWindow1Geometry = new THREE.BoxGeometry(windowDepth, windowHeight, windowWidth);
+            const sideWindow1 = new THREE.Mesh(sideWindow1Geometry, windowMaterial);
+            sideWindow1.position.set(-width/2 - 0.1, 8, -3);
+            sideWindow1.castShadow = shadowsEnabled;
+            buildingGroup.add(sideWindow1);
+            
+            const sideWindow2Geometry = new THREE.BoxGeometry(windowDepth, windowHeight, windowWidth);
+            const sideWindow2 = new THREE.Mesh(sideWindow2Geometry, windowMaterial);
+            sideWindow2.position.set(width/2 + 0.1, 8, -3);
+            sideWindow2.castShadow = shadowsEnabled;
+            buildingGroup.add(sideWindow2);
+            
+            const sideWindow3Geometry = new THREE.BoxGeometry(windowDepth, windowHeight, windowWidth);
+            const sideWindow3 = new THREE.Mesh(sideWindow3Geometry, windowMaterial);
+            sideWindow3.position.set(-width/2 - 0.1, 8, 3);
+            sideWindow3.castShadow = shadowsEnabled;
+            buildingGroup.add(sideWindow3);
+            
+            const sideWindow4Geometry = new THREE.BoxGeometry(windowDepth, windowHeight, windowWidth);
+            const sideWindow4 = new THREE.Mesh(sideWindow4Geometry, windowMaterial);
+            sideWindow4.position.set(width/2 + 0.1, 8, 3);
+            sideWindow4.castShadow = shadowsEnabled;
+            buildingGroup.add(sideWindow4);
+            
+            // Roof (sloped)
+            const roofGeometry = new THREE.ConeGeometry(Math.sqrt(width*width + depth*depth)/2, 3, 4);
+            const roof = new THREE.Mesh(roofGeometry, roofMaterial);
+            roof.position.y = height + 1.5;
+            roof.rotation.y = Math.PI / 4;
+            roof.castShadow = shadowsEnabled;
+            buildingGroup.add(roof);
+            
+            // Interior details - second floor
+            const secondFloorGeometry = new THREE.BoxGeometry(width - wallThickness*2, 0.2, depth - wallThickness*2);
+            const secondFloor = new THREE.Mesh(secondFloorGeometry, floorMaterial);
+            secondFloor.position.y = 10;
+            secondFloor.receiveShadow = shadowsEnabled;
+            buildingGroup.add(secondFloor);
+            
+            // Interior walls
+            const interiorWall1Geometry = new THREE.BoxGeometry(wallThickness, 8, depth - wallThickness*2);
+            const interiorWall1 = new THREE.Mesh(interiorWall1Geometry, wallMaterial);
+            interiorWall1.position.set(-2, 4, 0);
+            interiorWall1.castShadow = shadowsEnabled;
+            buildingGroup.add(interiorWall1);
+            
+            const interiorWall2Geometry = new THREE.BoxGeometry(wallThickness, 8, depth - wallThickness*2);
+            const interiorWall2 = new THREE.Mesh(interiorWall2Geometry, wallMaterial);
+            interiorWall2.position.set(2, 4, 0);
+            interiorWall2.castShadow = shadowsEnabled;
+            buildingGroup.add(interiorWall2);
+            
+            // Stairs
+            const stairStepGeometry = new THREE.BoxGeometry(3, 0.2, 0.8);
+            for (let i = 0; i < 8; i++) {
+                const step = new THREE.Mesh(stairStepGeometry, floorMaterial);
+                step.position.set(0, i * 0.4 + 0.1, depth/2 - 2 - i * 0.4);
+                step.castShadow = shadowsEnabled;
+                buildingGroup.add(step);
+            }
+            
+            // Add the building to the scene
+            scene.add(buildingGroup);
+            
+            // Position camera to view the building
+            camera.position.set(30, 25, 30);
+            camera.lookAt(0, height/2, 0);
+            controls.target.set(0, height/2, 0);
+            controls.update();
+            
+            updateStatus('Detailed 3D building created successfully!', 'success');
+        }
+
+        function resetCamera() {
+            camera.position.set(30, 25, 30);
+            camera.lookAt(0, 10, 0);
+            controls.target.set(0, 10, 0);
+            controls.update();
+            updateStatus('Camera reset to default position', 'info');
+        }
+
+        function toggleWireframe() {
+            wireframeMode = !wireframeMode;
+            scene.traverse((child) => {
+                if (child.isMesh && child.material) {
+                    child.material.wireframe = wireframeMode;
+                }
+            });
+            updateStatus(`Wireframe mode: ${wireframeMode ? 'ON' : 'OFF'}`, 'info');
+        }
+
+        function toggleShadows() {
+            shadowsEnabled = !shadowsEnabled;
+            renderer.shadowMap.enabled = shadowsEnabled;
+            scene.traverse((child) => {
+                if (child.isMesh) {
+                    child.castShadow = shadowsEnabled;
+                    child.receiveShadow = shadowsEnabled;
+                }
+            });
+            updateStatus(`Shadows: ${shadowsEnabled ? 'ON' : 'OFF'}`, 'info');
+        }
+
+        function clearScene() {
+            while(scene.children.length > 0) {
+                scene.remove(scene.children[0]);
+            }
+            updateStatus('Scene cleared', 'info');
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (camera && renderer) {
+                camera.aspect = document.getElementById('viewer').clientWidth / document.getElementById('viewer').clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(document.getElementById('viewer').clientWidth, document.getElementById('viewer').clientHeight);
+            }
+        });
+
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            initViewer();
+            createDetailedBuilding();
+        });
+    </script>
+</body>
+</html>

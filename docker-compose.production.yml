@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  postgis:
+    image: postgis/postgis:15-3.4
+    container_name: gis-portal_postgis
+    environment:
+      POSTGRES_DB: gis
+      POSTGRES_USER: gis
+      POSTGRES_PASSWORD: gis
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gis -d gis"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: gis-portal_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: gis-portal_server
+    environment:
+      - DATABASE_URL=postgresql://gis:gis@postgis:5432/gis
+      - REDIS_URL=redis://redis:6379
+      - SECRET_KEY=your-secret-key-here-change-this
+    volumes:
+      - ./sample_data:/app/sample_data:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgis:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: gis-portal_web
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+
+  pgadmin:
+    image: dpage/pgadmin4:8.10
+    container_name: gis-portal_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@gisportal.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgis
+
+volumes:
+  postgis_data:

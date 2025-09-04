@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three.js Rendering Test</title>
+    <style>
+        body { margin: 0; padding: 0; background: #1a1a1a; }
+        #container { width: 100vw; height: 100vh; }
+        #info { position: absolute; top: 10px; left: 10px; color: white; font-family: Arial; z-index: 100; }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <div id="info">
+        <h3>Three.js Rendering Test</h3>
+        <div id="status">Loading...</div>
+        <div id="elements"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        // Sample enhanced Revit data (simplified version)
+        const sampleRevitData = {
+            "metadata": {
+                "format": "enhanced-revit-elements",
+                "version": "5.0",
+                "total_elements": 5,
+                "realistic_geometry": true
+            },
+            "revit_elements": {
+                "Walls": [
+                    {
+                        "id": "wall_test_1",
+                        "category": "Walls",
+                        "geometry": {"type": "extrusion"},
+                        "position": [0, 0, 0],
+                        "dimensions": [10, 0.3, 3],
+                        "color": [0.8, 0.8, 0.8]
+                    },
+                    {
+                        "id": "wall_test_2",
+                        "category": "Walls",
+                        "geometry": {"type": "extrusion"},
+                        "position": [0, 5, 0],
+                        "dimensions": [10, 0.3, 3],
+                        "color": [0.8, 0.8, 0.8]
+                    }
+                ],
+                "Windows": [
+                    {
+                        "id": "window_test_1",
+                        "category": "Windows",
+                        "geometry": {"type": "opening"},
+                        "position": [2, 0, 1],
+                        "dimensions": [1.5, 0.1, 1.5],
+                        "color": [0.7, 0.9, 1.0]
+                    }
+                ],
+                "Doors": [
+                    {
+                        "id": "door_test_1",
+                        "category": "Doors",
+                        "geometry": {"type": "opening"},
+                        "position": [5, 0, 0],
+                        "dimensions": [1, 0.1, 2.5],
+                        "color": [0.8, 0.6, 0.4]
+                    }
+                ]
+            },
+            "viewer_config": {
+                "camera": {
+                    "position": [15, 15, 15],
+                    "target": [5, 2.5, 1.5],
+                    "fov": 60
+                },
+                "element_visibility": {
+                    "show_walls": true,
+                    "show_windows": true,
+                    "show_doors": true
+                },
+                "category_colors": {
+                    "Walls": [0.8, 0.8, 0.8],
+                    "Windows": [0.7, 0.9, 1.0],
+                    "Doors": [0.8, 0.6, 0.4]
+                }
+            }
+        };
+
+        // Three.js variables
+        let scene, camera, renderer, controls;
+        let buildingGroup = null;
+
+        // Initialize Three.js scene
+        function initScene() {
+            const container = document.getElementById('container');
+            
+            // Create scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a1a);
+            
+            // Create camera
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.set(15, 15, 15);
+            
+            // Create renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+            
+            // Add controls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.target.set(5, 2.5, 1.5);
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.3);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.7);
+            directionalLight.position.set(10, 10, 5);
+            directionalLight.castShadow = true;
+            scene.add(directionalLight);
+            
+            // Add grid
+            const gridHelper = new THREE.GridHelper(20, 20, 0x444444, 0x222222);
+            scene.add(gridHelper);
+            
+            // Add axes
+            const axesHelper = new THREE.AxesHelper(5);
+            scene.add(axesHelper);
+            
+            updateStatus('Scene initialized');
+        }
+
+        // Create element mesh (simplified version of the frontend function)
+        function createElementMesh(element, categoryName) {
+            try {
+                const geometry = element.geometry;
+                const position = element.position || [0, 0, 0];
+                const dimensions = element.dimensions || [1, 1, 1];
+                const color = element.color || [0.8, 0.8, 0.8];
+                
+                let elementGeometry;
+                
+                // Create geometry based on element type
+                switch (geometry.type) {
+                    case 'extrusion':
+                    case 'opening':
+                    case 'room':
+                    case 'family':
+                    default:
+                        // Create box geometry for all types
+                        elementGeometry = new THREE.BoxGeometry(
+                            dimensions[0], 
+                            dimensions[1], 
+                            dimensions[2]
+                        );
+                        break;
+                }
+                
+                // Create material with element color
+                const material = new THREE.MeshLambertMaterial({
+                    color: new THREE.Color(color[0], color[1], color[2]),
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                // Create mesh
+                const mesh = new THREE.Mesh(elementGeometry, material);
+                
+                // Position the element
+                mesh.position.set(position[0], position[1], position[2]);
+                
+                // Add element properties for interaction
+                mesh.userData = {
+                    elementId: element.id,
+                    category: categoryName,
+                    properties: element.properties || {},
+                    type: geometry.type
+                };
+                
+                // Enable shadows
+                mesh.castShadow = true;
+                mesh.receiveShadow = true;
+                
+                return mesh;
+                
+            } catch (error) {
+                console.error(`Error creating mesh for element ${element.id}:`, error);
+                return null;
+            }
+        }
+
+        // Load enhanced Revit elements
+        function loadEnhancedRevitElements(revitElements) {
+            console.log('Creating enhanced Revit elements from categories:', Object.keys(revitElements));
+            
+            // Clear existing building group
+            if (buildingGroup) {
+                scene.remove(buildingGroup);
+            }
+            
+            // Create a group to hold all building elements
+            buildingGroup = new THREE.Group();
+            
+            let totalElements = 0;
+            
+            // Process each category
+            Object.keys(revitElements).forEach(categoryName => {
+                const categoryElements = revitElements[categoryName];
+                console.log(`Processing category ${categoryName} with ${categoryElements.length} elements`);
+                
+                categoryElements.forEach(element => {
+                    const elementMesh = createElementMesh(element, categoryName);
+                    if (elementMesh) {
+                        buildingGroup.add(elementMesh);
+                        totalElements++;
+                    }
+                });
+            });
+            
+            // Add the building group to the scene
+            scene.add(buildingGroup);
+            
+            updateStatus(`Loaded ${totalElements} elements from ${Object.keys(revitElements).length} categories`);
+            updateElementsInfo(revitElements);
+            
+            console.log('✅ Enhanced Revit elements loaded successfully');
+        }
+
+        // Apply viewer configuration
+        function applyViewerConfig(viewerConfig) {
+            if (viewerConfig.camera) {
+                const cameraConfig = viewerConfig.camera;
+                if (cameraConfig.position) {
+                    camera.position.set(...cameraConfig.position);
+                }
+                if (cameraConfig.target) {
+                    controls.target.set(...cameraConfig.target);
+                }
+                if (cameraConfig.fov) {
+                    camera.fov = cameraConfig.fov;
+                    camera.updateProjectionMatrix();
+                }
+            }
+            
+            updateStatus('Viewer configuration applied');
+        }
+
+        // Update status display
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+            console.log(message);
+        }
+
+        // Update elements info display
+        function updateElementsInfo(revitElements) {
+            const elementsDiv = document.getElementById('elements');
+            let html = '<h4>Loaded Elements:</h4>';
+            
+            Object.keys(revitElements).forEach(categoryName => {
+                const categoryElements = revitElements[categoryName];
+                html += `<div><strong>${categoryName}:</strong> ${categoryElements.length} elements</div>`;
+            });
+            
+            elementsDiv.innerHTML = html;
+        }
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        // Handle window resize
+        function onWindowResize() {
+            const container = document.getElementById('container');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        // Initialize everything
+        function init() {
+            updateStatus('Initializing Three.js test...');
+            
+            // Initialize scene
+            initScene();
+            
+            // Load sample data
+            updateStatus('Loading sample Revit data...');
+            loadEnhancedRevitElements(sampleRevitData.revit_elements);
+            
+            // Apply viewer configuration
+            if (sampleRevitData.viewer_config) {
+                applyViewerConfig(sampleRevitData.viewer_config);
+            }
+            
+            // Start animation
+            animate();
+            
+            // Add event listeners
+            window.addEventListener('resize', onWindowResize);
+            
+            updateStatus('Test complete! You should see 3D building elements.');
+        }
+
+        // Start the test
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "pand_id": "PAND001",
+        "pand_type": "urban_development",
+        "flood_risk_level": "low",
+        "water_level_m": -2.5,
+        "evacuation_zone": false,
+        "flood_protection_measures": ["dikes", "drainage_system"],
+        "name": "PAND001 - Urban Development Area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.2647, 52.3508], [5.2747, 52.3508], [5.2747, 52.3608], [5.2647, 52.3608], [5.2647, 52.3508]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pand_id": "PAND002",
+        "pand_type": "residential_zone",
+        "flood_risk_level": "medium",
+        "water_level_m": -1.8,
+        "evacuation_zone": false,
+        "flood_protection_measures": ["dikes", "pumps"],
+        "name": "PAND002 - Residential Zone"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.2547, 52.3408], [5.2647, 52.3408], [5.2647, 52.3508], [5.2547, 52.3508], [5.2547, 52.3408]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pand_id": "PAND003",
+        "pand_type": "waterfront",
+        "flood_risk_level": "high",
+        "water_level_m": 0.5,
+        "evacuation_zone": true,
+        "flood_protection_measures": ["dikes", "flood_barriers", "emergency_plans"],
+        "name": "PAND003 - Waterfront Area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[5.2447, 52.3308], [5.2547, 52.3308], [5.2547, 52.3408], [5.2447, 52.3408], [5.2447, 52.3308]]]
+      }
+    }
+  ]
+}

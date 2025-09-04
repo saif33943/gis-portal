@@ -1,0 +1,96 @@
+🔍 QUICK SEARCH REFERENCE CARD
+================================
+
+📋 ESSENTIAL SEARCH TEXTS FOR CLIENT TESTING
+============================================
+
+🎯 HIGH-PRIORITY TESTS (Must Test):
+-----------------------------------
+1. "pand"           → ~1,186 features
+2. "gebouw"         → ~498 features  
+3. "buitenruimte"   → ~457 features
+4. "1132"           → ~66 features
+5. "jaagmeent"      → ~233 features
+6. "almere"         → ~644 features
+7. "test123"        → 0 features
+8. "" (empty)       → ~1,830 features
+
+🏠 BUILDING & PROPERTY SEARCHES:
+--------------------------------
+- "gebouw" (building)
+- "buitenruimte" (outdoor space)
+- "prive buitenruimte" (private outdoor space)
+- "building"
+- "complex"
+- "bouwblok"
+
+📍 ADDRESS & LOCATION SEARCHES:
+-------------------------------
+- "jaagmeent" (street name)
+- "straat" (street)
+- "almere" (city)
+- "1132" (postal code)
+- "1130" (postal code)
+- "jaagmeent 1" (street + number)
+
+🆔 ID SEARCHES:
+---------------
+- "0034100000093107" (PAND ID)
+- "13000011" (VHE ID)
+- "12000017" (VHE ID)
+- "pand_id"
+- "vhe_id"
+
+🧭 DIRECTIONAL SEARCHES:
+------------------------
+- "north" / "noord"
+- "south" / "zuid"
+- "east" / "oost"
+- "west" / "westen"
+- "northeast" / "noordoost"
+
+🔍 PARTIAL SEARCHES (for suggestions):
+--------------------------------------
+- "p" (for pand, prive, etc.)
+- "ge" (for gebouw, etc.)
+- "113" (for postal codes)
+- "alm" (for almere)
+- "jaag" (for jaagmeent)
+
+❌ EDGE CASES:
+--------------
+- "test123" (non-existent)
+- "nonexistent" (non-existent)
+- "xyz" (random)
+- "" (empty string)
+- "   " (whitespace only)
+
+🎯 ENDPOINTS TO TEST:
+---------------------
+Main: POST /search
+Specific: POST /search/{type} (complex, pand, vhe, address, etc.)
+Suggestions: GET /search-suggestions/{partial}
+Direction: POST /direction-search
+
+⚡ EXPECTED PERFORMANCE:
+------------------------
+- Response time: < 5 seconds
+- All queries should work
+- Proper filtering (no 106 results issue)
+- Fast caching
+- Accurate results
+
+🔐 AUTHENTICATION:
+------------------
+- All endpoints require JWT token
+- Login: POST /login with admin/admin123
+- Include token in Authorization header
+
+📊 SUCCESS CRITERIA:
+--------------------
+✅ All search texts return results
+✅ Response times are fast
+✅ Results are accurate and filtered
+✅ No errors or timeouts
+✅ Search suggestions work
+✅ All 13 search types functional

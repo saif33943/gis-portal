@@ -1,0 +1,214 @@
+{
+  "metadata": {
+    "model_id": "complex_1132",
+    "complex_id": "1132",
+    "complex_name": "1132 Jaag-/Schapenmeent",
+    "conversion_date": "2025-08-21T14:42:10.392653",
+    "format": "web-optimized",
+    "version": "1.0"
+  },
+  "georeferencing": {
+    "wgs84": {
+      "lat": 52.33536958523035,
+      "lng": 5.235641209761205,
+      "elevation": 0
+    },
+    "rd_new": {
+      "x": 121687.5,
+      "y": 487500.0,
+      "elevation": 0
+    },
+    "coordinate_system": "EPSG:28992"
+  },
+  "building": {
+    "name": "Building 1132",
+    "floors": [
+      {
+        "id": "ground_floor",
+        "name": "Ground Floor",
+        "elevation": 0,
+        "height": 3.0
+      },
+      {
+        "id": "first_floor",
+        "name": "First Floor",
+        "elevation": 3.0,
+        "height": 3.0
+      }
+    ],
+    "total_floors": 2,
+    "total_height": 6.0
+  },
+  "geometry": {
+    "type": "building",
+    "format": "web-optimized",
+    "vertices": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        20,
+        15,
+        0
+      ],
+      [
+        0,
+        15,
+        0
+      ],
+      [
+        0,
+        0,
+        6
+      ],
+      [
+        20,
+        0,
+        6
+      ],
+      [
+        20,
+        15,
+        6
+      ],
+      [
+        0,
+        15,
+        6
+      ]
+    ],
+    "faces": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        7,
+        6,
+        5
+      ],
+      [
+        0,
+        4,
+        5,
+        1
+      ],
+      [
+        1,
+        5,
+        6,
+        2
+      ],
+      [
+        2,
+        6,
+        7,
+        3
+      ],
+      [
+        3,
+        7,
+        4,
+        0
+      ]
+    ],
+    "materials": [
+      {
+        "name": "wall_material",
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "opacity": 1.0
+      },
+      {
+        "name": "roof_material",
+        "color": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "opacity": 1.0
+      }
+    ]
+  },
+  "rooms": [
+    {
+      "id": "room_1",
+      "name": "Living Room",
+      "floor": "ground_floor",
+      "area": 25.0,
+      "volume": 75.0,
+      "position": [
+        2,
+        2,
+        0
+      ],
+      "dimensions": [
+        5,
+        5,
+        3
+      ]
+    },
+    {
+      "id": "room_2",
+      "name": "Kitchen",
+      "floor": "ground_floor",
+      "area": 15.0,
+      "volume": 45.0,
+      "position": [
+        8,
+        2,
+        0
+      ],
+      "dimensions": [
+        3,
+        5,
+        3
+      ]
+    }
+  ],
+  "viewer_config": {
+    "camera": {
+      "position": [
+        10,
+        10,
+        10
+      ],
+      "target": [
+        10,
+        7.5,
+        3
+      ],
+      "fov": 60
+    },
+    "lighting": {
+      "ambient": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "directional": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "controls": {
+      "enable_rotation": true,
+      "enable_zoom": true,
+      "enable_pan": true
+    }
+  }
+}
